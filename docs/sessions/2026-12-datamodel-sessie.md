@@ -1,6 +1,6 @@
 # Sessieplan: datamodel en specs
 
-_Opgesteld door de PM, 30 november 2026. Status: gepland, datum nog te bepalen met de product owner._
+_Opgesteld door de PM, 30 november 2026. Status: gepland op **dinsdag 1 december 2026**, mobiel (zie "Vorm")._
 
 ## Doel
 Het datamodel en de lijst met kenmerken vastleggen, zodat backend de database, het datacontract en de scraper kan bouwen, en UX en frontend weten welke gegevens er per schoen zijn. Dit is "Volgende stap 1" uit de brief.
@@ -22,6 +22,13 @@ Oplevering: `docs/data-model-concept.md` op een branch, met:
 3. **Voorstel voor de kenmerkenlijst**: per kenmerk de eenheid, het type (objectief/subjectief), de schaal, de bron(nen) en een conceptrubric. Begin met de kenmerken uit de brief: zoolduurzaamheid, type foam, responsiviteit, demping, steun, upper.
 4. **Likeness, eerste versie**: kenmerken met conceptgewichten plus 2 uitgewerkte voorbeelden met uitlegzin.
 5. **Open vragen** die alleen de product owner kan beantwoorden.
+
+## Vorm: mobiel
+De product owner doet de sessie op zijn telefoon. Daarom:
+- **Eén beslispunt per bericht**, met 2–4 genummerde opties en een aanbeveling. Antwoorden kan met "1", "2b" of "akkoord".
+- **Geen lange tabellen** in de chat. Details staan in `docs/data-model-concept.md` (op GitHub te lezen) en de PM linkt naar de sectie.
+- **Pauzeren mag**: na elk agendapunt legt de PM de beslissing direct vast in een besluitenlog (`docs/sessions/2026-12-01-besluiten.md`), zodat de sessie kan worden onderbroken en hervat.
+- **Na de sessie**, achter de laptop of via de PR: de PO leest de ADR voor het datamodel na en keurt hem goed.
 
 ## Agenda (± 60–90 min)
 | # | Onderwerp | Beslissing nodig van de product owner |
