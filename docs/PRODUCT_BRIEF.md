@@ -1,0 +1,62 @@
+# Product brief — Hardloopschoen vergelijker
+
+_Laatst bijgewerkt: 30 november 2026_
+
+## Visie
+Eén plek waar alle informatie over hardloopschoenen samenkomt, zodat je schoenen echt eerlijk naast elkaar kunt leggen, met een mobile-first UI die complexiteit begrijpelijk maakt.
+
+## Doelgroep
+Beginners én fanatieke lopers. Elke pagina toont eerst een samenvatting met de belangrijkste cijfers; wie wil, kan daaronder dieper in de details duiken ("stats for nerds", maar dan toegankelijk).
+
+## Onderscheidend vermogen
+- Betere, mobile-first UI dan RunRepeat en vergelijkbare sites
+- Jargon wordt uitgelegd (bijv. wat "arch support" of "responsiveness" betekent)
+- Meningen van reviewers worden als bereik getoond (bijv. responsiviteit 6–8/10), met de reviewers zichtbaar als bron
+
+## Doel & status
+Hobbyproject, nog zonder verdienmodel. Primair doel: een case om agentic building en GitHub-infrastructuur te testen en skills te ontwikkelen. Opschalen als het rendabel blijkt.
+
+## MVP-scope
+1. Zoeken naar een schoen via een zoekbalk
+2. Detailpagina per schoen
+3. Vergelijking met de 3 meest gelijkende schoenen (tabel, 3–4 schoenen naast elkaar)
+4. Talen: Engels en Nederlands; markt: Europa
+5. Aanbevolen winkels aangepast aan de locatie van de gebruiker ("We zien dat je in NL bent, wil je overschakelen naar NL?")
+6. Merken: Nike, New Balance, Asics, Adidas, On, HOKA, Puma, Saucony
+
+Optioneel in MVP: een eigen (oudere) schoen van de gebruiker kunnen toevoegen aan de vergelijking.
+
+## Na de MVP
+- Login via magic link (e-mail), met opgeslagen voorkeuren (schoenmaat, filters, eigen schoenen)
+- Promptbox om in gewone taal te zoeken
+- 3D-weergave (eerst haalbaarheid onderzoeken)
+
+## Detailpagina — inhoud
+- Samenvatting met de belangrijkste cijfers, met daaronder diepere details
+- Pros & cons
+- Vaste kenmerken: zoolduurzaamheid, type foam, responsiviteit, demping, steun, materiaal van de upper (uit te werken in een aparte sessie over specs)
+- Beschikbaarheid (prioriteit): is de schoen verkrijgbaar, per land; de merkwebsite is de eerste aanbieder, plus 3–4 andere aanbieders waar de schoen zeker te koop is
+- Prijs (secundair): de adviesprijs van het merk, opgeslagen per land
+- Reviews van reviewers naast elkaar getoond, met links naar hun video's
+- Alternatieven met een likeness score en uitleg
+
+## Databeleid
+- **Objectieve specs** (stack height, drop e.d.): de fabrikant is de bron van waarheid
+- **Subjectieve kenmerken**: fabrikant, labdata en reviewers wegen even zwaar; reviewers leveren een bereik per kenmerk
+- **Gewicht**: omrekenen per maat (interpolatie vanaf de referentiemaat), gelabeld als schatting
+- **Productfoto's**: zoveel mogelijk van de merkwebsite
+- **Reviewers**: minimaal 5.000 abonnees, met het reviewen van (hardloop)schoenen als hoofdactiviteit
+- **Archief**: schoenen die niet meer verkocht worden blijven in de database (status "niet meer verkrijgbaar"), zodat ze vergeleken kunnen worden
+- **Beschikbaarheid boven prijs**: valideren dat een schoen verkrijgbaar is weegt zwaarder dan precieze prijzen; geen focus op affiliate-attributie. Voor de MVP: beschikbaarheid per model per land (niet per maat). Bij voorkeur uitlezen via gestructureerde data (schema.org `availability`)
+
+## Bouwen
+- Multi-agent team via Claude CLI: PM, UX designer, frontend, backend, DevOps, QA
+- De gebruiker stuurt de PM-agent aan
+- Het team kiest de stack, binnen de prestatie-eisen (nog vast te stellen)
+- Een dagelijkse scraper draait in de backend, zonder LLM-tokens per run
+- De UX designer kiest het design system (bijv. Base Web of Carbon), het font en de informatiearchitectuur
+
+## Open punten
+- Aparte sessie: datamodel en specs uitwerken
+- Prestatie-eisen vastleggen (voorstel: Core Web Vitals groen op mobiel, LCP < 2,5 s, < ~100 KB JS per pagina, Lighthouse ≥ 90)
+- Keuze voor hosting en een dynamische laag (voorstel: statische pagina's plus edge-functies, Supabase voor database en auth, GitHub Actions voor de dagelijkse scraper)
