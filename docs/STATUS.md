@@ -1,0 +1,33 @@
+# Status
+
+_Bijgehouden door de PM. Laatst bijgewerkt: 30 november 2026_
+
+## Fase
+Opzet van het team. Nog geen productcode.
+
+## Volgende stappen (vastgesteld door de product owner)
+1. **Datamodel vastleggen**: aparte sessie (backend + PM). Oplevering: `docs/data-model.md` + ADR. Inclusief een status per reviewer-score (voorgesteld / goedgekeurd), bewijs en bron (zie ADR-0001), en de verfijning van de likeness-gewichten.
+2. **Dagelijkse LLM-interpretatie-job uitwerken** (backend + DevOps + QA). Eisen in `docs/interpretation-job.md`; het ontwerp moet elke maatregel tegen een lek in tokenverbruik invullen. Oplevering: een ontwerp + ADR met budget, aanbieder, model en toegestane bronnen.
+
+## Genomen beslissingen
+| ADR | Onderwerp | Status |
+|---|---|---|
+| [0001](decisions/0001-reviewer-scores-mvp.md) | Reviewer-scores in de MVP: halfautomatisch via Claude Code | geaccepteerd |
+
+## MVP-onderdelen
+| Onderdeel | Status |
+|---|---|
+| Zoeken | open |
+| Detailpagina | open |
+| Vergelijking met 3 meest gelijkende schoenen | open |
+| EN/NL | open |
+| Winkels per locatie | open |
+| Startdata (2–3 merken) | open |
+
+## Wacht op beslissing van de product owner
+- (nog geen ADR's voorgesteld)
+
+## Risico's en open vragen
+- **Budget voor de LLM-job**: een automatische job kost geld en botst met €0. Er is een budgetbesluit nodig in de ADR van de interpretatie-job.
+- **YouTube-transcripts**: juridisch grijs. Voorlopig geschreven reviews als bron, en de video als link.
+- **Gratis database**: pauzeert mogelijk bij inactiviteit. Waarschijnlijk geen probleem, omdat de dagelijkse scraper elke dag schrijft. DevOps verifieert dit in de stack-ADR, samen met de limieten, het voorkomen van lock-in (standaard Postgres) en een vangnet voor de zoekbalk.
