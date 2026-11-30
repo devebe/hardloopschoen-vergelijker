@@ -18,7 +18,7 @@ Bouw alleen wat in de MVP-scope van `docs/PRODUCT_BRIEF.md` staat: zoeken, detai
 De MVP kost niets. Hosting, database, CI en andere diensten draaien op gratis tiers. Een plan dat geld kost of een betaalde dienst vereist, wordt niet uitgevoerd zonder ADR en akkoord van de product owner. Beperkingen van gratis tiers staan in `docs/ops.md`.
 
 ### III. EU-regio
-De database en de serverfuncties draaien in de EU (AVG, lage latency). Alleen statische bestanden mogen via een wereldwijd CDN.
+De database en de serverfuncties draaien in de EU (AVG, lage latency; zie `docs/TEAM.md`). Hoe statische bestanden worden uitgeleverd (bijv. via een CDN), volgt uit de stack-ADR.
 
 ### IV. Mobile-first, licht, vooraf of server-side gerenderd
 Elke pagina wordt eerst voor mobiel ontworpen, wordt vooraf of server-side gerenderd en blijft licht. De UI volgt het design system van de UX designer (`docs/design/`). De concrete prestatie-eisen volgen uit een nog vast te stellen ADR; tot die er is, gelden de voorgestelde waarden in de brief als richtlijn.
@@ -44,4 +44,4 @@ De dagelijkse scraper gebruikt geen LLM. Interpretatie met een LLM gebeurt in de
 - Elke spec en elk plan bevat een korte constitution-check: welke principes raakt dit, en is er een conflict met de brief of een ADR? Bij een conflict stopt het werk tot de PM het heeft opgelost.
 - Wijzigt de brief of wordt een ADR geaccepteerd die deze principes raakt, dan werkt de PM deze constitution bij.
 
-**Versie**: 1.0.0 | **Vastgesteld**: 2026-11-30 | **Laatst gewijzigd**: 2026-11-30
+**Versie**: 1.0.1 | **Vastgesteld**: 2026-11-30 | **Laatst gewijzigd**: 2026-11-30

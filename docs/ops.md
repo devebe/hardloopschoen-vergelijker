@@ -9,13 +9,15 @@ Dit document beschrijft hoe de repo, CI, hosting en secrets zijn ingericht, welk
 | Onderdeel | Status | Waar |
 |---|---|---|
 | Spec Kit 1.4.5 voor Claude Code (shell-scripts, `sh`) | ingericht | `.specify/`, `.claude/skills/speckit-*` |
-| Constitution (verwijst naar brief en ADR's) | ingericht, review door PM | `.specify/memory/constitution.md` |
+| Constitution v1.0.1 (verwijst naar brief en ADR's) | ingericht, akkoord PM | `.specify/memory/constitution.md` |
 | Feature-specs | map `specs/NNN-naam/` (Spec Kit-standaard, aangemaakt bij de eerste `/speckit-specify`) | `specs/` |
 | Issue-templates (taak, bug; lege issues uit) | ingericht | `.github/ISSUE_TEMPLATE/` |
 | PR-template met checklist | ingericht | `.github/pull_request_template.md` |
 | Labels `role:*`, `type:*`, `status:blocked`, `needs:po-decision` | aangemaakt op GitHub | zie §3 |
-| GitHub Project-bord | **nog niet**: token mist de scope `project` | zie §5 |
-| Branch protection / ruleset op `main` | **nog niet**: niet beschikbaar op een privé-repo met het gratis plan | zie §4 en ADR-0002 |
+| Repo-zichtbaarheid | **openbaar** (ADR-0002, optie 1, geaccepteerd) | zie §4.1 |
+| GitHub Project-bord | **nog niet**: aanmaken geweigerd door de rechten van de agent (scope `project`) | zie §5 |
+| Ruleset `main-protection` (id 28407468) op `main` | **actief**: PR verplicht, geen force push of delete, 0 approvals, geen bypass. Verplichte checks volgen met CI; squash-only nog toe te passen | zie §6 |
+| Automatisch branches verwijderen na merge (`delete_branch_on_merge`) | aan | repo-instelling |
 | CI (GitHub Actions) | nog niet: volgt na de stack-ADR | — |
 | Hosting en preview-deploys | nog niet: volgt na de stack-ADR | — |
 
@@ -51,50 +53,47 @@ Spec Kit maakt bij een nieuwe feature een map `specs/NNN-naam/` aan. Wij houden 
 
 | Label | Gebruik |
 |---|---|
-| `role:pm`, `role:ux`, `role:frontend`, `role:backend`, `role:devops`, `role:qa` | Welke agent de taak uitvoert (precies één per Issue) |
+| `role:pm`, `role:ux`, `role:frontend`, `role:backend`, `role:devops`, `role:qa` | De rol die het issue **oplost** (de eigenaar). Precies één `role:`-label per issue |
 | `type:feature`, `type:bug`, `type:chore`, `type:adr` | Soort werk |
 | `status:blocked` | Wacht op een ander Issue of een externe factor |
 | `needs:po-decision` | Wacht op een beslissing van de product owner |
+
+Conventie:
+- Elk issue heeft **precies één** `role:`-label: de rol die het issue oplost, niet de rol die het vond of meldde.
+- Issues die QA vindt, krijgen alleen het `role:`-label van de eigenaar (bijv. `role:frontend`) plus het type (bijv. `type:bug`). Ze krijgen **geen** `role:qa`; `role:qa` is alleen voor werk dat QA zelf uitvoert.
 
 De standaardlabels van GitHub (`bug`, `enhancement`, enz.) zijn blijven staan.
 
 ## 4. Gratis plan: beperkingen
 
-### 4.1 Branch protection en rulesets
-De repo is **privé** en het account heeft **GitHub Free**. Branch protection en rulesets zijn op GitHub Free alleen beschikbaar voor **openbare** repo's; voor privé-repo's is GitHub Pro (betaald) nodig. De API geeft nu:
+### 4.1 Zichtbaarheid, branch protection en rulesets
+Het account heeft **GitHub Free**. Rulesets en branch protection zijn op GitHub Free alleen beschikbaar voor **openbare** repo's. Daarom is volgens **ADR-0002 (geaccepteerd, optie 1)** de repo **openbaar** gemaakt. De opties uit de ADR, met dezelfde nummering:
 
-```
-GET /repos/devebe/hardloopschoen-vergelijker/branches/main/protection
--> 403 "Upgrade to GitHub Pro or make this repository public to enable this feature."
-```
+1. **Repo openbaar maken** (gekozen): rulesets gratis, Actions op standaard-runners gratis. Vereist dat er nooit secrets of persoonsgegevens in de repo of de git-historie staan (dat is al de regel).
+2. Privé houden met GitHub Pro: kost geld, botst met €0.
+3. Privé houden zonder branch protection: geen technische bescherming, beperkte Actions-minuten.
 
-Gevolg: tot er een besluit is (ADR-0002, PM/PO), wordt de afspraak "geen directe pushes op `main`, de PO merget" **alleen door afspraak** geborgd, niet technisch. Agents pushen nooit naar `main`.
+Op `main` staat nu de ruleset `main-protection` (zie §6).
 
-Opties (ter beslissing in ADR-0002):
-1. Repo openbaar maken → branch protection en rulesets gratis, Actions-minuten onbeperkt. Vereist dat er nooit secrets of persoonsgegevens in de repo of de git-historie staan (dat is al de regel).
-2. Privé houden → geen technische bescherming, beperkte Actions-minuten.
-3. GitHub Pro → kost geld, botst met €0.
+**Wat de ruleset níet afdwingt: "agents mergen nooit".** De ruleset vraagt 0 approvals en de agents werken onder het GitHub-account van de PO. Technisch kan een agent dus een PR mergen die aan de regels voldoet (en straks: met groene checks). Dat agents nooit mergen, berust op de agentinstructies (`.claude/agents/`), de constitution (principe VIII) en de werkwijze (`docs/TEAM.md`), niet op een technische blokkade. Wat de ruleset wél afdwingt: geen directe pushes, geen force push en geen verwijderen van `main`, en (zodra CI bestaat) groene verplichte checks vóór een merge. Een technische scheiding zou een apart account of een GitHub App voor de agents vereisen, met 1 verplichte approval door de PO; dat is een eventuele latere beslissing (PM/PO).
 
 ### 4.2 GitHub Actions
-Gecontroleerd op 30-11-2026 in de GitHub-documentatie ("GitHub Actions billing"):
+De repo is openbaar, dus GitHub Actions op **standaard GitHub-hosted runners is gratis en onbeperkt** in minuten (gecontroleerd op 30-11-2026 in de GitHub-documentatie, "GitHub Actions billing"). Het inbegrepen tegoed van $12 per maand (≈ 2.000 Linux-minuten) uit GitHub Free gold alleen voor privé-repo's en is voor ons niet meer van toepassing.
 
-| | Privé-repo (GitHub Free) | Openbare repo |
-|---|---|---|
-| Rekentijd | **$12 USD per maand** inbegrepen. Linux-runner kost $0,006/min, dus **≈ 2.000 Linux-minuten per maand**. Windows en macOS zijn duurder per minuut en tellen dus zwaarder. | **Gratis en onbeperkt** op standaard GitHub-hosted runners |
-| Artifact-opslag | 500 MB | gratis |
-| Cache | 10 GB per repo | 10 GB per repo |
-| Na het tegoed | Zonder betaalmethode wordt het gebruik **geblokkeerd** (geen kosten); workflows draaien dan niet meer tot de volgende maand | n.v.t. |
+| | Openbare repo (onze situatie) |
+|---|---|
+| Rekentijd | Gratis op standaard-runners (Linux, Windows, macOS). Grotere ("larger") runners zijn betaald: niet gebruiken. |
+| Artifact-opslag | Gratis |
+| Cache | 10 GB per repo |
 
-GitHub stuurt een e-mail bij 90% en 100% van het inbegrepen tegoed.
-
-Gevolgen voor de planning (privé-repo): een CI-run met build, Playwright, axe en Lighthouse CI kost al snel 5–10 minuten. Met de dagelijkse scraper (± 30 runs per maand) erbij is 2.000 minuten krap bij veel PR's. Maatregelen die we sowieso nemen: alleen Linux-runners, caching van dependencies, `concurrency` met `cancel-in-progress` voor PR-workflows, `timeout-minutes` op elke job, en geen betaalmethode koppelen zonder akkoord van de PO.
+Maatregelen die we toch nemen (snelle feedback, zuinig gebruik, en een run die bij hangen echt faalt): alleen Linux-runners, caching van dependencies, `concurrency` met `cancel-in-progress` voor PR-workflows, `timeout-minutes` op elke job, en geen betaalmethode koppelen zonder akkoord van de PO.
 
 ### 4.3 Gratis database (volgt in de stack-ADR)
 Gratis databasetiers (bijv. Supabase Free) pauzeren een project na een periode zonder activiteit. Als de database gepauzeerd is, werkt de zoekfunctie niet. Verwachting: de dagelijkse scraper schrijft elke dag en houdt de database actief. DevOps verifieert in de stack-ADR de actuele limieten en de pauzeerregel, de EU-regio, het voorkomen van lock-in (standaard Postgres) en een vangnet voor de zoekbalk (bijv. een statische fallback-index).
 
-## 5. GitHub Project-bord (door de PO uit te voeren)
+## 5. GitHub Project-bord (nog aan te maken)
 
-De `gh`-token heeft nu de scopes `repo, read:org, gist, admin:public_key`. Voor Projects is de scope `project` nodig. Een agent kan die scope niet zelf toevoegen, want er moet in de browser worden ingelogd.
+Het bord bestaat nog niet: het aanmaken werd geweigerd door de rechten van de agent. De `gh`-token mist de scope `project`, en die kan een agent niet zelf toevoegen (er moet in de browser worden ingelogd). Het bord van een openbare repo mag openbaar zijn; zet geen persoonsgegevens of interne notities in items.
 
 **Stap 1: scope toevoegen** (de PO, eenmalig, opent de browser):
 ```bash
@@ -102,23 +101,29 @@ gh auth refresh -h github.com -s project
 gh project list --owner devebe   # moet nu werken
 ```
 
-**Stap 2: bord aanmaken en koppelen** (kan daarna ook door DevOps):
+**Stap 2: bord aanmaken, openbaar maken en koppelen** (de PO, of DevOps na akkoord van de PO):
 ```bash
 OWNER=devebe
 REPO=devebe/hardloopschoen-vergelijker
 
 # Bord aanmaken en het nummer onthouden
-NUM=$(gh project create --owner "$OWNER" --title "Hardloopschoen vergelijker" --format json --jq '.number')
+NUM=$(gh project create --owner "$OWNER" --title "Hardloopschoen vergelijker – MVP" --format json --jq '.number')
+echo "Projectnummer: $NUM"
+
+# Bord openbaar maken (de repo is openbaar, zie ADR-0002)
+gh project edit "$NUM" --owner "$OWNER" --visibility PUBLIC
 
 # Bord aan de repo koppelen
 gh project link "$NUM" --owner "$OWNER" --repo "$REPO"
+```
 
+**Stap 3: Status-kolommen instellen** (Backlog, Ready, In progress, In review, Done):
+```bash
 # ID's van het bord en het Status-veld ophalen
 PROJECT_ID=$(gh project view "$NUM" --owner "$OWNER" --format json --jq '.id')
 STATUS_FIELD_ID=$(gh project field-list "$NUM" --owner "$OWNER" --format json \
   --jq '.fields[] | select(.name=="Status") | .id')
 
-# Status-kolommen instellen: Backlog, Ready, In progress, In review, Done
 gh api graphql -f fieldId="$STATUS_FIELD_ID" -f query='
 mutation($fieldId: ID!) {
   updateProjectV2Field(input: {
@@ -134,96 +139,146 @@ mutation($fieldId: ID!) {
     projectV2Field { ... on ProjectV2SingleSelectField { options { name } } }
   }
 }'
-
-# Optioneel: een Rol-veld zodat het bord per rol gefilterd kan worden (labels werken ook)
-gh project field-create "$NUM" --owner "$OWNER" --name "Rol" \
-  --data-type SINGLE_SELECT --single-select-options "pm,ux,frontend,backend,devops,qa"
-
-# Bestaande open issues toevoegen
-gh issue list -R "$REPO" --state open --json url --jq '.[].url' | \
-  xargs -I{} gh project item-add "$NUM" --owner "$OWNER" --url {}
 ```
 
-**Stap 3: ingebouwde workflows aanzetten** (alleen via de web-UI: Project → `...` → Workflows):
-- *Auto-add to project*: filter `is:issue,pr is:open repo:devebe/hardloopschoen-vergelijker`, zet nieuwe items op **Backlog**.
-- *Item closed* en *Pull request merged*: zet de status op **Done**.
-- *Pull request linked to issue* (indien beschikbaar): zet het issue op **In review**.
+Een apart Rol-veld is niet nodig: filter het bord op de `role:`-labels (bijv. `label:role:frontend`).
 
-## 6. Branch protection op `main` (klaar om toe te passen na ADR-0002)
-
-Gekozen vorm: een **ruleset** (de opvolger van klassieke branch protection). Afspraken:
-- Wijzigingen op `main` alleen via een PR.
-- 0 verplichte approvals: de PO werkt solo en merget zijn eigen PR's. QA-goedkeuring loopt via de PR-checklist.
-- Geen force push, geen verwijderen van `main`.
-- Verplichte status checks zodra CI bestaat.
-- Geen bypass, ook niet voor de admin. Zo geldt de regel ook voor de PO-account (waarmee de agents werken).
-
-### Stap A: direct na acceptatie van ADR-0002 (nog zonder CI)
-
+**Stap 4: bestaande items toevoegen** (de auto-add-workflow uit stap 5 pakt alleen nieuwe of gewijzigde items op):
 ```bash
-cat > /tmp/ruleset-main.json <<'JSON'
-{
-  "name": "main",
-  "target": "branch",
-  "enforcement": "active",
-  "conditions": {
-    "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] }
-  },
-  "bypass_actors": [],
-  "rules": [
-    { "type": "deletion" },
-    { "type": "non_fast_forward" },
-    {
-      "type": "pull_request",
-      "parameters": {
-        "required_approving_review_count": 0,
-        "dismiss_stale_reviews_on_push": false,
-        "require_code_owner_review": false,
-        "require_last_push_approval": false,
-        "required_review_thread_resolution": false,
-        "allowed_merge_methods": ["squash"]
-      }
-    }
-  ]
-}
-JSON
+# Option-ID's van het Status-veld ophalen (na stap 3; de ID's veranderen als de opties opnieuw worden gezet)
+STATUS_FIELD_ID=$(gh project field-list "$NUM" --owner "$OWNER" --format json \
+  --jq '.fields[] | select(.name=="Status") | .id')
+BACKLOG_ID=$(gh project field-list "$NUM" --owner "$OWNER" --format json \
+  --jq '.fields[] | select(.name=="Status") | .options[] | select(.name=="Backlog") | .id')
+IN_REVIEW_ID=$(gh project field-list "$NUM" --owner "$OWNER" --format json \
+  --jq '.fields[] | select(.name=="Status") | .options[] | select(.name=="In review") | .id')
 
-gh api -X POST repos/devebe/hardloopschoen-vergelijker/rulesets \
-  -H "Accept: application/vnd.github+json" --input /tmp/ruleset-main.json
+# Open issues toevoegen en op Backlog zetten
+for URL in $(gh issue list -R "$REPO" --state open --json url --jq '.[].url'); do
+  ITEM_ID=$(gh project item-add "$NUM" --owner "$OWNER" --url "$URL" --format json --jq '.id')
+  gh project item-edit --id "$ITEM_ID" --project-id "$PROJECT_ID" \
+    --field-id "$STATUS_FIELD_ID" --single-select-option-id "$BACKLOG_ID"
+done
+
+# Open PR's toevoegen en op In review zetten
+for URL in $(gh pr list -R "$REPO" --state open --json url --jq '.[].url'); do
+  ITEM_ID=$(gh project item-add "$NUM" --owner "$OWNER" --url "$URL" --format json --jq '.id')
+  gh project item-edit --id "$ITEM_ID" --project-id "$PROJECT_ID" \
+    --field-id "$STATUS_FIELD_ID" --single-select-option-id "$IN_REVIEW_ID"
+done
 
 # Controleren
-gh api repos/devebe/hardloopschoen-vergelijker/rulesets --jq '.[] | {id, name, enforcement}'
+gh project item-list "$NUM" --owner "$OWNER" --format json --jq '.items[] | {title, status}'
 ```
 
-`allowed_merge_methods: ["squash"]` geeft één commit per PR op `main` (zoals PR #1). Andere methodes kunnen worden toegevoegd (`"merge"`, `"rebase"`).
+**Stap 5: ingebouwde workflows aanzetten** (alleen via de web-UI). Klikpad: GitHub → profiel `devebe` → **Projects** → "Hardloopschoen vergelijker – MVP" → `...` (rechtsboven) → **Workflows**. Per workflow: kiezen in de lijst links → **Edit** → instellen → **Save and turn on workflow**.
 
-### Stap B: zodra CI bestaat, verplichte checks toevoegen
+| Workflow | Instelling |
+|---|---|
+| **Auto-add to project** | Repository (aparte dropdown): `devebe/hardloopschoen-vergelijker`. Filter: `is:issue,pr is:open` |
+| **Item added to project** | When: issue en pull request. Set: Status → **Backlog** |
+| **Item closed** | When: issue en pull request. Set: Status → **Done** |
+| **Pull request merged** | Set: Status → **Done** |
 
-Voeg aan `rules` toe (de `context` is de **jobnaam** zoals die in de PR-checks staat; die vullen we in bij de CI-PR):
+Let op: het gratis plan staat **1 auto-add-workflow per project** toe. Daarom één filter voor issues én PR's (`is:issue,pr`). Een nieuwe PR komt via auto-add op Backlog; zet hem bij het openen handmatig of met `item-edit` (zie stap 4) op **In review**.
 
-```json
-{
-  "type": "required_status_checks",
-  "parameters": {
-    "strict_required_status_checks_policy": true,
-    "do_not_enforce_on_create": false,
-    "required_status_checks": [
-      { "context": "lint-typecheck-test" },
-      { "context": "build" },
-      { "context": "e2e-a11y" },
-      { "context": "lighthouse" }
-    ]
-  }
-}
-```
+## 6. Ruleset op `main`
+
+### 6.1 Huidige staat
+Volgens ADR-0002 is de ruleset ingericht. Controleren:
 
 ```bash
-RULESET_ID=$(gh api repos/devebe/hardloopschoen-vergelijker/rulesets --jq '.[] | select(.name=="main") | .id')
-gh api -X PUT repos/devebe/hardloopschoen-vergelijker/rulesets/$RULESET_ID \
-  -H "Accept: application/vnd.github+json" --input /tmp/ruleset-main.json
+gh api repos/devebe/hardloopschoen-vergelijker/rulesets/28407468 \
+  --jq '{id, name, enforcement, conditions, bypass_actors, rules}'
 ```
 
-Terugdraaien (indien nodig): `gh api -X DELETE repos/devebe/hardloopschoen-vergelijker/rulesets/$RULESET_ID`.
+| Eigenschap | Waarde |
+|---|---|
+| Naam / id | `main-protection` / **28407468** |
+| Doel | branch `~DEFAULT_BRANCH` (`main`), `enforcement: active` |
+| Regels | `deletion` (geen verwijderen), `non_fast_forward` (geen force push), `pull_request` met 0 verplichte approvals |
+| Bypass actors | geen (geldt ook voor de admin/PO-account) |
+| `allowed_merge_methods` | `["merge","squash","rebase"]` (door GitHub ingevuld) |
+| `required_status_checks` | nog niet: volgt zodra CI bestaat (stap B) |
+
+Repo-instellingen: `delete_branch_on_merge=true`. Merge commit, squash en rebase staan op repo-niveau nog aan.
+
+0 approvals: de PO werkt solo en merget zijn eigen PR's; QA-goedkeuring loopt via de PR-checklist. Zie §4.1 voor wat dit wel en niet afdwingt.
+
+### 6.2 Stap A (gewenst, nog toe te passen): alleen squash-merge
+**PM-besluit (detail binnen ADR-0002):** alleen squash-merge, zodat elke PR één commit op `main` wordt. Dit wordt toegepast door de PO of in een aparte, geautoriseerde stap; het is in deze repo **nog niet** doorgevoerd.
+
+```bash
+REPO=devebe/hardloopschoen-vergelijker
+RULESET_ID=28407468
+TMP=$(mktemp -d)
+
+# 1. Huidige ruleset ophalen en alleen de velden houden die PUT accepteert
+gh api "repos/$REPO/rulesets/$RULESET_ID" \
+  | jq '{name, target, enforcement, conditions, bypass_actors, rules}' > "$TMP/ruleset.json"
+
+# 2. Merge-methodes in de pull_request-regel beperken tot squash
+jq '.rules |= map(if .type == "pull_request"
+                  then .parameters.allowed_merge_methods = ["squash"]
+                  else . end)' "$TMP/ruleset.json" > "$TMP/ruleset-new.json"
+
+# 3. Verschil bekijken en daarna toepassen op het vaste id
+diff <(jq -S . "$TMP/ruleset.json") <(jq -S . "$TMP/ruleset-new.json")
+gh api -X PUT "repos/$REPO/rulesets/$RULESET_ID" \
+  -H "Accept: application/vnd.github+json" --input "$TMP/ruleset-new.json"
+
+# 4. Op repo-niveau alleen squash toestaan (zodat de merge-knop klopt met de ruleset)
+gh repo edit "$REPO" --enable-merge-commit=false --enable-rebase-merge=false --enable-squash-merge
+
+# Controleren
+gh api "repos/$REPO/rulesets/$RULESET_ID" \
+  --jq '.rules[] | select(.type=="pull_request") | .parameters.allowed_merge_methods'
+gh repo view "$REPO" --json mergeCommitAllowed,rebaseMergeAllowed,squashMergeAllowed
+```
+
+### 6.3 Stap B (zodra CI bestaat): verplichte status checks toevoegen
+**Pas uitvoeren nadat de CI-workflows minstens één keer op een PR hebben gedraaid.** Pas dan zijn de check-namen bekend en kiesbaar; een verplichte check die nooit rapporteert, blokkeert elke merge. De `context` is de **jobnaam** zoals die in de PR-checks staat (onderstaande namen zijn een voorbeeld; ze worden vastgelegd in de CI-PR). Controleer de namen eerst op die PR:
+
+```bash
+gh pr checks <PR-NUMMER> -R devebe/hardloopschoen-vergelijker
+```
+
+Daarna (zelfstandig: haalt de actuele ruleset op, laat de andere regels ongemoeid en kan veilig opnieuw draaien):
+
+```bash
+REPO=devebe/hardloopschoen-vergelijker
+RULESET_ID=28407468
+TMP=$(mktemp -d)
+
+# 1. Huidige ruleset ophalen en alleen de velden houden die PUT accepteert
+gh api "repos/$REPO/rulesets/$RULESET_ID" \
+  | jq '{name, target, enforcement, conditions, bypass_actors, rules}' > "$TMP/ruleset.json"
+
+# 2. Een eventuele bestaande required_status_checks-regel vervangen door de nieuwe
+jq '.rules |= (map(select(.type != "required_status_checks")) + [{
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": true,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          { "context": "lint-typecheck-test" },
+          { "context": "build" },
+          { "context": "e2e-a11y" },
+          { "context": "lighthouse" }
+        ]
+      }
+    }])' "$TMP/ruleset.json" > "$TMP/ruleset-new.json"
+
+# 3. Verschil bekijken en daarna toepassen op het vaste id
+diff <(jq -S . "$TMP/ruleset.json") <(jq -S . "$TMP/ruleset-new.json")
+gh api -X PUT "repos/$REPO/rulesets/$RULESET_ID" \
+  -H "Accept: application/vnd.github+json" --input "$TMP/ruleset-new.json"
+
+# Controleren
+gh api "repos/$REPO/rulesets/$RULESET_ID" --jq '.rules[] | .type'
+```
+
+Terugdraaien van alleen de checks: dezelfde stappen, met in stap 2 `jq '.rules |= map(select(.type != "required_status_checks"))'`. De hele ruleset uitschakelen (niet verwijderen) kan met `enforcement` op `"disabled"`; dat doet alleen de PO.
 
 ## 7. Secrets en variabelen
 
