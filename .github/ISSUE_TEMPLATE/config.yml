@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Product brief (bron van waarheid voor scope)
+    url: https://github.com/devebe/hardloopschoen-vergelijker/blob/main/docs/PRODUCT_BRIEF.md
+    about: Twijfel je of iets binnen scope valt? Lees eerst de brief en leg het voor aan de PM.
