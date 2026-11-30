@@ -1,6 +1,6 @@
 # ADR-0003: YouTube-transcripts gebruiken om reviewer-scores te extraheren
 
-- **Status:** voorgesteld
+- **Status:** geaccepteerd (akkoord product owner, 30 november 2026)
 - **Datum:** 2026-11-30
 - **Betrokken:** product owner, PM, backend
 - **Wijzigt:** ADR-0001 (de regel "transcripts alleen als het aantoonbaar mag")
@@ -29,6 +29,8 @@ We kiezen **optie 2**. Optie 4 doen we waar het makkelijk kan, bijvoorbeeld bij 
 - **Alleen openbare ondertitels**: ondertitels die YouTube zelf toont (ook automatische). We downloaden geen audio of video en omzeilen geen blokkades of beperkingen (leeftijd, leden-only).
 - **Kleine schaal, handmatig gestart**: tijdens de Claude Code-opdracht, niet in de dagelijkse scraper. De scraper vindt nieuwe video's alleen via de officiële RSS-feed van het kanaal en zet ze op de lijst "te beoordelen" (ADR-0001).
 - **Opt-out respecteren**: vraagt een reviewer ons te stoppen, of sluit een kanaal tekst- en datamining uit, dan stoppen we. Dan verwijderen we zijn scores of baseren we ze alleen nog op zijn geschreven werk. Dat leggen we vast per bron (`source`).
+- **Eén stem per reviewer, video en tekst even zwaar**: heeft een reviewer zowel een artikel als een video over dezelfde schoen, dan wordt dat samen één bereik per kenmerk, met beide als bewijs. Het formaat (video of tekst) weegt niet mee.
+- **Tegenspraak blijft zichtbaar**: we middelen verschillen tussen reviewers niet weg. Het bereik laat de spreiding zien en de bezoeker kan naar elke bron doorklikken. Bij de goedkeuring markeert de opdracht (1) een reviewer die ≥ 3 punten afwijkt van de andere reviewers, en (2) een artikel en een video van dezelfde reviewer die elkaar tegenspreken. De PO beslist dan, met de citaten erbij. De exacte consensusregel volgt in de datamodel-ADR (agendapunt A4).
 - **Geen verdere stap zonder herbeoordeling**: voor een automatische job (optie 3) is een nieuwe ADR nodig. Dat hoort bij de ADR van de interpretatie-job.
 
 ## Gevolgen
