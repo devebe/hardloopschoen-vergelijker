@@ -6,7 +6,7 @@ _Bijgehouden door de PM. Laatst bijgewerkt: 30 november 2026_
 Repo-inrichting (DevOps) en voorbereiding van de datamodel-sessie. Nog geen productcode.
 
 ## In uitvoering
-- **Repo-inrichting** (DevOps, branch `chore/repo-inrichting`): Spec Kit + constitution, labels, issue- en PR-templates, `docs/ops.md`. Branch protection: ADR-0002 geaccepteerd, DevOps maakt de repo openbaar en zet een ruleset op `main`; het Project-bord wacht op de `project`-scope van de token.
+- **Repo-inrichting** (DevOps, branch `chore/repo-inrichting`): Spec Kit + constitution, labels, issue- en PR-templates, `docs/ops.md`. Repo is openbaar en ruleset `main-protection` staat actief op `main` (PR verplicht, geen force push/delete); verplichte CI-checks volgen zodra er CI is; het Project-bord wacht op de `project`-scope van de token.
 - **Datamodel-sessie gepland**: zie [sessieplan](sessions/2026-12-datamodel-sessie.md). Backend bereidt voor (`docs/data-model-concept.md`).
 
 ## Volgende stappen (vastgesteld door de product owner)
@@ -35,7 +35,9 @@ Repo-inrichting (DevOps) en voorbereiding van de datamodel-sessie. Nog geen prod
 - **Datamodel-sessie**: datum (de voorbereiding door backend is gestart)
 
 ## Risico's en open vragen
-- **Openbaar maken**: na de controle op secrets en persoonsgegevens in de geschiedenis (DevOps). Daarna is een licentiekeuze nodig (geen MVP-blokker).
+- **Licentie**: de repo is openbaar zonder licentie; keuze volgt later (geen MVP-blokker).
+- **E-mailadres in commits**: oudere commits tonen het persoonlijke adres van de product owner; voor nieuwe commits kan het noreply-adres worden ingesteld.
+- **Mergemethoden**: de ruleset staat nu merge, squash en rebase toe; de PM kiest voor alleen squash. DevOps zet dit recht bij het toevoegen van de CI-checks.
 - **Actions-minuten**: een privé-repo heeft een maandlimiet; CI met Playwright en Lighthouse plus de dagelijkse scraper kan die raken.
 - **Budget voor de LLM-job**: een automatische job kost geld en botst met €0. Er is een budgetbesluit nodig in de ADR van de interpretatie-job.
 - **YouTube-transcripts**: juridisch grijs. Voorlopig geschreven reviews als bron, en de video als link.
