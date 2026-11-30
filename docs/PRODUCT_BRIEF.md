@@ -54,9 +54,11 @@ Optioneel in MVP: een eigen (oudere) schoen van de gebruiker kunnen toevoegen aa
 - De gebruiker stuurt de PM-agent aan
 - Het team kiest de stack, binnen de prestatie-eisen (nog vast te stellen)
 - Een dagelijkse scraper draait in de backend, zonder LLM-tokens per run
+- Reviewer-meningen worden in de MVP halfautomatisch omgezet naar scores, via Claude Code en met goedkeuring van de product owner (ADR-0001). Daarna volgt een aparte dagelijkse interpretatie-job met een LLM, onder harde begrenzing van het tokenverbruik (`docs/interpretation-job.md`)
 - De UX designer kiest het design system (bijv. Base Web of Carbon), het font en de informatiearchitectuur
 
 ## Open punten
-- Aparte sessie: datamodel en specs uitwerken
+- **Volgende stap 1**: aparte sessie om het datamodel en de specs vast te leggen
+- **Volgende stap 2**: de dagelijkse LLM-interpretatie-job uitwerken (YouTube en andere websites), met harde garanties tegen een lek in tokenverbruik (`docs/interpretation-job.md`)
 - Prestatie-eisen vastleggen (voorstel: Core Web Vitals groen op mobiel, LCP < 2,5 s, < ~100 KB JS per pagina, Lighthouse ≥ 90)
 - Keuze voor hosting en een dynamische laag (voorstel: statische pagina's plus edge-functies, Supabase voor database en auth, GitHub Actions voor de dagelijkse scraper)
