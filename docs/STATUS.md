@@ -6,8 +6,8 @@ _Bijgehouden door de PM. Laatst bijgewerkt: 30 november 2026_
 Repo-inrichting (DevOps) en voorbereiding van de datamodel-sessie. Nog geen productcode.
 
 ## In uitvoering
-- **Repo-inrichting** (DevOps, branch `chore/repo-inrichting`): Spec Kit + constitution, labels, issue- en PR-templates, `docs/ops.md`. Branch protection wacht op ADR-0002; het Project-bord wacht op de `project`-scope van de token.
-- **Datamodel-sessie gepland**: zie [sessieplan](sessions/2026-12-datamodel-sessie.md). De voorbereiding door backend start na akkoord van de product owner.
+- **Repo-inrichting** (DevOps, branch `chore/repo-inrichting`): Spec Kit + constitution, labels, issue- en PR-templates, `docs/ops.md`. Branch protection: ADR-0002 geaccepteerd, DevOps maakt de repo openbaar en zet een ruleset op `main`; het Project-bord wacht op de `project`-scope van de token.
+- **Datamodel-sessie gepland**: zie [sessieplan](sessions/2026-12-datamodel-sessie.md). Backend bereidt voor (`docs/data-model-concept.md`).
 
 ## Volgende stappen (vastgesteld door de product owner)
 1. **Datamodel vastleggen**: aparte sessie (backend + PM). Oplevering: `docs/data-model.md` + ADR. Inclusief een status per reviewer-score (voorgesteld / goedgekeurd), bewijs en bron (zie ADR-0001), en de verfijning van de likeness-gewichten.
@@ -17,7 +17,7 @@ Repo-inrichting (DevOps) en voorbereiding van de datamodel-sessie. Nog geen prod
 | ADR | Onderwerp | Status |
 |---|---|---|
 | [0001](decisions/0001-reviewer-scores-mvp.md) | Reviewer-scores in de MVP: halfautomatisch via Claude Code | geaccepteerd |
-| [0002](decisions/0002-repo-inrichting-en-zichtbaarheid.md) | Repo-inrichting en zichtbaarheid (openbaar maken voor gratis branch protection) | voorgesteld |
+| [0002](decisions/0002-repo-inrichting-en-zichtbaarheid.md) | Repo-inrichting en zichtbaarheid (openbaar maken voor gratis branch protection) | geaccepteerd |
 
 ## MVP-onderdelen
 | Onderdeel | Status |
@@ -30,12 +30,12 @@ Repo-inrichting (DevOps) en voorbereiding van de datamodel-sessie. Nog geen prod
 | Startdata (2–3 merken) | open |
 
 ## Wacht op beslissing van de product owner
-- **ADR-0002**: repo openbaar maken (voorstel), Pro nemen (~$4/mnd) of privé zonder branch protection.
+
 - **Project-bord**: de product owner draait eenmalig `gh auth refresh -s project`.
-- **Datamodel-sessie**: datum, en akkoord om backend de voorbereiding te laten doen.
+- **Datamodel-sessie**: datum (de voorbereiding door backend is gestart)
 
 ## Risico's en open vragen
-- **Branch protection niet mogelijk** op een privé-repo met het gratis plan. Tot ADR-0002 besloten is, berusten "agents mergen nooit" en "CI groen" alleen op afspraak.
+- **Openbaar maken**: na de controle op secrets en persoonsgegevens in de geschiedenis (DevOps). Daarna is een licentiekeuze nodig (geen MVP-blokker).
 - **Actions-minuten**: een privé-repo heeft een maandlimiet; CI met Playwright en Lighthouse plus de dagelijkse scraper kan die raken.
 - **Budget voor de LLM-job**: een automatische job kost geld en botst met €0. Er is een budgetbesluit nodig in de ADR van de interpretatie-job.
 - **YouTube-transcripts**: juridisch grijs. Voorlopig geschreven reviews als bron, en de video als link.

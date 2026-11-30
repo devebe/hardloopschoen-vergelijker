@@ -1,6 +1,6 @@
 # ADR-0002: Repo-inrichting en zichtbaarheid van de repo
 
-- **Status:** voorgesteld
+- **Status:** geaccepteerd (product owner, 2026-11-30: optie 1)
 - **Datum:** 2026-11-30
 - **Betrokken:** product owner, PM, DevOps
 
@@ -25,7 +25,7 @@ De overige inrichting (Spec Kit, labels, issue- en PR-templates, Project-bord) h
    - Voor: €0, niets zichtbaar.
    - Tegen: "agents mergen nooit" en "CI moet groen zijn" berusten alleen op afspraak en de agentinstructies, niet op techniek. Minutenlimiet kan CI of de scraper laten stilvallen.
 
-## Voorstel (PM)
+## Beslissing
 **Optie 1: de repo openbaar maken**, na een korte check door DevOps op secrets en persoonsgegevens in de geschiedenis. Daarna zet DevOps een ruleset op `main`: PR verplicht, geen force push of delete, en verplichte CI-checks zodra CI bestaat. Er komen 0 verplichte approvals, omdat de product owner solo werkt en zijn eigen PR's merget.
 
 Waarom: het is de enige optie die €0 en afdwingbare spelregels combineert. Bovendien haalt het het grootste operationele risico weg, namelijk dat de Actions-minuten opraken.
