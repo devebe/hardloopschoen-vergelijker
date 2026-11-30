@@ -12,6 +12,8 @@ Repo ingericht; de datamodel-sessie is voorbereid. Nog geen productcode.
 
 ## In review
 - **PR #3, repo-inrichting** (Spec Kit 1.4.5, constitution v1.0.1, templates, `docs/ops.md`): **QA goedgekeurd**, klaar om te mergen. Sluit #4 en #5.
+- **PR #12, ADR-0003 + besluitenlog voorstart**: klaar om te mergen.
+- **PR #13, pilot Vomero 18**: voorgestelde scores (2 reviewers) en een inventaris van datapunten. Input voor A3, A4 en A6. Niet mergen vóór de sessie; de PO keurt de scores goed.
 - **PR #9, conceptdatamodel** (`docs/data-model-concept.md`): de input voor de sessie. Niet mergen vóór de sessie; wordt na de sessie verwerkt in `docs/data-model.md` + ADR.
 
 ## Gepland
@@ -25,6 +27,7 @@ Repo ingericht; de datamodel-sessie is voorbereid. Nog geen productcode.
 |---|---|---|
 | [0001](decisions/0001-reviewer-scores-mvp.md) | Reviewer-scores in de MVP: halfautomatisch via Claude Code | geaccepteerd |
 | [0002](decisions/0002-repo-inrichting-en-zichtbaarheid.md) | Repo-inrichting en zichtbaarheid (openbaar maken voor gratis branch protection) | geaccepteerd |
+| 0003 (PR #12) | YouTube-transcripts gebruiken voor extractie, één stem per reviewer | geaccepteerd |
 
 Detailbesluiten PM: alleen squash-merge; precies één `role:`-label per issue (de eigenaar).
 
@@ -50,5 +53,5 @@ Detailbesluiten PM: alleen squash-merge; precies één `role:`-label per issue (
 - **Licentie**: de repo is openbaar zonder licentie; keuze volgt later (geen MVP-blokker).
 - **E-mailadres in commits**: oudere commits tonen het persoonlijke adres van de product owner (issue #6).
 - **Budget voor de LLM-job**: een automatische job kost geld en botst met €0. Er is een budgetbesluit nodig in de ADR van de interpretatie-job.
-- **YouTube-transcripts**: juridisch grijs. Voorlopig geschreven reviews als bron, en de video als link.
+- **Toegang tot reviewer-data (hoog)**: transcripts mogen volgens ADR-0003, maar YouTube gaf in de pilot Vomero 18 (PR #13) twee keer direct HTTP 429. Ook sluiten Doctors of Running, Road Trail Run, Runner's World en The Running Channel AI uit in robots.txt, en dat respecteren we. In de pilot waren maar 2 reviewers bruikbaar (BITR, WearTesters). Dit bedreigt de reviewer-bereiken uit de brief. Opties: reviewers om toestemming vragen, de PO kijkt video's zelf, of een andere route (bijv. labdata). Bespreken in de sessie (A4).
 - **Gratis database**: pauzeert mogelijk bij inactiviteit. Waarschijnlijk geen probleem, omdat de dagelijkse scraper elke dag schrijft. DevOps verifieert dit in de stack-ADR, samen met de limieten, het voorkomen van lock-in (standaard Postgres) en een vangnet voor de zoekbalk.
