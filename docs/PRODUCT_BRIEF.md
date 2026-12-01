@@ -1,6 +1,6 @@
 # Product brief — Hardloopschoen vergelijker
 
-_Laatst bijgewerkt: 30 november 2026_
+_Laatst bijgewerkt: 1 december 2026_
 
 ## Visie
 Eén plek waar alle informatie over hardloopschoenen samenkomt, zodat je schoenen echt eerlijk naast elkaar kunt leggen, met een mobile-first UI die complexiteit begrijpelijk maakt.
@@ -23,6 +23,7 @@ Hobbyproject, nog zonder verdienmodel. Primair doel: een case om agentic buildin
 4. Talen: Engels en Nederlands; markt: Europa
 5. Aanbevolen winkels aangepast aan de locatie van de gebruiker ("We zien dat je in NL bent, wil je overschakelen naar NL?")
 6. Merken: Nike, New Balance, Asics, Adidas, On, HOKA, Puma, Saucony
+7. Alleen wegschoenen; trail- en road-to-trail-schoenen komen na de MVP
 
 Optioneel in MVP: een eigen (oudere) schoen van de gebruiker kunnen toevoegen aan de vergelijking.
 
@@ -33,21 +34,23 @@ Optioneel in MVP: een eigen (oudere) schoen van de gebruiker kunnen toevoegen aa
 
 ## Detailpagina — inhoud
 - Samenvatting met de belangrijkste cijfers, met daaronder diepere details
+- Eigen samenvatting van 4 regels (EN/NL), geen tekst van de fabrikant
 - Pros & cons
 - Vaste kenmerken: zoolduurzaamheid, type foam, responsiviteit, demping, steun, materiaal van de upper (uit te werken in een aparte sessie over specs)
 - Beschikbaarheid (prioriteit): is de schoen verkrijgbaar, per land; de merkwebsite is de eerste aanbieder, plus 3–4 andere aanbieders waar de schoen zeker te koop is
 - Prijs (secundair): de adviesprijs van het merk, opgeslagen per land
-- Reviews van reviewers naast elkaar getoond, met links naar hun video's
+- Reviews van reviewers naast elkaar getoond, met een kort citaat per reviewer (met vertaling als het in een andere taal is) en links naar hun review (artikel, en video als die er is)
 - Alternatieven met een likeness score en uitleg
+- "Wat is nieuw": een vergelijking met de vorige versie (alleen objectieve specs, zoals stack, drop, gewicht, foam en plaat), los van de alternatieven. Alleen getoond als de vorige versie in de database staat
 
 ## Databeleid
 - **Objectieve specs** (stack height, drop e.d.): de fabrikant is de bron van waarheid
 - **Subjectieve kenmerken**: fabrikant, labdata en reviewers wegen even zwaar; reviewers leveren een bereik per kenmerk
 - **Gewicht**: omrekenen per maat (interpolatie vanaf de referentiemaat), gelabeld als schatting
 - **Productfoto's**: zoveel mogelijk van de merkwebsite
-- **Reviewers**: minimaal 5.000 abonnees, met het reviewen van (hardloop)schoenen als hoofdactiviteit
+- **Reviewers**: minimaal 1.000 abonnees (op het grootste kanaal), met het reviewen van (hardloop)schoenen als hoofdactiviteit, minstens 20 geschreven schoenreviews, actief in de afgelopen 12 maanden, en de schoen zelf gelopen. Hardloopmagazines mogen ook als ze waarde toevoegen: een eigen geschreven test waarin de schoen echt is gelopen, oordelen over onze kenmerken, en bij voorkeur een eigen perspectief (bijv. Nederlands- of Duitstalig)
 - **Archief**: schoenen die niet meer verkocht worden blijven in de database (status "niet meer verkrijgbaar"), zodat ze vergeleken kunnen worden
-- **Beschikbaarheid boven prijs**: valideren dat een schoen verkrijgbaar is weegt zwaarder dan precieze prijzen; geen focus op affiliate-attributie. Voor de MVP: beschikbaarheid per model per land (niet per maat). Bij voorkeur uitlezen via gestructureerde data (schema.org `availability`)
+- **Beschikbaarheid boven prijs**: valideren dat een schoen verkrijgbaar is weegt zwaarder dan precieze prijzen; geen focus op affiliate-attributie. Voor de MVP: beschikbaarheid per versie per land (bijv. Pegasus 42 in NL; niet per maat). Bij voorkeur uitlezen via gestructureerde data (schema.org `availability`)
 
 ## Bouwen
 - Multi-agent team via Claude CLI: PM, UX designer, frontend, backend, DevOps, QA

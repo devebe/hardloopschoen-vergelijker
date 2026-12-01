@@ -1,6 +1,6 @@
 # ADR-0003: YouTube-transcripts gebruiken om reviewer-scores te extraheren
 
-- **Status:** geaccepteerd (akkoord product owner, 30 november 2026)
+- **Status:** vervangen door ADR-0004 (geaccepteerd op 30 november 2026; vervangen op 1 december 2026)
 - **Datum:** 2026-11-30
 - **Betrokken:** product owner, PM, backend
 - **Wijzigt:** ADR-0001 (de regel "transcripts alleen als het aantoonbaar mag")
