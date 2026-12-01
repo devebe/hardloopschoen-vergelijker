@@ -1,0 +1,53 @@
+# Spike voor issue #24: wordt de scraper vanaf een GitHub Actions-runner (datacenter-IP) geblokkeerd?
+# Draait alleen bij een push op de spike-branch. Niet bedoeld voor main.
+name: spike-actions-ip
+
+on:
+  push:
+    branches: [spike/actions-ip]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spike-actions-ip
+  cancel-in-progress: false
+
+jobs:
+  spike:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Crawl-delay-parser testen
+        run: bash spikes/actions-ip/test-crawl-delay.sh
+
+      - name: robots.txt en productpagina's ophalen
+        env:
+          OUT: ${{ runner.temp }}/results.tsv
+        run: bash spikes/actions-ip/run.sh
+
+      - name: Samenvatting
+        if: always()
+        env:
+          OUT: ${{ runner.temp }}/results.tsv
+        run: |
+          {
+            echo "## Spike: scraper vanaf GitHub Actions"
+            echo
+            echo "Runner: $(uname -sr), $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo
+            echo "| Bron | Soort | Land | Verzoek | Status | KB | Crawl-delay | Blokkade | JSON-LD-blokken | JSON-LD types | JSON-LD availability | Microdata Product | Microdata availability | Titel |"
+            echo "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"
+            tail -n +2 "$OUT" | awk -F'\t' '{ gsub(/\|/, "/", $10); printf "| %s | %s | %s | %s | %s | %d | %s | %s | %s | %s | %s | %s | %s | %s |\n", $1,$2,$3,$4,$5,$6/1024,$8,$9,$11,$12,$13,$14,$15,$10 }'
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat "$OUT"
+
+      - name: Resultaten bewaren (alleen kenmerken, geen HTML)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spike-actions-ip-results
+          path: ${{ runner.temp }}/results.tsv
+          retention-days: 30
