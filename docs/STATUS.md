@@ -21,7 +21,7 @@ De datamodel-sessie is afgerond: alle agendapunten A1–A10 zijn besproken (besl
 - **Toestemmingsverzoeken** verstuurd door de PO aan Doctors of Running, Road Trail Run en The Run Testers (1 december).
 
 ## In review
-- **PR (sessie)**, branch `docs/sessie-a2`: besluitenlog A2–A10 en V9–V12, ADR-0004, briefwijzigingen, deze status. Klaar om te mergen.
+- **PR #17, sessie**, branch `docs/sessie-a2`: besluitenlog A2–A10 en V9–V12, ADR-0004, briefwijzigingen, deze status. Klaar om te mergen.
 - **PR #15, bronnenonderzoek reviewers** (ronde 1 en 2): klaar om te mergen. Sluit #14.
 - **PR #13, pilot Vomero 18**: voorgestelde scores (2 reviewers) en de inventaris van datapunten. Wacht op goedkeuring van de scores door de PO.
 - **PR #9, conceptdatamodel**: wordt vervangen door `docs/data-model.md` + datamodel-ADR en daarna gesloten, niet gemerged.
@@ -57,7 +57,7 @@ Detailbesluiten PM: alleen squash-merge; precies één `role:`-label per issue (
 | Optioneel: eigen schoen | open (optie b gekozen) |
 
 ## Wacht op de product owner
-- **Sessie-PR en PR #15 mergen.**
+- **PR #17 (sessie) en PR #15 mergen.**
 - **Pilotscores Vomero 18 goedkeuren** (PR #13).
 - **Aanbieders kiezen** zodra het onderzoek klaar is (issue #16).
 - **Antwoorden op de toestemmingsverzoeken** doorgeven.
