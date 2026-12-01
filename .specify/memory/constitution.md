@@ -18,10 +18,10 @@ Bouw alleen wat in de MVP-scope van `docs/PRODUCT_BRIEF.md` staat: zoeken, detai
 De MVP kost niets. Hosting, database, CI en andere diensten draaien op gratis tiers. Een plan dat geld kost of een betaalde dienst vereist, wordt niet uitgevoerd zonder ADR en akkoord van de product owner. Beperkingen van gratis tiers staan in `docs/ops.md`.
 
 ### III. EU-regio
-De database en de serverfuncties draaien in de EU (AVG, lage latency; zie `docs/TEAM.md`). Hoe statische bestanden worden uitgeleverd (bijv. via een CDN), volgt uit de stack-ADR.
+De database en de serverfuncties draaien in de EU (AVG, lage latency; zie `docs/TEAM.md`). Hoe statische bestanden worden uitgeleverd, staat in ADR-0006. De dagelijkse scraper mag op GitHub-runners buiten de EU draaien, omdat hij alleen openbare productdata verwerkt (geen persoonsgegevens) en naar de database in de EU schrijft (ADR-0006).
 
 ### IV. Mobile-first, licht, vooraf of server-side gerenderd
-Elke pagina wordt eerst voor mobiel ontworpen, wordt vooraf of server-side gerenderd en blijft licht. De UI volgt het design system van de UX designer (`docs/design/`). De concrete prestatie-eisen volgen uit een nog vast te stellen ADR; tot die er is, gelden de voorgestelde waarden in de brief als richtlijn.
+Elke pagina wordt eerst voor mobiel ontworpen, wordt vooraf of server-side gerenderd en blijft licht. De UI volgt het design system van de UX designer (`docs/design/`). De concrete prestatie-eisen staan in ADR-0006 en worden per PR bewaakt met Lighthouse CI.
 
 ### V. Tweetalig: EN en NL
 Alle gebruikersteksten bestaan in het Engels en het Nederlands, onder de paden `/en/` en `/nl/`. Geen hardcoded teksten in één taal.
@@ -44,4 +44,4 @@ De dagelijkse scraper gebruikt geen LLM. Interpretatie met een LLM gebeurt in de
 - Elke spec en elk plan bevat een korte constitution-check: welke principes raakt dit, en is er een conflict met de brief of een ADR? Bij een conflict stopt het werk tot de PM het heeft opgelost.
 - Wijzigt de brief of wordt een ADR geaccepteerd die deze principes raakt, dan werkt de PM deze constitution bij.
 
-**Versie**: 1.0.1 | **Vastgesteld**: 2026-11-30 | **Laatst gewijzigd**: 2026-11-30
+**Versie**: 1.1.0 | **Vastgesteld**: 2026-11-30 | **Laatst gewijzigd**: 2026-12-01

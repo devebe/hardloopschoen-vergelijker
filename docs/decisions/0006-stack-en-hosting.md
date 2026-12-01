@@ -1,6 +1,6 @@
 # ADR-0006: Stack, hosting en prestatie-eisen
 
-- **Status:** voorgesteld
+- **Status:** geaccepteerd (akkoord product owner, 1 december 2026)
 - **Datum:** 2026-12-01
 - **Betrokken:** DevOps (opsteller), frontend, backend, QA, PM, product owner
 
