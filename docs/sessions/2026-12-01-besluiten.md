@@ -59,6 +59,7 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | A7.1 | Landen (O16) | **MVP: NL, BE, DE.** Later: FR en ES erbij (optie c). Valt binnen "markt: Europa" uit de brief; geen briefwijziging | dit log; datamodel-ADR |
 | A7.2 | Maten (O17) | **Intern voetlengte in mm**; op de site standaard **EU-maat**, US/UK als optie. Gewicht vergelijken op **heren-EU 42**, geïnterpoleerd en gelabeld als schatting ("≈") | dit log; datamodel-ADR |
 | A4.9 | Toestemming vragen | **Nu al, niet pas na de MVP.** Aan Doctors of Running, Road Trail Run en The Run Testers. De PM schrijft het bericht (Engels, hobbyproject, eerlijk over het gebruik van AI); **de PO verstuurt het zelf vanaf zijn eigen e-mailadres**. Per bron wordt vastgelegd: toestemming ja/nee, datum en reikwijdte; niet de e-mail zelf (openbare repo). Bij toestemming vervalt de opt-out voor ons en schuift de bron naar de startlijst | dit log; datamodel-ADR |
+| A4.10 | Toestemming: verstuurd | **Verzonden op 1 december 2026** door de PO aan Doctors of Running, Road Trail Run en The Run Testers (Engels). De PM maakte concepten in Apple Mail; de PO las ze en verstuurde ze zelf. Antwoorden: nog geen | dit log |
 
 ## Open agendapunten
 - **Toegang tot reviewers**: beslist in V9 (alleen geschreven reviews).
@@ -68,6 +69,6 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 - A4: **afgerond**, behalve het goedkeuren van de pilotscores (PR #13).
 - A5: **afgerond**.
 - A6: **afgerond**.
-- Toestemming vragen: besloten in A4.9; de PO verstuurt de berichten.
+- Toestemming vragen: verstuurd op 1 december (A4.10); wacht op antwoorden.
 - A7: **afgerond**.
 - A8 t/m A10: open.
