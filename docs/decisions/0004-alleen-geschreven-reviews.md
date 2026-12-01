@@ -1,6 +1,6 @@
 # ADR-0004: Reviewer-scores alleen uit geschreven reviews
 
-- **Status:** voorgesteld (besluit van de product owner op 30 november 2026; deze ADR legt het vast)
+- **Status:** geaccepteerd (besluit product owner 30 november 2026; ADR akkoord 1 december 2026)
 - **Datum:** 2026-12-01
 - **Betrokken:** product owner, PM, backend
 - **Vervangt:** ADR-0003. **Wijzigt:** ADR-0001 (de regel over transcripts)
