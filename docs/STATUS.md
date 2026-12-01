@@ -1,9 +1,9 @@
 # Status
 
-_Bijgehouden door de PM. Laatst bijgewerkt: 1 december 2026 (einde datamodel-sessie)_
+_Bijgehouden door de PM. Laatst bijgewerkt: 1 december 2026 (datamodel vastgelegd)_
 
 ## Fase
-De datamodel-sessie is afgerond: alle agendapunten A1–A10 zijn besproken (besluitenlog `docs/sessions/2026-12-01-besluiten.md`). Volgende stap: backend werkt de besluiten uit in `docs/data-model.md` en de datamodel-ADR. Nog geen productcode.
+Het datamodel is vastgelegd: `docs/data-model.md`, ADR-0005 (geaccepteerd) en `docs/rubric-v1.md`, op basis van de besluitenlog (A1–A10, V1–V12, D1–D18). Volgende stap: de stack-ADR en de Spec Kit-spec voor de startdata. Nog geen productcode.
 
 ## Afgerond
 - **Repo openbaar** (ADR-0002) met ruleset `main-protection` op `main`: PR verplicht, geen force push/delete, **alleen squash-merge**. Verplichte CI-checks volgen zodra er CI is.
@@ -19,20 +19,21 @@ De datamodel-sessie is afgerond: alle agendapunten A1–A10 zijn besproken (besl
   - Eigen samenvatting van 4 regels per schoen; citaten zichtbaar met vertaling.
   - Eigen schoen: kiezen uit de database (optioneel MVP-onderdeel).
 - **Toestemmingsverzoeken** verstuurd door de PO aan Doctors of Running, Road Trail Run en The Run Testers (1 december).
+- **Datamodel** (PR #21): `docs/data-model.md`, ADR-0005, rubric v1; open punten P1–P14 besloten (D1–D15). Brief: tweedehands vinden na de MVP.
+- **Bronnenonderzoek reviewers** (PR #15): startlijst van 6 reviewers.
+- **Aanbieders gekozen** (D16–D17): NL Zalando, Runnersworld, Intersport, Sport 2000; BE Zalando, Runners' lab + een NL-winkel die naar BE levert; DE Zalando, SportScheck, Intersport, engelhorn.
 
 ## In review
-- **PR #17, sessie**, branch `docs/sessie-a2`: besluitenlog A2–A10 en V9–V12, ADR-0004, briefwijzigingen, deze status. Klaar om te mergen.
-- **PR #15, bronnenonderzoek reviewers** (ronde 1 en 2): klaar om te mergen. Sluit #14.
+- **PR #20, aanbiedersonderzoek**: wacht op de controles van issue #22 (voorwaarden, levering NL→BE, Run2Day, Puma).
 - **PR #13, pilot Vomero 18**: voorgestelde scores (2 reviewers) en de inventaris van datapunten. Wacht op goedkeuring van de scores door de PO.
-- **PR #9, conceptdatamodel**: wordt vervangen door `docs/data-model.md` + datamodel-ADR en daarna gesloten, niet gemerged.
 
 ## Lopend
-- **Aanbiedersonderzoek** (backend, issue #16): 5–8 kandidaten per land (NL, BE, DE); de PO kiest er 3–4 per land.
+- **Controle aanbieders** (backend, issue #22).
 
 ## Volgende stappen
-1. **Datamodel uitwerken** (backend): `docs/data-model.md` + datamodel-ADR (voorgesteld → PO) + rubric v1, op basis van de besluitenlog.
-2. **Spec Kit-spec voor de startdata-feature** (`specs/`), opgeknipt in issues.
-3. **Stack- en hosting-ADR** (DevOps), met een spike voor de scraper vanaf GitHub Actions.
+1. **Spec Kit-spec voor de startdata-feature** (`specs/`), opgeknipt in issues.
+2. **Stack- en hosting-ADR** (DevOps), met een spike voor de scraper vanaf GitHub Actions.
+3. **Design system en schermontwerpen** (UX), te beginnen met de detailpagina.
 4. **Dagelijkse LLM-interpretatie-job uitwerken** (backend + DevOps + QA), nu alleen voor geschreven bronnen (ADR-0004). Eisen in `docs/interpretation-job.md`; ADR met budget.
 
 ## Genomen beslissingen
@@ -42,6 +43,7 @@ De datamodel-sessie is afgerond: alle agendapunten A1–A10 zijn besproken (besl
 | [0002](decisions/0002-repo-inrichting-en-zichtbaarheid.md) | Repo-inrichting en zichtbaarheid (openbaar maken voor gratis branch protection) | geaccepteerd |
 | [0003](decisions/0003-youtube-transcripts-voor-extractie.md) | YouTube-transcripts voor extractie van reviewer-scores | vervangen door ADR-0004 |
 | [0004](decisions/0004-alleen-geschreven-reviews.md) | Reviewer-scores alleen uit geschreven reviews | geaccepteerd |
+| [0005](decisions/0005-datamodel.md) | Datamodel voor de MVP | geaccepteerd |
 
 Detailbesluiten PM: alleen squash-merge; precies één `role:`-label per issue (de eigenaar).
 
@@ -52,14 +54,13 @@ Detailbesluiten PM: alleen squash-merge; precies één `role:`-label per issue (
 | Detailpagina | open (inhoud vastgelegd in de sessie) |
 | Vergelijking met 3 meest gelijkende schoenen | open (likeness v0 vastgelegd) |
 | EN/NL | open |
-| Winkels per locatie | open (aanbieders in onderzoek) |
-| Startdata (Puma, Nike, Saucony; alleen wegschoenen) | open (datamodel volgt) |
+| Winkels per locatie | open (aanbieders gekozen, controle loopt) |
+| Startdata (Puma, Nike, Saucony; alleen wegschoenen) | open (datamodel vastgelegd) |
 | Optioneel: eigen schoen | open (optie b gekozen) |
 
 ## Wacht op de product owner
-- **PR #17 (sessie) en PR #15 mergen.**
 - **Pilotscores Vomero 18 goedkeuren** (PR #13).
-- **Aanbieders kiezen** zodra het onderzoek klaar is (issue #16).
+- **PR #20 mergen** zodra de controles van issue #22 klaar zijn.
 - **Antwoorden op de toestemmingsverzoeken** doorgeven.
 - **Issue #6**: e-mailadres afschermen voor nieuwe commits.
 - **Webworkflows van het Project-bord aanzetten** (issue #10).
