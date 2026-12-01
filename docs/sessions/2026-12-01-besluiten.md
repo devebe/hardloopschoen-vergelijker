@@ -15,7 +15,14 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | V7 | Vervolg reviewer-data | De PO wil specifiek **Ben Parkes** en **Sagasu Running** proberen. Backend doet één beheerste poging per video (geen omzeiling) en zoekt eerst een geschreven versie. Daarna de inventaris van datapunten (V5). Toestemming van reviewers vragen (ADR-0003 optie 4) blijft open als agendapunt | dit log |
 | V8 | Uitkomst vervolg (PR #13) | Ben Parkes: weer HTTP 429, gestopt. Sagasu Running: geen poging. Geen van beiden heeft een geschreven versie of een opt-out. YouTube-transcripts zijn vanaf de machine van de PO **in de praktijk niet bruikbaar**. De inventaris van datapunten is klaar (`docs/pilots/2026-11-vomero-18-datapunten.md`), met een voorstel voor A3 | dit log; input voor A3/A4/A6 |
 
+
+## Sessie, 1 december 2026
+
+| # | Onderwerp | Besluit | Vastgelegd in |
+|---|---|---|---|
+| A1 | Startmerken | **Puma, Nike, Saucony**; On als reserve. Saucony onder voorbehoud van een korte spike (specs niet in de server-HTML). Nike-stack via handmatige invoer van de fabrikantpagina of een labwaarde (O3, volgt bij A3) | dit log; datamodel-ADR |
+
 ## Open agendapunten
 - **Nieuw: toegang tot reviewers.** Toestemming vragen aan reviewers (welke, wie stuurt het bericht)? Voorstel: bespreken bij A4.
-- A1 Startmerken: voorgelegd (advies Puma, Nike, Saucony), nog geen antwoord. Morgen verder.
-- A2 t/m A10: morgen.
+
+- A2 t/m A10: open.
