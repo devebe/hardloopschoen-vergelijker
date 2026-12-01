@@ -96,3 +96,6 @@ Backend vond bij het uitwerken (PR #21) 14 punten die de log niet dekte. Uitwerk
 | D13 (P13) | Foto | Eén per gender, anders één per versie | PM |
 | D14 (P14) | Vertaling citaten | Ja, zodra de taal afwijkt van de paginataal | PM |
 | D15 | ADR-0005 en brief | **ADR-0005 (datamodel) geaccepteerd.** Brief, "Na de MVP": "Schoenen die niet meer verkocht worden (het archief) tweedehands helpen vinden" (akkoord PO) | ADR-0005; `docs/PRODUCT_BRIEF.md` |
+| D16 | Aanbieders (A8.2, PR #20) | **NL**: Zalando NL, Runnersworld, Intersport NL, Sport 2000 NL. **BE**: Zalando BE, Runners' lab, plus **een NL-winkel die naar BE levert** (bijv. Runnersworld), mits levering naar BE bevestigd is; anders blijft BE op 2 + de merkwebsite. **DE**: Zalando DE, SportScheck, Intersport DE, engelhorn. Telkens de merkwebsite als aanbieder #1 | PO |
+| D17 | Marktplaatsen | Een aanbod van een partnerverkoper (Zalando, bol) telt als "zeker te koop" zolang de pagina op voorraad aangeeft (A8.1) | PO |
+| D18 | Vervolg aanbieders (PM) | Vóór er parsers komen: voorwaarden van de gekozen aanbieders controleren op een TDM-voorbehoud (o.a. § 44b UrhG), levering van de NL-winkel naar BE bevestigen, Run2Day opnieuw proberen. Puma bij Zalando en engelhorn bevestigen | PM |
