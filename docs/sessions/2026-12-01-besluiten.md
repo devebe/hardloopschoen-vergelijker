@@ -75,3 +75,27 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 - Antwoorden op de toestemmingsverzoeken (A4.10).
 
 Volgende stap: backend werkt de besluiten uit in `docs/data-model.md` en de **datamodel-ADR** (status "voorgesteld", ter goedkeuring aan de PO), plus rubric v1. Daarna een Spec Kit-spec voor de startdata-feature.
+
+## Na de sessie: open punten datamodel (1 december 2026)
+Backend vond bij het uitwerken (PR #21) 14 punten die de log niet dekte. Uitwerking in `docs/data-model.md` §12.
+
+| # | Punt | Besluit | Door |
+|---|---|---|---|
+| D1 (P1) | Breedte bereik per bron | 3 waarden: `max − min ≤ 2` | PM |
+| D2 (P2) | Weergave bij 1 bron | Het bereik van die bron, met "gebaseerd op 1 bron" | PM |
+| D3 (P3) | Ontbrekende fabrikantwaarden (o.a. Nike-stack) | **Meting door een toegelaten reviewer mag als vulling, gelabeld** ("gemeten door {reviewer}"). Volgorde: fabrikant → handmatig vanaf de fabrikantpagina → reviewermeting. Vult A3.4 aan; geen labdata (A4.3 blijft) | PO |
+| D4 (P4) | Set "gebruik" | Fabrikantcategorie + wat ≥ 2 reviewers zeggen, goedgekeurd door de PO | PM |
+| D5 (P5) | Fabrikantlabels → schaal | Tabel per merk, eenmalig voorgelegd aan de PO | PM |
+| D6 (P6) | Pros & cons | **Eén lijst per schoen** (max. 3 + 3), met bronnen | PO |
+| D7 (P7) | Gearchiveerde schoenen in de top 3 | **Nee**; via "eigen schoen" blijven ze vergelijkbaar. Idee van de PO voor na de MVP: helpen ze tweedehands te vinden | PO |
+| D8 (P8) | Andere versies van hetzelfde model in de top 3 | **Nee**, de top 3 toont echte alternatieven. Uitzondering: de GTX-variant (A2.5) | PO |
+| D9 (P9) | Stabiliteit binnen gewicht 10 | 50/50 score en steuntype; bijstellen bij kalibratie | PM |
+| D10 (P10) | Uitschieterregel | Vanaf 3 reviewers ≥ 3 punten van de rest; bij 2 alleen "tegenspraak" | PM |
+| D11 (P11) | Status "aangekondigd" | Niet in de MVP | PM |
+| D12 (P12) | Maatadvies bij gelijke stand | Meerderheid; anders "wisselend" | PM |
+| D13 (P13) | Foto | Eén per gender, anders één per versie | PM |
+| D14 (P14) | Vertaling citaten | Ja, zodra de taal afwijkt van de paginataal | PM |
+| D15 | ADR-0005 en brief | **ADR-0005 (datamodel) geaccepteerd.** Brief, "Na de MVP": "Schoenen die niet meer verkocht worden (het archief) tweedehands helpen vinden" (akkoord PO) | ADR-0005; `docs/PRODUCT_BRIEF.md` |
+| D16 | Aanbieders (A8.2, PR #20) | **NL**: Zalando NL, Runnersworld, Intersport NL, Sport 2000 NL. **BE**: Zalando BE, Runners' lab, plus **een NL-winkel die naar BE levert** (bijv. Runnersworld), mits levering naar BE bevestigd is; anders blijft BE op 2 + de merkwebsite. **DE**: Zalando DE, SportScheck, Intersport DE, engelhorn. Telkens de merkwebsite als aanbieder #1 | PO |
+| D17 | Marktplaatsen | Een aanbod van een partnerverkoper (Zalando, bol) telt als "zeker te koop" zolang de pagina op voorraad aangeeft (A8.1) | PO |
+| D18 | Vervolg aanbieders (PM) | Vóór er parsers komen: voorwaarden van de gekozen aanbieders controleren op een TDM-voorbehoud (o.a. § 44b UrhG), levering van de NL-winkel naar BE bevestigen, Run2Day opnieuw proberen. Puma bij Zalando en engelhorn bevestigen | PM |

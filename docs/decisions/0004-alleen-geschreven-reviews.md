@@ -15,7 +15,7 @@ ADR-0003 stond toe om YouTube-transcripts te gebruiken om reviewer-scores te ext
 
 ## Beslissing
 We kiezen **optie 3**.
-- Scores (een bereik per kenmerk) en pros & cons komen **alleen uit geschreven reviews** van toegelaten reviewers (≥ 5.000 abonnees, schoenreviews als hoofdactiviteit), volgens de rubric en met goedkeuring van de PO (ADR-0001).
+- Scores (een bereik per kenmerk) en pros & cons komen **alleen uit geschreven reviews** van toegelaten reviewers (volgens de toelatingscriteria in de brief; sinds besluit A4.6 van 1 december: ≥ 1.000 bereik met een kwaliteitslat), volgens de rubric en met goedkeuring van de PO (ADR-0001).
 - **Geen YouTube-transcripts**, geen ondertitels, geen audio of video.
 - **Video's blijven zichtbaar en klikbaar** als bron bij de schoen, ook van reviewers die alleen op video publiceren. Ze tellen niet mee in het bereik.
 - Bewijs per score is een kort citaat (één zin) met de URL van het artikel.
