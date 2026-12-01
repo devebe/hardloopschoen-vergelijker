@@ -31,6 +31,7 @@ Optioneel in MVP: een eigen (oudere) schoen van de gebruiker kunnen toevoegen aa
 - Login via magic link (e-mail), met opgeslagen voorkeuren (schoenmaat, filters, eigen schoenen)
 - Promptbox om in gewone taal te zoeken
 - 3D-weergave (eerst haalbaarheid onderzoeken)
+- Schoenen die niet meer verkocht worden (het archief) tweedehands helpen vinden
 
 ## Detailpagina — inhoud
 - Samenvatting met de belangrijkste cijfers, met daaronder diepere details

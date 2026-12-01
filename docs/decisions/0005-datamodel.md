@@ -1,6 +1,6 @@
 # ADR-0005: Datamodel voor de MVP
 
-- **Status:** voorgesteld
+- **Status:** geaccepteerd (akkoord product owner, 1 december 2026)
 - **Datum:** 2026-12-01
 - **Betrokken:** product owner, PM, backend, frontend, QA
 

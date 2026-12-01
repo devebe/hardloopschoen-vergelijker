@@ -95,3 +95,4 @@ Backend vond bij het uitwerken (PR #21) 14 punten die de log niet dekte. Uitwerk
 | D12 (P12) | Maatadvies bij gelijke stand | Meerderheid; anders "wisselend" | PM |
 | D13 (P13) | Foto | Eén per gender, anders één per versie | PM |
 | D14 (P14) | Vertaling citaten | Ja, zodra de taal afwijkt van de paginataal | PM |
+| D15 | ADR-0005 en brief | **ADR-0005 (datamodel) geaccepteerd.** Brief, "Na de MVP": "Schoenen die niet meer verkocht worden (het archief) tweedehands helpen vinden" (akkoord PO) | ADR-0005; `docs/PRODUCT_BRIEF.md` |
