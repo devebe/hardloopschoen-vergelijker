@@ -47,7 +47,7 @@ Optioneel in MVP: een eigen (oudere) schoen van de gebruiker kunnen toevoegen aa
 - **Subjectieve kenmerken**: fabrikant, labdata en reviewers wegen even zwaar; reviewers leveren een bereik per kenmerk
 - **Gewicht**: omrekenen per maat (interpolatie vanaf de referentiemaat), gelabeld als schatting
 - **Productfoto's**: zoveel mogelijk van de merkwebsite
-- **Reviewers**: minimaal 5.000 abonnees, met het reviewen van (hardloop)schoenen als hoofdactiviteit
+- **Reviewers**: minimaal 5.000 abonnees, met het reviewen van (hardloop)schoenen als hoofdactiviteit. Hardloopmagazines mogen ook als ze waarde toevoegen: een eigen geschreven test waarin de schoen echt is gelopen, oordelen over onze kenmerken, en bij voorkeur een eigen perspectief (bijv. Nederlands- of Duitstalig)
 - **Archief**: schoenen die niet meer verkocht worden blijven in de database (status "niet meer verkrijgbaar"), zodat ze vergeleken kunnen worden
 - **Beschikbaarheid boven prijs**: valideren dat een schoen verkrijgbaar is weegt zwaarder dan precieze prijzen; geen focus op affiliate-attributie. Voor de MVP: beschikbaarheid per versie per land (bijv. Pegasus 42 in NL; niet per maat). Bij voorkeur uitlezen via gestructureerde data (schema.org `availability`)
 
