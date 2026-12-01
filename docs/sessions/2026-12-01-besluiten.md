@@ -39,10 +39,14 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | A3.3 | Gebruik | **Een set** in plaats van één categorie (bijv. rustig + lang + herstel). Tempo-geschiktheid volgt uit de set | dit log; datamodel-ADR |
 | A3.4 | Ontbrekende fabrikantwaarden (O3) | Volgorde: (a) handmatige invoer vanaf de fabrikantpagina met bron-URL, (b) labwaarde, gelabeld "labmeting" (afhankelijk van A4: hergebruik toegestaan?), anders leeg. De fabrikant overschrijft zodra die publiceert | dit log; datamodel-ADR |
 | A3.5 | Samenvattingscijfers (O9) | Bovenaan de detailpagina: **demping, responsiviteit, drop, gewicht** (≈ in de maat van de gebruiker, volgt de heren/dames-toggle) + de labels **ondergrond** en **gebruik**. Alle overige kenmerken staan in de diepere details eronder ("stats for nerds", al in de brief) | dit log; datamodel-ADR; UX-spec detailpagina |
+| A4.1 | Startlijst reviewers (O12) | **Backend onderzoekt 10–15 sites met geschreven reviews** (EN, NL, DE) tegen de criteria: geschreven review, ≥ 5.000 bereik, schoenreviews als hoofdactiviteit, geen AI-opt-out, geen bot-blokkade. De PO kiest daaruit de startlijst. Voor sites zonder abonnees telt het **grootste kanaal** (YouTube, Instagram, nieuwsbrief), vastgelegd met datum. Basis uit de pilot: Believe in the Run (voldoet), WearTesters (abonnees nog controleren) | dit log; ADR-0004; datamodel-ADR |
+| A4.2 | Minimum aantal bronnen (O10) | **1 bron**: de waarde tonen met "gebaseerd op 1 bron". **Vanaf 2 bronnen**: een bereik. Fabrikant, lab en reviewers zijn elk één groep; de groepen wegen even zwaar. Binnen de reviewers telt elke reviewer één keer, ook bij meerdere testers in één artikel | dit log; datamodel-ADR |
+| A4.3 | Labdata (O11) | **Geen labdata in de MVP.** Ontbrekende fabrikantwaarden worden handmatig ingevoerd vanaf de fabrikantpagina (A3.4); de labstap uit A3.4 vervalt voor de MVP | dit log; datamodel-ADR |
 
 ## Open agendapunten
-- **Toegang tot reviewers**: beslist in V9 (alleen geschreven reviews). Bij A4 nog open: startlijst, minimum aantal bronnen voor een bereik, labdata.
+- **Toegang tot reviewers**: beslist in V9 (alleen geschreven reviews).
 
 - A2: **afgerond**.
 - A3: **afgerond**.
-- A4 t/m A10: open.
+- A4: **afgerond**, behalve de startlijst (wacht op het bronnenonderzoek van backend) en het goedkeuren van de pilotscores (PR #13).
+- A5 t/m A10: open.
