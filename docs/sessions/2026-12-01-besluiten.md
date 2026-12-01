@@ -24,9 +24,10 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | A2.1 | Versie = schoen (O5) | **Elke versie is een eigen schoen** (Pegasus 41 en 42 apart): eigen pagina, specs en reviews, gekoppeld via `predecessor_id`. Onderbouwing uit de pilot: Vomero 18 heeft +6 mm stack en +19% gewicht t.o.v. de 17 | dit log; datamodel-ADR |
 | A2.2 | Voorganger | De voorganger lijkt niet altijd op de nieuwe versie. Daarom komt er een **aparte vergelijking voorganger ↔ huidige versie** (eigen tabel), los van de 3 meest gelijkende schoenen. Open: valt de voorganger uit de top 3, en hoort de tabel in de MVP (wijziging brief, detailpagina)? | dit log; datamodel-ADR; UX-spec detailpagina |
 | A2.3 | Colorways (O6, deels) | **Colorways niet in de MVP.** Eén productfoto per versie (van de merkwebsite). Uitwerking PM: geen `colorway`-entiteit in de MVP; de fabrikantcodes en GTIN's van een versie komen als lijst op `shoe_version` (nodig om aanbiederpagina's te matchen). Beschikbaarheid wordt per versie geaggregeerd ("minstens één colorway op voorraad"). Colorways met eigen foto's volgen na de MVP | dit log; datamodel-ADR |
+| A2.4 | Varianten en verwante modellen (O7) | **GTX en Trail zijn eigen schoenen** (eigen pagina, specs en reviews), gekoppeld aan de basisversie via `variant_of`. **Vomero Plus en Vomero Premium zijn eigen schoenen** met andere eigenschappen dan de Vomero 18: een apart `shoe_model`, geen variant. Uitwerking PM (voorstel): Wide is geen eigen schoen maar een breedte-optie van de versie | dit log; datamodel-ADR |
 
 ## Open agendapunten
 - **Nieuw: toegang tot reviewers.** Toestemming vragen aan reviewers (welke, wie stuurt het bericht)? Voorstel: bespreken bij A4.
 
-- A2: vraag 2b (heren/dames), A2.2 (voorganger: optie B en uitsluiten uit top 3?), 3 (GTX, Trail, Wide, Plus/Premium) en 4 (brief "per model" → "per versie") open.
+- A2: vraag 2b (heren/dames), A2.2 (voorganger: optie B en uitsluiten uit top 3?), A2.4 (varianten in de top 3?) en 4 (brief "per model" → "per versie") open.
 - A3 t/m A10: open.
