@@ -34,10 +34,11 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | A3.2 | Objectieve kenmerken | Stack hiel en voorvoet (mm), drop (mm; anders berekend, gelabeld als schatting), gewicht (g + referentiemaat/-systeem/-gender), **foam-naam (marketingnaam, bijv. ReactX) en foam-type (EVA / TPU / PEBA / supercritical-EVA / blend / onbekend) als twee aparte kenmerken**, materiaal upper, ondergrond (weg / trail / hybride), steuntype (neutraal / stabiliteit), plaat (geen / nylon-TPU / carbon), rocker (ja/nee), rubberdekking buitenzool (volledig / zones / minimaal), breedte-opties, opgegeven levensduur (km, optioneel). Plus **maatadvies** uit reviewer-consensus (klein / normaal / groot), geen score. Uitwerking PM: een schoen kan meerdere foams hebben (bijv. twee lagen); foam-naam is daarom een lijst, en het type wordt per naam bepaald via een redactionele mapping | dit log; datamodel-ADR |
 | A3.3 | Gebruik | **Een set** in plaats van één categorie (bijv. rustig + lang + herstel). Tempo-geschiktheid volgt uit de set | dit log; datamodel-ADR |
 | A3.4 | Ontbrekende fabrikantwaarden (O3) | Volgorde: (a) handmatige invoer vanaf de fabrikantpagina met bron-URL, (b) labwaarde, gelabeld "labmeting" (afhankelijk van A4: hergebruik toegestaan?), anders leeg. De fabrikant overschrijft zodra die publiceert | dit log; datamodel-ADR |
+| A3.5 | Samenvattingscijfers (O9) | Bovenaan de detailpagina: **demping, responsiviteit, drop, gewicht** (≈ in de maat van de gebruiker, volgt de heren/dames-toggle) + de labels **ondergrond** en **gebruik**. Alle overige kenmerken staan in de diepere details eronder ("stats for nerds", al in de brief) | dit log; datamodel-ADR; UX-spec detailpagina |
 
 ## Open agendapunten
 - **Nieuw: toegang tot reviewers.** Toestemming vragen aan reviewers (welke, wie stuurt het bericht)? Voorstel: bespreken bij A4.
 
 - A2: **afgerond**.
-- A3: deel 3 (samenvattingscijfers, O9) open.
+- A3: **afgerond**.
 - A4 t/m A10: open.
