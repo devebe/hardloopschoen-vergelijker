@@ -1,8 +1,14 @@
 # Schermspec: Hoe we werken
 
-_UX, 1 december 2026. Status: **voorgesteld**. Issue #30. URL: `/nl/over`, `/en/about` (D25, [IA §3](../information-architecture.md)). Mock: [`mockups/about.html`](../mockups/about.html) (NL en EN, te wisselen met een mockschakelaar)._
+_UX, 1 december 2026 (bijgewerkt na D28, D30, D32). Status: **voorgesteld**. Issue #30. URL: `/nl/over`, `/en/about` (D25, [IA §3](../information-architecture.md)). Mock: [`mockups/about.html`](../mockups/about.html) (NL en EN en licht/donker, te wisselen in de mockbalk)._
 
-Bronnen voor de inhoud: brief (MVP 8, databeleid), ADR-0001 (AI stelt voor, mens keurt goed), ADR-0004 (alleen geschreven reviews), data-model §5, §8, §9, besluiten A4.6, A4.8, A4.9, A6, A7.2, A8.1, A9.2, A9.3, D3, D19, D22, D25, en [jargon.md](../jargon.md).
+Bronnen voor de inhoud: brief (MVP 8, databeleid), ADR-0001 (AI stelt voor, mens keurt goed), ADR-0004 (alleen geschreven reviews), data-model §5, §8, §9, besluiten A4.6, A4.8, A4.9, A6, A7.2, A8.1, A9.1–A9.3, D3, D19, D22, D25, D28, D30, D32, en [jargon.md](../jargon.md).
+
+**Wat is er veranderd**
+- Nieuwe sectie **"Waar we AI gebruiken"** (`#ai`, D28): waar AI meedoet, waar niet, en welk model (Claude, D30). Alle AI-labels op de site linken hierheen.
+- "Geld en privacy": de **bezoekersstatistieken** (Cloudflare Web Analytics, zonder cookies) worden benoemd, met een link naar de **privacyverklaring** (D32).
+- Contact: **`[contactadres]`**, het projectadres dat de PO aanmaakt (D32).
+- Header, footer, iconen en de thema-schakelaar in de mock (D29, D31, D32).
 
 ---
 
@@ -26,12 +32,13 @@ Eén statische pagina die de vraag **"Kan ik deze cijfers vertrouwen?"** beantwo
 | 1 | Op deze pagina (inhoudsopgave) | Ankers; de pagina is lang op mobiel |
 | 2 | Waar de data vandaan komt (`#data`) | Basis van alles |
 | 3 | Hoe reviewer-scores tot stand komen (`#reviews`) | De kern van het onderscheid (bereiken, AI + mens) |
-| 4 | Schattingen en metingen (`#estimates`) | Verklaart ≈ en "gemeten door" |
-| 5 | Hoe we vergelijkbare schoenen kiezen (`#likeness`) | Gelinkt vanaf de vergelijkingspagina |
-| 6 | Beschikbaarheid en prijs (`#availability`) | Merkwebsite, adviesprijs, AI-prijszoeker |
-| 7 | Geld en privacy (`#money`) | Geen affiliatelinks; voorkeuren blijven in de browser |
-| 8 | Iets klopt niet? (`#contact`) | Contactregel (placeholder) |
-| 9 | Laatst bijgewerkt | Datum van de pagina en van de data |
+| 4 | Waar we AI gebruiken (`#ai`) | Direct na de scores: daar begint de AI-uitleg. Doel van alle AI-labels (D28) en de footerlink "Zo gebruiken we AI" |
+| 5 | Schattingen en metingen (`#estimates`) | Verklaart ≈ en "gemeten door" |
+| 6 | Hoe we vergelijkbare schoenen kiezen (`#likeness`) | Gelinkt vanaf de vergelijkingspagina |
+| 7 | Beschikbaarheid en prijs (`#availability`) | Merkwebsite, adviesprijs, AI-prijszoeker |
+| 8 | Geld en privacy (`#money`) | Geen affiliatelinks; statistieken zonder cookies; link naar de privacyverklaring |
+| 9 | Iets klopt niet? (`#contact`) | Contact via `[contactadres]` |
+| 10 | Laatst bijgewerkt | Datum van de pagina en van de data |
 
 Ankers zijn in beide talen gelijk (Engels, kort), zodat links vanuit andere pagina's niet per taal hoeven te verschillen.
 
@@ -44,7 +51,7 @@ Ankers zijn in beide talen gelijk (Engels, kort), zodat links vanuit andere pagi
 ```
 Mobiel                                    Desktop
 ┌─────────────────────────────────┐       ┌─────────────────────────────────────────────┐
-│ Comparun                🔍  EN  │       │ Comparun   [🔍 Zoek een schoen…]        EN  │
+│ Comparun               [🔍] [☰] │       │ Comparun  Alle sch.  Hoe we werken [🔍…] NL|EN│
 ├─────────────────────────────────┤       ├─────────────────────────────────────────────┤
 │ Hoe we werken                   │ H1    │ Hoe we werken                               │
 │ Comparun brengt de informatie … │       │ Comparun brengt de informatie …             │
@@ -80,12 +87,12 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 > **In het kort**
 > - Specs zoals stack, drop en gewicht komen van het merk.
 > - Scores komen alleen uit geschreven reviews van reviewers die de schoen zelf liepen.
-> - Een AI-model stelt de scores voor; een mens keurt ze goed.
+> - Een AI-model (Claude) stelt de scores, samenvattingen en vertalingen voor; een mens keurt alles goed.
 > - Een schatting heet bij ons een schatting (≈).
 > - We verdienen niets aan de schoen die je kiest.
 >
 > **Op deze pagina**
-> Waar de data vandaan komt · Hoe reviewer-scores tot stand komen · Schattingen en metingen · Hoe we vergelijkbare schoenen kiezen · Beschikbaarheid en prijs · Geld en privacy · Iets klopt niet?
+> Waar de data vandaan komt · Hoe reviewer-scores tot stand komen · Waar we AI gebruiken · Schattingen en metingen · Hoe we vergelijkbare schoenen kiezen · Beschikbaarheid en prijs · Geld en privacy · Iets klopt niet?
 >
 > ---
 >
@@ -121,6 +128,28 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 > **Citaten.** Bij elke reviewer staat een kort citaat, in de taal van de review. Is dat een andere taal dan deze pagina, dan staat er een vertaling onder, met het woord "Vertaling" ervoor. De vertaling is door het AI-model voorgesteld en samen met de score door een mens nagekeken.
 >
 > **Samenvatting en pluspunten.** De korte samenvatting en de plus- en minpunten bij elke schoen schrijven we zelf, op basis van de goedgekeurde reviews en de specs. Ook die stelt het AI-model voor en keurt een mens goed. We nemen geen tekst van het merk over.
+>
+> ---
+>
+> **Waar we AI gebruiken**
+>
+> We gebruiken AI op een paar vaste plekken, en altijd controleert een mens het resultaat voordat het online komt. Op de site staat er dan een label bij, zoals "Samengevat met AI, gecontroleerd door een mens".
+>
+> **Met AI, gecontroleerd door een mens:**
+> - de scores uit reviews (zie hierboven);
+> - de korte samenvatting bij elke schoen;
+> - de plus- en minpunten;
+> - de vertalingen van citaten.
+>
+> **Zonder AI:**
+> - de specs: van het merk, of gemeten door een reviewer;
+> - de beschikbaarheid en de adviesprijs: van de website van het merk;
+> - de vergelijkbare schoenen en de zin die uitlegt waarom: een vaste rekenregel;
+> - "Wat is nieuw": vaste zinnen, berekend uit de specs.
+>
+> **Welk model.** We gebruiken Claude, een AI-model van Anthropic, met een vaste beschrijving per kenmerk. Het model krijgt alleen de reviews en de specs, niets over jou.
+>
+> De knop "Vind de beste prijs met je AI-assistent" is iets anders: die opent een AI-assistent die jij kiest. Daar zitten wij niet tussen (zie "Beschikbaarheid en prijs").
 >
 > ---
 >
@@ -185,12 +214,13 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 >
 > - Geen affiliatelinks, geen advertenties, geen betaalde plaatsingen. Links naar merken, reviews en AI-assistenten zijn gewone links, zonder affiliatecode of trackingparameters. Een merk kan niet betalen voor een betere plek.
 > - Je maat, je land, heren of dames en je eigen schoen onthouden we alleen in je eigen browser. Er is geen account, en deze keuzes gaan niet naar ons.
+> - We tellen bezoeken met Cloudflare Web Analytics, zonder cookies en zonder je te volgen. Meer in onze privacyverklaring.
 >
 > ---
 >
 > **Iets klopt niet?**
 >
-> Zie je een fout, mis je een schoen, of ben je reviewer en wil je niet (meer) meedoen? Laat het ons weten via {contact}. Fouten passen we zo snel mogelijk aan. Wil een reviewer niet meedoen, dan gebruiken we de reviews van die reviewer niet meer.
+> Zie je een fout, mis je een schoen, of ben je reviewer en wil je niet (meer) meedoen? Mail naar [contactadres]. Fouten passen we zo snel mogelijk aan. Wil een reviewer niet meedoen, dan gebruiken we de reviews van die reviewer niet meer.
 >
 > _Deze pagina is bijgewerkt op 1 december 2026. De data is voor het laatst bijgewerkt op {datum}._
 
@@ -203,12 +233,12 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 > **In short**
 > - Specs such as stack, drop and weight come from the brand.
 > - Scores come only from written reviews by reviewers who ran in the shoe themselves.
-> - An AI model suggests the scores; a person approves them.
+> - An AI model (Claude) suggests the scores, summaries and translations; a person approves everything.
 > - When something is an estimate, we call it an estimate (≈).
 > - We don't earn anything from the shoe you choose.
 >
 > **On this page**
-> Where the data comes from · How reviewer scores are made · Estimates and measurements · How we choose similar shoes · Availability and price · Money and privacy · Something wrong?
+> Where the data comes from · How reviewer scores are made · Where we use AI · Estimates and measurements · How we choose similar shoes · Availability and price · Money and privacy · Something wrong?
 >
 > ---
 >
@@ -244,6 +274,28 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 > **Quotes.** Each reviewer has a short quote, in the language of the review. If that's a different language from this page, a translation follows, starting with the word "Translation". The translation was suggested by the AI model and checked by a person together with the score.
 >
 > **Summary and pros and cons.** We write the short summary and the pros and cons of each shoe ourselves, based on the approved reviews and the specs. These are also suggested by the AI model and approved by a person. We don't copy the brand's text.
+>
+> ---
+>
+> **Where we use AI**
+>
+> We use AI in a few fixed places, and a person always checks the result before it goes online. On the site, it then has a label, such as "Summarised with AI, checked by a person".
+>
+> **With AI, checked by a person:**
+> - the scores from reviews (see above);
+> - the short summary of each shoe;
+> - the pros and cons;
+> - the translations of quotes.
+>
+> **Without AI:**
+> - the specs: from the brand, or measured by a reviewer;
+> - availability and the recommended price: from the brand's website;
+> - the similar shoes and the sentence explaining why: a fixed formula;
+> - "What's new": fixed sentences, calculated from the specs.
+>
+> **Which model.** We use Claude, an AI model made by Anthropic, with a fixed description per feature. The model only gets the reviews and the specs, nothing about you.
+>
+> The "Find the best price with your AI assistant" button is something else: it opens an AI assistant that you choose. We're not involved in that (see "Availability and price").
 >
 > ---
 >
@@ -308,12 +360,13 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 >
 > - No affiliate links, no ads, no paid placements. Links to brands, reviews and AI assistants are plain links, without affiliate codes or tracking parameters. A brand can't pay for a better position.
 > - Your size, your country, men's or women's and your own shoe are only remembered in your own browser. There's no account, and these choices aren't sent to us.
+> - We count visits with Cloudflare Web Analytics, without cookies and without tracking you. More in our privacy statement.
 >
 > ---
 >
 > **Something wrong?**
 >
-> Spotted a mistake, missing a shoe, or are you a reviewer who doesn't want to be included (any more)? Let us know via {contact}. We fix mistakes as soon as we can. If a reviewer doesn't want to be included, we stop using that reviewer's reviews.
+> Spotted a mistake, missing a shoe, or are you a reviewer who doesn't want to be included (any more)? Email [contactadres]. We fix mistakes as soon as we can. If a reviewer doesn't want to be included, we stop using that reviewer's reviews.
 >
 > _This page was updated on 1 December 2026. The data was last updated on {date}._
 
@@ -321,7 +374,9 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 - **Feitelijk juist houden.** Verandert een besluit (bijv. de reviewercriteria, de likeness-gewichten, het aantal landen), dan wordt deze pagina in dezelfde PR bijgewerkt. Frontend haalt de gewichtentabel en de landen bij voorkeur uit de config (`likeness_config`, `country`), zodat ze niet uit de pas lopen.
 - De lijst van talen ("Engels, Nederlands, Spaans en Pools") volgt de toegelaten bronnen (A4.8); als variabele uit de build.
 - Het voorbeeld "Pegasus 41 / 42" is een voorbeeld, geen bewering over de data.
-- Geen uitspraken over cookies of statistieken (zie open punt 2).
+- Over cookies en statistieken alleen de ene regel in "Geld en privacy"; de details staan in de [privacyverklaring](privacy.md). Zo is er één plek die we bijhouden.
+- De lijst "Met AI / Zonder AI" moet kloppen met de AI-labels op de site (design system §8.31). Komt er een nieuw AI-onderdeel, dan in dezelfde PR: label, deze lijst en de paginaregel op de detailpagina.
+- `[contactadres]` wordt een `mailto:`-link zodra de PO het projectadres heeft aangemaakt (D32).
 
 ## 7. Toegankelijkheid
 - Eén H1, H2 per sectie, H3 niet nodig (vetgedrukte alinea-aanhef is geen kop; het blijven korte alinea's met een `<strong>`-aanhef).
@@ -330,7 +385,7 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 - `lang` volgt de pagina; namen als "GORE-TEX" en "robots.txt" hoeven geen eigen `lang`.
 
 ## 8. Open punten
-1. **Contactkanaal**: welk kanaal komt op de plek van `{contact}`? Opties zonder kosten en zonder server: een GitHub-issue-sjabloon in de openbare repo (vraagt een GitHub-account, maakt meldingen openbaar), of een e-mailadres op het (nog niet geregistreerde) domein (D24). UX vult geen adres in; beslissing PO.
-2. **Cookies en statistieken**: er is nog geen besluit over bezoekersstatistieken. De pagina zegt daarom niets over cookies of tracking, alleen dat voorkeuren in de browser blijven. Komt er statistiek, dan een korte alinea in "Geld en privacy".
-3. **Verwijderen op verzoek van een reviewer**: de tekst belooft "dan gebruiken we de reviews van die reviewer niet meer". Dat volgt uit het opt-outbeleid (ADR-0004), maar het proces (scores en citaten offline halen, bereiken opnieuw berekenen) is nog niet beschreven. Bevestiging PO en een taak voor backend.
-4. **"Een AI-model (Claude)" benoemen**: UX stelt voor het model bij naam te noemen (transparantie). Als de PO dat liever niet wil: "een AI-model".
+1. **Contactadres**: `[contactadres]` tot de PO het projectadres heeft aangemaakt (D32).
+2. **Verwijderen op verzoek van een reviewer**: het proces is een backend-taak (D30). De tekst ("dan gebruiken we de reviews van die reviewer niet meer") blijft staan.
+
+Afgehandeld: contactkanaal (D32: projectadres), cookies en statistieken (D32: Cloudflare Web Analytics, zonder cookies), het AI-model bij naam (D30: Claude).

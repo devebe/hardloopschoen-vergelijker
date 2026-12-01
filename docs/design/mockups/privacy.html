@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Mock Comparun</title>
+<meta name="color-scheme" content="light dark">
+<!--
+  Statische mock voor de product owner (D32). Tekstbron: docs/design/screens/privacy.md §4 en §5.
+  - De gestippelde balk hoort NIET bij de site: Thema (Systeem/Licht/Donker, zonder JS via radio + :has())
+    en Mocktaal (op de site zijn dat twee pagina's: /nl/privacy en /en/privacy).
+  - [contactadres] is een placeholder: de PO maakt het projectadres nog aan (D32).
+  - Iconen: Base Web (MIT). Het enige script simuleert de header die verbergt bij omlaag scrollen.
+  - Font: Schibsted Grotesk. ALLEEN IN DEZE MOCK geladen van jsDelivr. Op de site zelf gehost (ADR-0007).
+-->
+<style>
+@font-face{
+  font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;
+  src:url("https://cdn.jsdelivr.net/gh/schibsted/schibsted-grotesk@main/fonts/variable/SchibstedGrotesk%5Bwght%5D.woff2") format("woff2"),
+      url("https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5.3.0/files/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+}
+:root{
+  color-scheme:light dark;
+  --bg:#FFFFFF;--bg2:#F6F6F6;--inv:#000000;
+  --c1:#000000;--c2:#545454;--c3:#6B6B6B;--cinv:#FFFFFF;
+  --line:#E2E2E2;--ctl:#8F8F8F;--accent:#255DCF;
+  --layer:#FFFFFF;--overlay:0 4px 16px rgba(0,0,0,.16);
+  --r-s:4px;--r-m:8px;--r-l:12px;
+  --font:"Schibsted Grotesk","Schibsted Grotesk Fallback",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.8,.4,1);
+  --nav-h:56px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not(:has(#th-light:checked)){
+    color-scheme:dark;
+    --bg:#121212;--bg2:#1E1E1E;--inv:#FFFFFF;
+    --c1:#FFFFFF;--c2:#B3B3B3;--c3:#8F8F8F;--cinv:#000000;
+    --line:#2E2E2E;--ctl:#757575;--accent:#84A7E9;
+    --layer:#1E1E1E;--overlay:0 0 0 1px #2E2E2E;
+  }
+}
+:root:has(#th-dark:checked){
+  color-scheme:dark;
+  --bg:#121212;--bg2:#1E1E1E;--inv:#FFFFFF;
+  --c1:#FFFFFF;--c2:#B3B3B3;--c3:#8F8F8F;--cinv:#000000;
+  --line:#2E2E2E;--ctl:#757575;--accent:#84A7E9;
+  --layer:#1E1E1E;--overlay:0 0 0 1px #2E2E2E;
+}
+:root:has(#th-light:checked){color-scheme:light}
+@media (prefers-contrast:more){:root{--line:var(--ctl)}}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--nav-h) + 8px)}
+html[data-nav=hidden]{--nav-h:0px}
+body{margin:0;background:var(--bg);color:var(--c1);font:400 16px/24px var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--bg);padding:8px;z-index:99}
+.ico20{width:20px;height:20px;flex:none;fill:currentColor}
+.ico24{width:24px;height:24px;flex:none;fill:currentColor}
+
+/* mockbalk */
+.mockbar{background:var(--bg2);color:var(--c2);font-size:12px;line-height:16px;padding:4px 8px;border-bottom:1px dashed var(--ctl);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.mockbar fieldset{border:0;margin:0;padding:0;display:flex;align-items:center;gap:4px}
+.mockbar legend{float:left;margin-right:4px}
+.mockbar input{position:absolute;opacity:0}
+.mockbar label{min-height:44px;display:inline-flex;align-items:center;padding:0 10px;border:1px dashed var(--ctl);border-radius:var(--r-s);cursor:pointer;font:500 12px/16px var(--font);color:var(--c1)}
+.mockbar input:checked+label{background:var(--inv);color:var(--cinv);border-style:solid}
+.mockbar input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+body:has(#ml-en:checked) .nl{display:none!important}
+body:not(:has(#ml-en:checked)) .en{display:none!important}
+
+/* header */
+.nav{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);transition:transform .2s var(--ease)}
+html[data-nav=hidden] .nav{transform:translateY(-100%)}
+.navbar{height:56px;display:flex;align-items:center;gap:4px;padding:0 4px 0 16px;max-width:1136px;margin:0 auto}
+.wordmark{font:600 18px/24px var(--font);letter-spacing:-.01em;color:var(--c1);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;margin-right:auto}
+.iconbtn{min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--c1);text-decoration:none;background:none;border:0;border-radius:var(--r-m);cursor:pointer;padding:0}
+.navlinks,.hfield,.langseg{display:none}
+.navlinks a{display:flex;align-items:center;height:56px;padding:0 12px;color:var(--c2);text-decoration:none;font:500 14px/20px var(--font)}
+.seg{display:inline-flex;border:1px solid var(--ctl);border-radius:var(--r-m);overflow:hidden;background:var(--bg)}
+.seg a,.seg span{min-width:48px;height:42px;display:flex;align-items:center;justify-content:center;padding:0 12px;font:500 14px/20px var(--font);color:var(--c1);text-decoration:none}
+.seg>*+*{border-left:1px solid var(--ctl)}
+.seg [aria-current]{background:var(--inv);color:var(--cinv)}
+
+main{max-width:1136px;margin:0 auto;padding:0 16px 48px}
+.page{max-width:calc(68ch + 0px)}
+h1{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.01em;margin:24px 0 8px}
+h2{font-size:20px;line-height:28px;font-weight:600;margin:0 0 12px}
+section{margin-top:40px}
+p,li{max-width:68ch}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin-bottom:4px}
+.lead{color:var(--c2)}
+.cap{font-size:12px;line-height:16px;color:var(--c3)}
+.short{margin-top:24px;background:var(--bg2);border-radius:var(--r-m);padding:16px}
+.short h2{font-size:16px;line-height:24px;margin-bottom:8px}
+.short ul{margin:0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:20px;margin:4px 0 16px}
+caption{text-align:left;font-size:12px;line-height:16px;color:var(--c3);padding-bottom:4px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+thead th{color:var(--c2);font-weight:500;border-bottom-color:var(--ctl)}
+tbody th{font-weight:500}
+.ph{background:var(--bg2);border:1px dashed var(--ctl);border-radius:var(--r-s);padding:0 6px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+
+/* lagen */
+[popover]{border:0;padding:0;margin:0;color:var(--c1);background:var(--layer);box-shadow:var(--overlay)}
+[popover]::backdrop{background:rgba(0,0,0,.32)}
+.side{position:fixed;inset:0 0 0 auto;width:min(320px,85vw);height:100dvh;max-height:none;overflow:auto;padding:4px 16px 24px}
+.side:popover-open{display:flex;flex-direction:column}
+.lhead{display:flex;align-items:center;justify-content:space-between;min-height:56px}
+.lhead h2{margin:0}
+.lhead .iconbtn{margin-right:-12px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line);margin:0}
+.list a{display:flex;justify-content:space-between;align-items:center;min-height:56px;color:var(--c1);text-decoration:none;font:500 16px/24px var(--font)}
+.menuprefs{margin-top:auto;padding-top:32px}
+.menuprefs .lbl{font:500 14px/20px var(--font);color:var(--c2);margin:16px 0 8px}
+
+/* footer */
+.foot{border-top:1px solid var(--line);margin-top:48px}
+.fwrap{max-width:1136px;margin:0 auto;padding:24px 16px 32px;font-size:14px;line-height:20px;color:var(--c2)}
+.fwrap .wm{font:600 16px/24px var(--font);color:var(--c1);margin:0 0 8px}
+.flinks{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;column-gap:16px}
+.flinks li{margin:0}
+.flinks a{color:var(--c1);min-height:44px;display:inline-flex;align-items:center}
+.flinks a[aria-current]{font-weight:600;text-decoration:none}
+.fprefs{display:flex;flex-wrap:wrap;gap:12px 24px;margin:16px 0}
+.fprefs .lbl{display:block;font:500 12px/16px var(--font);margin-bottom:4px}
+.fwrap p{margin:0 0 8px}
+.fwrap .cap a{color:var(--c3)}
+
+@media (min-width:600px){ main{padding:0 24px 64px} .fwrap{padding:32px 24px} }
+@media (min-width:1136px){
+  html[data-nav=hidden]{--nav-h:56px}
+  h1{font-size:36px;line-height:44px;margin-top:40px}
+  h2{font-size:24px;line-height:32px}
+  .navbar{padding:0 24px;gap:8px}
+  .wordmark{margin-right:16px}
+  .navlinks{display:flex;margin-right:auto}
+  .hfield{display:flex;align-items:center;position:relative;width:320px;height:44px;border:1px solid var(--ctl);border-radius:var(--r-m)}
+  .hfield svg{position:absolute;left:12px;color:var(--c2)}
+  .hfield input{flex:1;height:42px;border:0;background:transparent;color:var(--c1);font:400 16px/24px var(--font);padding:0 8px 0 40px}
+  .hfield input:focus{outline:none}
+  .hfield:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+  .langseg{display:inline-flex}
+  .m-only{display:none}
+  .fwrap{display:grid;grid-template-columns:4fr 5fr 3fr;column-gap:24px}
+  .fwrap>.wm{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Base Web-iconen (MIT, Copyright (c) Uber Technologies, Inc.) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M11 6C8.79086 6 7 7.79086 7 10C7 12.2091 8.79086 14 11 14C13.2091 14 15 12.2091 15 10C15 7.79086 13.2091 6 11 6ZM5 10C5 6.68629 7.68629 4 11 4C14.3137 4 17 6.68629 17 10C17 11.2958 16.5892 12.4957 15.8907 13.4765L19.7071 17.2929C20.0976 17.6834 20.0976 18.3166 19.7071 18.7071C19.3166 19.0976 18.6834 19.0976 18.2929 18.7071L14.4765 14.8907C13.4957 15.5892 12.2958 16 11 16C7.68629 16 5 13.3137 5 10Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="2" rx="1"/><rect x="4" y="5" width="16" height="2" rx="1"/><rect x="4" y="17" width="16" height="2" rx="1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.29289 7.29289C7.68342 6.90237 8.31658 6.90237 8.70711 7.29289L12 10.5858L15.2929 7.29289C15.6834 6.90237 16.3166 6.90237 16.7071 7.29289C17.0976 7.68342 17.0976 8.31658 16.7071 8.70711L13.4142 12L16.7071 15.2929C17.0976 15.6834 17.0976 16.3166 16.7071 16.7071C16.3166 17.0976 15.6834 17.0976 15.2929 16.7071L12 13.4142L8.70711 16.7071C8.31658 17.0976 7.68342 17.0976 7.29289 16.7071C6.90237 16.3166 6.90237 15.6834 7.29289 15.2929L10.5858 12L7.29289 8.70711C6.90237 8.31658 6.90237 7.68342 7.29289 7.29289Z"/></symbol>
+  <symbol id="i-chevr" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.29289 7.29289C8.90237 7.68342 8.90237 8.31658 9.29289 8.70711L12.5858 12L9.29289 15.2929C8.90237 15.6834 8.90237 16.3166 9.29289 16.7071C9.68342 17.0976 10.3166 17.0976 10.7071 16.7071L14.7071 12.7071C14.8946 12.5196 15 12.2652 15 12C15 11.7348 14.8946 11.4804 14.7071 11.2929L10.7071 7.29289C10.3166 6.90237 9.68342 6.90237 9.29289 7.29289Z"/></symbol>
+</svg>
+
+<div class="mockbar">
+  <span>Mock · deze balk hoort niet bij de site</span>
+  <fieldset>
+    <legend>Thema</legend>
+    <input type="radio" name="th" id="th-sys" checked><label for="th-sys">Systeem</label>
+    <input type="radio" name="th" id="th-light"><label for="th-light">Licht</label>
+    <input type="radio" name="th" id="th-dark"><label for="th-dark">Donker</label>
+  </fieldset>
+  <fieldset>
+    <legend>Mocktaal</legend>
+    <input type="radio" name="ml" id="ml-nl" checked><label for="ml-nl">NL (/nl/privacy)</label>
+    <input type="radio" name="ml" id="ml-en"><label for="ml-en" lang="en">EN (/en/privacy)</label>
+  </fieldset>
+</div>
+
+<a class="skip" href="#inhoud"><span class="nl">Naar de inhoud</span><span class="en" lang="en">Skip to content</span></a>
+<header class="nav">
+  <div class="navbar">
+    <a class="wordmark" href="#">Comparun</a>
+    <nav class="navlinks" aria-label="Hoofdmenu"><a href="#"><span class="nl">Alle schoenen</span><span class="en" lang="en">All shoes</span></a><a href="#"><span class="nl">Hoe we werken</span><span class="en" lang="en">How we work</span></a></nav>
+    <form class="hfield" role="search" action="#"><svg class="ico20" aria-hidden="true"><use href="#i-search"/></svg><input type="search" aria-label="Zoek een schoen" placeholder="Zoek een schoen"></form>
+    <div class="seg langseg" role="group" aria-label="Taal"><a href="#" lang="nl" class="cur-nl">NL</a><a href="#" lang="en">EN</a></div>
+    <a class="iconbtn m-only" href="#" aria-label="Zoeken"><svg class="ico24" aria-hidden="true"><use href="#i-search"/></svg></a>
+    <button class="iconbtn m-only" popovertarget="menu" aria-label="Menu"><svg class="ico24" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main id="inhoud">
+<!-- =============================== NL =============================== -->
+<div class="nl page">
+  <h1>Privacy</h1>
+  <p class="lead">Comparun is een hobbyproject. We willen zo weinig mogelijk over je weten. Hier lees je wat er gebeurt als je de site gebruikt.</p>
+  <div class="short">
+    <h2>In het kort</h2>
+    <ul>
+      <li>Geen account, geen cookies, geen advertenties.</li>
+      <li>Je keuzes, zoals land, maat en je eigen schoen, blijven in je eigen browser.</li>
+      <li>We tellen bezoeken met Cloudflare Web Analytics, zonder cookies en zonder je te volgen.</li>
+      <li>We verkopen niets en delen niets over jou.</li>
+    </ul>
+  </div>
+
+  <section id="browser" aria-labelledby="h-br">
+    <h2 id="h-br">Wat we in je browser bewaren</h2>
+    <p>Sommige keuzes onthoudt je browser, zodat je ze niet elke keer opnieuw hoeft te maken. Ze staan in de lokale opslag van je browser (localStorage). Ze gaan niet naar ons.</p>
+    <table>
+      <caption>Wat je browser onthoudt</caption>
+      <thead><tr><th scope="col">Wat</th><th scope="col">Waarom</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Je land (Nederland, België of Duitsland)</th><td>Beschikbaarheid en adviesprijs in jouw land</td></tr>
+        <tr><th scope="row">Heren of dames</th><td>De juiste foto, het gewicht en de prijs</td></tr>
+        <tr><th scope="row">Je maat (EU, US of UK)</th><td>Het gewicht in jouw maat en de vraag aan je AI-assistent</td></tr>
+        <tr><th scope="row">Je eigen schoen</th><td>Je schoen naast de andere in de vergelijking</td></tr>
+        <tr><th scope="row">Je taalkeuze, en of je de taalmelding hebt gesloten</th><td>Zodat we niet elke keer hetzelfde vragen</td></tr>
+      </tbody>
+    </table>
+    <p>Je land leiden we af uit de tijdzone en de taal van je toestel. Dat gebeurt in je browser; we kijken niet naar je IP-adres. Het land wordt pas bewaard als je het zelf kiest.</p>
+    <p>Wil je dit wissen? Verwijder de sitegegevens van Comparun in de instellingen van je browser.</p>
+  </section>
+
+  <section id="cookies" aria-labelledby="h-ck">
+    <h2 id="h-ck">Geen account, geen cookies</h2>
+    <p>Je hoeft je niet aan te melden: er is geen account. Comparun zet geen cookies. Daarom zie je ook geen cookiemelding.</p>
+  </section>
+
+  <section id="statistics" aria-labelledby="h-st">
+    <h2 id="h-st">Bezoekersstatistieken</h2>
+    <p>We willen weten of de site gebruikt wordt en of hij snel genoeg is. Daarvoor tellen we bezoeken met Cloudflare Web Analytics. Dat werkt zonder cookies en zonder je over andere websites te volgen.</p>
+    <p>We zien alleen totalen:</p>
+    <ul>
+      <li>hoeveel pagina’s er bekeken worden, en welke;</li>
+      <li>via welke website bezoekers binnenkomen;</li>
+      <li>uit welk land, met wat voor apparaat, welke browser en welk besturingssysteem;</li>
+      <li>hoe snel de pagina’s laden.</li>
+    </ul>
+    <p>We zien geen namen of IP-adressen, en we kunnen geen bezoeker herkennen. Het meetscript komt van Cloudflare.</p>
+  </section>
+
+  <section id="hosting" aria-labelledby="h-ho">
+    <h2 id="h-ho">Hosting en database</h2>
+    <p>De site staat bij Cloudflare. Zoals bij elke website verwerkt de host technische gegevens, zoals je IP-adres, om de pagina’s te leveren en de site te beveiligen. Wij bewaren die gegevens niet.</p>
+    <p>De gegevens over schoenen staan in een database van Supabase in Frankfurt (Duitsland). Als je zoekt, gaat je zoekterm naar die database om resultaten te vinden. Wij slaan zoektermen niet op en koppelen ze niet aan jou. Over bezoekers staat er niets in de database.</p>
+    <p>Het lettertype staat op onze eigen site. We gebruiken geen Google Fonts of andere diensten die meekijken.</p>
+  </section>
+
+  <section id="links" aria-labelledby="h-li">
+    <h2 id="h-li">Links naar andere websites</h2>
+    <p>We linken naar de websites van merken, naar reviews en video’s, en naar AI-assistenten zoals ChatGPT, Claude en Perplexity. Volg je zo’n link, dan verlaat je Comparun en gelden de regels van die website.</p>
+    <p>Wij sturen niets mee: geen gegevens over jou en geen affiliate- of trackingcodes. Bij de AI-assistenten bevat de vraag alleen de schoen, heren of dames, je maat en je land. De assistent ziet niet van welke pagina je komt.</p>
+  </section>
+
+  <section id="contact" aria-labelledby="h-co">
+    <h2 id="h-co">Vragen</h2>
+    <p>Heb je een vraag over privacy? Mail naar <span class="ph">[contactadres]</span>. We bewaren geen gegevens over jou, dus er is meestal niets om in te zien of te wissen; je browsergegevens wis je zelf. Ben je het niet met ons eens, dan kun je een klacht indienen bij de privacytoezichthouder in je land (in Nederland de Autoriteit Persoonsgegevens).</p>
+  </section>
+  <p class="cap" style="margin-top:40px">Bijgewerkt op 1 december 2026.</p>
+</div>
+
+<!-- =============================== EN =============================== -->
+<div class="en page" lang="en">
+  <h1>Privacy</h1>
+  <p class="lead">Comparun is a hobby project. We want to know as little about you as possible. Here you can read what happens when you use the site.</p>
+  <div class="short">
+    <h2>In short</h2>
+    <ul>
+      <li>No account, no cookies, no ads.</li>
+      <li>Your choices, such as country, size and your own shoe, stay in your own browser.</li>
+      <li>We count visits with Cloudflare Web Analytics, without cookies and without tracking you.</li>
+      <li>We don’t sell or share anything about you.</li>
+    </ul>
+  </div>
+
+  <!-- In de mock hebben de EN-ankers een achtervoegsel -en; op de site zijn ze in beide talen gelijk. -->
+  <section id="browser-en" aria-labelledby="h-br-en">
+    <h2 id="h-br-en">What we keep in your browser</h2>
+    <p>Your browser remembers some choices, so you don’t have to make them every time. They’re kept in your browser’s local storage (localStorage). They aren’t sent to us.</p>
+    <table>
+      <caption>What your browser remembers</caption>
+      <thead><tr><th scope="col">What</th><th scope="col">Why</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Your country (the Netherlands, Belgium or Germany)</th><td>Availability and recommended price in your country</td></tr>
+        <tr><th scope="row">Men’s or women’s</th><td>The right photo, weight and price</td></tr>
+        <tr><th scope="row">Your size (EU, US or UK)</th><td>The weight in your size and the question for your AI assistant</td></tr>
+        <tr><th scope="row">Your own shoe</th><td>Your shoe next to the others in the comparison</td></tr>
+        <tr><th scope="row">Your language choice, and whether you closed the language message</th><td>So we don’t ask the same thing every time</td></tr>
+      </tbody>
+    </table>
+    <p>We work out your country from your device’s time zone and language. This happens in your browser; we don’t look at your IP address. Your country is only stored once you choose it yourself.</p>
+    <p>Want to delete this? Remove Comparun’s site data in your browser settings.</p>
+  </section>
+
+  <section id="cookies-en" aria-labelledby="h-ck-en">
+    <h2 id="h-ck-en">No account, no cookies</h2>
+    <p>You don’t need to sign in: there’s no account. Comparun doesn’t set cookies. That’s why you don’t see a cookie notice.</p>
+  </section>
+
+  <section id="statistics-en" aria-labelledby="h-st-en">
+    <h2 id="h-st-en">Visitor statistics</h2>
+    <p>We want to know whether the site is being used and whether it’s fast enough. For that, we count visits with Cloudflare Web Analytics. It works without cookies and without tracking you across other websites.</p>
+    <p>We only see totals:</p>
+    <ul>
+      <li>how many pages are viewed, and which ones;</li>
+      <li>which website visitors come from;</li>
+      <li>which country, what kind of device, which browser and which operating system;</li>
+      <li>how fast the pages load.</li>
+    </ul>
+    <p>We don’t see names or IP addresses, and we can’t recognise any visitor. The measuring script comes from Cloudflare.</p>
+  </section>
+
+  <section id="hosting-en" aria-labelledby="h-ho-en">
+    <h2 id="h-ho-en">Hosting and database</h2>
+    <p>The site is hosted by Cloudflare. As with any website, the host processes technical data, such as your IP address, to deliver the pages and keep the site secure. We don’t keep that data.</p>
+    <p>The shoe data is in a Supabase database in Frankfurt (Germany). When you search, your search term goes to that database to find results. We don’t store search terms or link them to you. The database holds nothing about visitors.</p>
+    <p>The font is hosted on our own site. We don’t use Google Fonts or other services that watch along.</p>
+  </section>
+
+  <section id="links-en" aria-labelledby="h-li-en">
+    <h2 id="h-li-en">Links to other websites</h2>
+    <p>We link to brands’ websites, to reviews and videos, and to AI assistants such as ChatGPT, Claude and Perplexity. If you follow such a link, you leave Comparun and that website’s rules apply.</p>
+    <p>We don’t send anything along: no data about you and no affiliate or tracking codes. For the AI assistants, the question only contains the shoe, men’s or women’s, your size and your country. The assistant can’t see which page you came from.</p>
+  </section>
+
+  <section id="contact-en" aria-labelledby="h-co-en">
+    <h2 id="h-co-en">Questions</h2>
+    <p>Have a question about privacy? Email <span class="ph">[contactadres]</span>. We don’t keep data about you, so there’s usually nothing to look up or delete; you clear your browser data yourself. If you disagree with us, you can file a complaint with the data protection authority in your country (in the Netherlands, the Autoriteit Persoonsgegevens).</p>
+  </section>
+  <p class="cap" style="margin-top:40px">Updated on 1 December 2026.</p>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="fwrap">
+    <p class="wm">Comparun</p>
+    <div>
+      <ul class="flinks">
+        <li><a href="#"><span class="nl">Alle schoenen</span><span class="en" lang="en">All shoes</span></a></li>
+        <li><a href="#"><span class="nl">Hoe we werken</span><span class="en" lang="en">How we work</span></a></li>
+        <li><a href="#"><span class="nl">Zo gebruiken we AI</span><span class="en" lang="en">How we use AI</span></a></li>
+        <li><a href="#" aria-current="page">Privacy</a></li>
+      </ul>
+      <p><span class="nl">Comparun is een hobbyproject. Geen advertenties, geen affiliatelinks.</span><span class="en" lang="en">Comparun is a hobby project. No ads, no affiliate links.</span></p>
+      <p>Contact: <span class="ph">[contactadres]</span></p>
+    </div>
+    <div>
+      <p><span class="nl">Specs en beschikbaarheid komen van de websites van Nike, Puma en Saucony; scores uit geschreven reviews van 6 reviewsites. Laatste data-update: 1 dec. 2026.</span><span class="en" lang="en">Specs and availability come from the websites of Nike, Puma and Saucony; scores from written reviews by 6 review sites. Last data update: 1 Dec 2026.</span></p>
+      <div class="fprefs">
+        <div><span class="lbl"><span class="nl">Taal</span><span class="en" lang="en">Language</span></span><div class="seg" role="group" aria-label="Taal"><a href="#" lang="nl">NL</a><a href="#" lang="en">EN</a></div></div>
+        <div><span class="lbl"><span class="nl">Land</span><span class="en" lang="en">Country</span></span><div class="seg" role="group" aria-label="Land"><span aria-current="true">NL</span><span>BE</span><span>DE</span></div></div>
+      </div>
+    </div>
+    <p class="cap"><span class="nl">Lettertype</span><span class="en" lang="en">Font</span>: <a href="#">Schibsted Grotesk</a> (SIL Open Font License 1.1). <span class="nl">Iconen</span><span class="en" lang="en">Icons</span>: <a href="#">Base Web</a> (<span class="nl">MIT-licentie</span><span class="en" lang="en">MIT licence</span>).</p>
+  </div>
+</footer>
+
+<div popover id="menu" class="side" role="dialog" aria-labelledby="h-menu">
+  <div class="lhead"><h2 id="h-menu">Menu</h2><button class="iconbtn" popovertarget="menu" popovertargetaction="hide" aria-label="Sluiten"><svg class="ico24" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <nav aria-label="Hoofdmenu">
+    <ul class="list">
+      <li><a href="#"><span class="nl">Alle schoenen</span><span class="en" lang="en">All shoes</span><svg class="ico20" aria-hidden="true"><use href="#i-chevr"/></svg></a></li>
+      <li><a href="#"><span class="nl">Hoe we werken</span><span class="en" lang="en">How we work</span><svg class="ico20" aria-hidden="true"><use href="#i-chevr"/></svg></a></li>
+    </ul>
+  </nav>
+  <div class="menuprefs">
+    <p class="lbl"><span class="nl">Taal</span><span class="en" lang="en">Language</span></p>
+    <div class="seg" role="group" aria-label="Taal"><a href="#" lang="nl">Nederlands</a><a href="#" lang="en">English</a></div>
+    <p class="lbl"><span class="nl">Land</span><span class="en" lang="en">Country</span></p>
+    <div class="seg" role="group" aria-label="Land"><span aria-current="true">NL</span><span>BE</span><span>DE</span></div>
+    <p class="cap" style="margin-top:8px"><span class="nl">Het land bepaalt de beschikbaarheid en de adviesprijs.</span><span class="en" lang="en">Your country sets the availability and the recommended price.</span></p>
+  </div>
+</div>
+
+<style>
+/* huidige taal markeren in de mock */
+body:not(:has(#ml-en:checked)) .seg a[lang=nl],body:has(#ml-en:checked) .seg a[lang=en]{background:var(--inv);color:var(--cinv)}
+</style>
+<script>
+/* ALLEEN MOCK: header verbergt bij omlaag scrollen (< 1136 px), komt terug bij omhoog scrollen (design-system §8.27). */
+(function(){
+  var h=document.documentElement,nav=document.querySelector('.nav'),last=scrollY,wide=matchMedia('(min-width:1136px)');
+  addEventListener('scroll',function(){
+    var y=scrollY,d=y-last;
+    if(Math.abs(d)<8)return;
+    if(wide.matches||y<56||d<0||nav.contains(document.activeElement))h.removeAttribute('data-nav');
+    else h.setAttribute('data-nav','hidden');
+    last=y;
+  },{passive:true});
+  nav.addEventListener('focusin',function(){h.removeAttribute('data-nav')});
+})();
+</script>
+</body>
+</html>

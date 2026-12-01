@@ -4,6 +4,13 @@ _UX, 1 december 2026. Status: **voorgesteld**. Issue #30. URL's: `/nl/` en `/en/
 
 Componenten: [design system §8](../design-system.md#8-componenten), vooral `SearchField` (§8.15), `SearchSuggestions` (§8.21), `ShoeRow` (§8.22) en `InlineNotice` (§8.23). Mock: [`mockups/search.html`](../mockups/search.html) (statisch, illustratieve data, states via een mockschakelaar). Data: databasefunctie `search_shoes` (ADR-0006), `ShoeSummary` (data-model §6, §11).
 
+**Bijgewerkt na D29–D32**
+- **Header** met hamburgermenu (D31): op de startpagina alleen woordmerk en menu (geen zoekknop); elders woordmerk, zoekknop en menu. Desktop: menu-items, zoekveld (niet op de start) en taal. Header verbergt bij omlaag scrollen (D32). Design system §8.27.
+- **Footer** op elke pagina (D32), design system §8.29.
+- **Alle schoenen** is een eigen pagina (D30, IA §5.1). Zonder JavaScript en bij een storing verwijst zoeken daarheen, in plaats van een `<noscript>`-lijst (§4.6, §5).
+- **Iconen van Base Web** (D29): `search`, `delete` (wissen), `arrow-right` ("Alle resultaten"), `menu`.
+- Geen AI-labels op deze pagina: zoekresultaten bevatten alleen namen, demping (een bereik) en drop. Het bereik is wel een reviewer-score, maar de rij is een verwijzing naar de detailpagina, waar het label staat. Eén label per rij zou de lijst onrustig maken.
+
 **Wat er verandert t.o.v. de IA van issue #25**
 - **De resultatenpagina is statisch.** ADR-0006 sluit serverfuncties uit, dus `/nl/zoeken?q=` kan niet server-side gerenderd worden. De pagina is één vooraf gebouwde pagina; JavaScript leest `q` uit de URL en roept `search_shoes` aan. **Zonder JavaScript** toont de pagina een lijst van alle schoenen per merk (§4.6). IA §5 is bijgewerkt.
 - **Fallback-index** bij een fout van de database (ADR-0006, "Gevolgen"): een klein JSON-bestand uit de build met namen en aliassen (§5).
@@ -27,11 +34,11 @@ Zoeken is de enige ingang van de site (geen merkpagina's of filters in de MVP). 
 | 2 | **Eén zin** | NL "Specs van het merk, oordelen van reviewers als bereik, en de drie schoenen die het meest op elkaar lijken." · EN "Brand specs, reviewer scores shown as ranges, and the three most similar shoes." (`body`, content.secondary) |
 | 3 | **Zoekveld** | Zichtbaar label "Zoek een schoen" / "Search for a shoe" (`label`). Placeholder "Merk, model of versie" / "Brand, model or version". Primaire knop "Zoek" / "Search" rechts van het veld |
 | 4 | **Voorbeelden** | "Bijvoorbeeld" / "For example" + 3 links als chips (44 px): directe links naar detailpagina's, één per startmerk (bijv. Pegasus 42, Velocity Nitro 4, Endorphin Speed 5; definitieve keuze uit de echte data bij de build) |
-| 5 | **Dekking** | `caption`: NL "Nu in Comparun: {n} wegschoenen van Nike, Puma en Saucony. Specs en beschikbaarheid worden elke dag bijgewerkt." + link "Hoe we werken". EN "Now in Comparun: {n} road shoes from Nike, Puma and Saucony. Specs and availability are updated daily." + "How we work" |
+| 5 | **Dekking** | `caption`: NL "Nu in Comparun: {n} wegschoenen van Nike, Puma en Saucony. Specs en beschikbaarheid worden elke dag bijgewerkt." + links "Bekijk alle schoenen" · "Hoe we werken". EN "Now in Comparun: {n} road shoes from Nike, Puma and Saucony. Specs and availability are updated daily." + "See all shoes" · "How we work" |
 
 Niets anders: geen uitgelichte schoenen, geen ranglijsten, geen illustratie. De vraag op deze pagina is "welke schoen zoek je?".
 
-- De header op de startpagina heeft **geen zoekknop** (het veld staat al in beeld), alleen het woordmerk en de taalkeuze.
+- De header op de startpagina heeft **geen zoekknop** (het veld staat al in beeld): mobiel alleen het woordmerk en het menu (☰), desktop het woordmerk, de menu-items en de taal (design system §8.27).
 - **Geen autofocus op mobiel** (het toetsenbord zou de zin en de voorbeelden bedekken); wel op desktop (≥ 1136 px).
 - Het getal `{n}` en de merkenlijst komen uit de build (dezelfde data als de site); geen vast getal in de tekst.
 
@@ -81,7 +88,7 @@ Niets anders: geen uitgelichte schoenen, geen ranglijsten, geen illustratie. De 
 - **Wisknop** ✕ rechts in het veld (44 × 44, naam "Wis zoekopdracht"), alleen zichtbaar met inhoud; zet de focus terug in het veld.
 
 ### 3.6 Zoeken vanuit andere pagina's (header)
-- **Mobiel**: de zoekknop (🔍, 44 px, naam "Zoeken") opent een **volledig scherm** (`<dialog>` modaal) met het veld bovenaan (autofocus, het toetsenbord gaat open), een sluitknop ✕ en de suggesties eronder. Esc of ✕ sluit en zet de focus terug op de zoekknop.
+- **Mobiel**: de zoekknop (Base Web-icoon `search`, 44 px, naam "Zoeken", naast de menuknop) opent een **volledig scherm** (`Layer` als Modal in volle grootte) met het veld bovenaan (autofocus, het toetsenbord gaat open), een sluitknop ✕ en de suggesties eronder. Esc of ✕ sluit en zet de focus terug op de zoekknop.
 - **Desktop**: het veld staat inline in de header (360 px breed); de suggesties openen als popover eronder (schaduw `elevation.overlay`; in donker een rand).
 - **Zonder JavaScript** is de zoekknop een link naar `/nl/zoeken`.
 
@@ -153,8 +160,7 @@ Bijvoorbeeld  [Pegasus 42] [Velocity Nitro 4] [Endorphin Speed 5]
 
 ### 4.6 Zonder JavaScript
 - Het formulier is een gewoon `GET`-formulier naar `/nl/zoeken`; de statische pagina kan `q` dan niet lezen.
-- De pagina bevat een `<noscript>`-blok: "Zoeken werkt met JavaScript. Hieronder staan alle schoenen in Comparun, per merk." gevolgd door een lijst per merk (H2 per merk, links naar de detailpagina's, alleen tekst, geen foto's; archief met "(niet meer verkrijgbaar)" erachter). Bij ca. 150 schoenen is dat ca. 10 KB HTML, alleen voor wie geen JS heeft.
-- Zie open punt 1 voor dezelfde lijst als eigen pagina.
+- De pagina bevat een `<noscript>`-blok (`InlineNotice`): "Zoeken werkt met JavaScript. Je kunt ook alle schoenen bekijken, per merk." met de link naar **Alle schoenen** (`/nl/schoenen`, D30), plus de voorbeelden. De lijst zelf staat niet meer op deze pagina: dat houdt de zoekpagina licht, en "Alle schoenen" werkt zonder JS.
 
 ### 4.7 Lege zoekterm
 `/nl/zoeken` zonder `q`: het veld (met focus op desktop), geen H1-tekst met zoekterm maar "Zoek een schoen", en de voorbeelden. Geen lege lijst.
@@ -185,6 +191,7 @@ Bijvoorbeeld  [Pegasus 42] [Velocity Nitro 4] [Endorphin Speed 5]
 - EN: "Search isn't working right now" / "Try again in a minute." / "Try again".
 - **Offline** (`navigator.onLine === false`): "Je lijkt offline te zijn. Zoeken werkt weer zodra je verbinding hebt." / "You seem to be offline. Search will work again once you're connected."
 - Geen rood vlak en geen pictogram: de kop is de melding. Geen technische details (geen statuscode).
+- Onder de voorbeelden de link "Bekijk alle schoenen" / "See all shoes" (D30): die pagina is vooraf gerenderd en werkt ook als de database niet bereikbaar is.
 - Na "Opnieuw" gaat de focus naar de H1 van het resultaat (of van de foutstaat als het weer mislukt).
 
 ## 6. States (overzicht)
@@ -200,14 +207,14 @@ Bijvoorbeeld  [Pegasus 42] [Velocity Nitro 4] [Endorphin Speed 5]
 | Merk volgt later / trail | – | Als geen resultaat | Eerste zin benoemt merk of trail |
 | Database onbereikbaar | – | Fallback-index, regel "Beperkt zoeken" | Fallback-index + melding (§5) |
 | Alles faalt / offline | – | "Zoeken lukt nu niet" | Foutstaat met "Opnieuw" |
-| Zonder JS | Formulier werkt (GET) | Geen suggesties | `<noscript>`-lijst van alle schoenen |
+| Zonder JS | Formulier werkt (GET) | Geen suggesties | `<noscript>`-melding met link naar Alle schoenen |
 
 ## 7. Wireframes
 
 ### 7.1 Mobiel (375 px): start, en start tijdens typen
 ```
 ┌─────────────────────────────────────────┐   ┌─────────────────────────────────────────┐
-│ Comparun                            EN  │   │ Comparun                            EN  │
+│ Comparun                           [☰]  │   │ Comparun                           [☰]  │
 ├─────────────────────────────────────────┤   ├─────────────────────────────────────────┤
 │                                         │   │ Hardloopschoenen, eerlijk vergeleken.   │
 │ Hardloopschoenen, eerlijk               │   │ Specs van het merk, oordelen van …      │
@@ -233,7 +240,7 @@ Bijvoorbeeld  [Pegasus 42] [Velocity Nitro 4] [Endorphin Speed 5]
 ### 7.2 Mobiel: resultaten
 ```
 ┌─────────────────────────────────────────┐
-│ Comparun                       🔍   EN  │
+│ Comparun                     [🔍]  [☰]  │
 ├─────────────────────────────────────────┤
 │ ┌───────────────────────────────────┐   │
 │ │🔍 pegasus                       ✕ │   │ veld 48
@@ -322,7 +329,8 @@ Bijvoorbeeld  [Pegasus 42] [Velocity Nitro 4] [Endorphin Speed 5]
 | `error.body` | Probeer het over een minuut opnieuw. | Try again in a minute. |
 | `error.retry` | Opnieuw | Try again |
 | `error.offline` | Je lijkt offline te zijn. Zoeken werkt weer zodra je verbinding hebt. | You seem to be offline. Search will work again once you're connected. |
-| `nojs.note` | Zoeken werkt met JavaScript. Hieronder staan alle schoenen in Comparun, per merk. | Search needs JavaScript. Below are all shoes in Comparun, by brand. |
+| `nojs.note` | Zoeken werkt met JavaScript. Je kunt ook alle schoenen bekijken, per merk. | Search needs JavaScript. You can also see all shoes, by brand. |
+| `allShoes.link` | Bekijk alle schoenen | See all shoes |
 
 Getallen en namen met `Intl` in de paginataal (DS §4). Merkenlijsten als opsomming met "en"/"and" (`Intl.ListFormat`).
 
@@ -337,11 +345,11 @@ De zoekbalk roept één databasefunctie aan (ADR-0006). Voorstel voor de uitvoer
 - `total` (aantal treffers, voor de telregel en "Toon meer").
 - Ranking: gearchiveerd lager (data-model §6). De UI groepeert daarnaast zelf (§4.1).
 - Een parameter `archive_rank = lower | equal` voor de sheet "mijn schoen" op de vergelijkingspagina, waar oude schoenen juist gezocht worden ([compare.md §5](compare.md)).
-- **Build-artefacten**: `/{lang}/search-index.json` (§5) en de lijst van alle schoenen per merk voor de `<noscript>`-lijst.
+- **Build-artefacten**: `/{lang}/search-index.json` (§5) en de lijst van alle schoenen per merk voor de pagina "Alle schoenen" (D30).
 - Prestatie: ≤ 500 ms (ADR-0006); de UI annuleert na 3 s.
 
 ## 10. Open punten
-1. **Pagina "Alle schoenen"** (`/nl/schoenen`, `/en/shoes`): dezelfde lijst per merk als de `<noscript>`-lijst, als gewone statische pagina. Voordelen: werkt zonder JavaScript en bij een storing, en het pad bestaat al als ouder van `/nl/schoenen/{slug}` (wie de URL inkort, komt niet op een 404). Het is geen filter of ranglijst, maar wel een extra pagina die niet in de brief staat. **Voorstel UX: ja, als eenvoudige lijst.** Beslissing PO nodig.
+1. ~~Pagina "Alle schoenen"~~: **besloten (D30)**, als eenvoudige lijst ([IA §5.1](../information-architecture.md)).
 2. **Datacontract**: de uitbreiding van `ShoeSummary` in §9 (kerncijfers, beschikbaarheid per land, `match_kind`, `did_you_mean`) gaat via de PM naar backend.
 3. **"Meld een ontbrekende schoen"**: niet in de MVP (geen server, geen formulierdienst binnen €0 en AVG). Kan later via de contactregel op "Hoe we werken".
 4. **Voorbeeldschoenen** op de startpagina: UX stelt per startmerk één bekende, verkrijgbare schoen voor; de definitieve keuze volgt uit de echte data. Geen PO-beslissing nodig, tenzij de PO een voorkeur heeft.

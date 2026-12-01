@@ -1,73 +1,116 @@
 # Schermspec: detailpagina
 
-_UX, 1 december 2026 (bijgewerkt na D19 en D22). Status: **voorgesteld**. Issue #25. URL: `/nl/schoenen/{slug}`, `/en/shoes/{slug}` ([IA](../information-architecture.md))._
+_UX, 1 december 2026 (bijgewerkt na de PO-review en D27–D32). Status: **voorgesteld**. Issues #25, #30. URL: `/nl/schoenen/{slug}`, `/en/shoes/{slug}` ([IA](../information-architecture.md))._
 
-Componenten: [design system §8](../design-system.md#8-componenten). Teksten: [jargon](../jargon.md). Mock: [`mockups/detail.html`](../mockups/detail.html) (statisch, illustratieve data). Data: `ShoeDetail` (data-model §11).
+Componenten: [design system §8](../design-system.md#8-componenten). Teksten: [jargon](../jargon.md). Mock: [`mockups/detail.html`](../mockups/detail.html) (statisch, illustratieve data, met een thema-schakelaar in de mockbalk). Data: `ShoeDetail` (data-model §11).
 
-**Wat is er veranderd t.o.v. de vorige versie**
-- **D19**: geen winkellijst meer. Beschikbaarheid komt alleen van de **merkwebsite** en staat als statusregel bovenaan, met daaronder de knop **"Vind de beste prijs met je AI-assistent"** (§3.1, §3.1.1). De sectie "Winkels" en het anker "Winkels" in de sectienav vervallen.
-- **D22**: volgorde bevestigd; archief → alternatieven naar plek 3; standaardmaat heren EU 42 / dames EU 39; "Reviewers verschillen" publiek met bronnen; adviesprijs volgt de gender-toggle.
-- **D21**: font Schibsted Grotesk. Het font bevat ≈, dus schattingen blijven `≈ 295 g`.
+**Wat is er veranderd na de PO-review**
+1. **Volgorde** (PO): titel → foto met heren/dames → tabbalk → beschikbaarheid + AI-prijsknop → samenvatting → kerncijfers → pros & cons → **alternatieven** → **wat reviewers zeggen** → wat is nieuw → alle kenmerken (§2).
+2. **Tabbalk onder titel en foto** (Base Web Tabs, als ankernavigatie). De **heren/dames-switch staat rechtsboven in de hoek van de foto** (§3.1).
+3. **Geen landkeuze-tabs** (D27). De pagina zegt in welk land ze de beschikbaarheid toont en waarom ("op basis van je locatie"), met een kleine knop "wijzig" (§3.2).
+4. **AI-prijsknop is een primaire knop** en opent een **drawer (mobiel) of modal (vanaf 600 px)** (§3.2.1).
+5. **Kerncijfers als lijst** onder elkaar, niet als 2 × 2-raster (§3.4).
+6. **AI-labels** bij samenvatting, pros & cons, vertaalde citaten en reviewer-scores, plus één AI-regel per pagina (D28, §3.10).
+7. **Header met hamburgermenu, footer, taalbanner** (D31, D32): zie [design system §8.27–8.30](../design-system.md) en [IA §4](../information-architecture.md).
+8. **Iconen van Base Web** (D29).
 
 ---
 
 ## 1. Doel
 
 Eén pagina die per schoen vier vragen beantwoordt, in deze volgorde:
-1. **Is dit mijn soort schoen?** Kerncijfers, labels, samenvatting.
+1. **Is dit mijn soort schoen?** Naam, foto, samenvatting, kerncijfers.
 2. **Kan ik hem kopen?** Status bij het merk in mijn land, adviesprijs, en een snelle weg naar de beste prijs (AI-assistent).
-3. **Wat vinden reviewers?** Pros & cons, citaten, bereiken met bronnen.
-4. **Wat lijkt erop?** Top 3 alternatieven, vergelijking, wat is nieuw.
+3. **Wat lijkt erop?** Top 3 alternatieven en de vergelijking.
+4. **Wat vinden reviewers?** Pros & cons, citaten, bereiken met bronnen.
 
-Wie dieper wil: alle kenmerken met bronverdeling ("stats for nerds") onderaan.
+Wie dieper wil: wat is nieuw en alle kenmerken met bronverdeling ("stats for nerds") onderaan.
 
 ## 2. Inhoud in volgorde van belangrijkheid (mobiel, 375 px)
 
-| # | Sectie | Inhoud | Bron (besluit) |
+| # | Sectie (anker) | Inhoud | Bron (besluit) |
 |---|---|---|---|
-| 1 | **Kop** | Merk (label), naam (H1), status-banner indien nodig, toggle heren/dames, productfoto, **beschikbaarheidsregel** (land NL/BE/DE, status bij de merkwebsite, link, adviesprijs, "gecontroleerd op {datum}") en de **AI-prijszoeker** | A2.6, A8.3, D19, D22, brief |
-| 2 | **Kerncijfers** | 4 tegels: Demping, Responsiviteit (energieteruggave), Drop, Gewicht (≈ in jouw maat). Daaronder het label Gebruik | A3.5, A6.4 |
-| 3 | **Samenvatting** | Eigen tekst van 4 regels | A9.2 |
-| 4 | **Pluspunten en minpunten** | Max. 3 + 3, met bronnen per punt | D6 |
-| 5 | **Reviews** | Per reviewer: naam, uitgelicht citaat (+ vertaling), links naar artikel en video. Daaronder "Ook op video" (video-only reviewers) | A9.3, D14, ADR-0004 |
-| 6 | **Alternatieven** | Top 3 met likeness-score, uitlegzin, "gebaseerd op x van 9 kenmerken"; knop "Vergelijk in tabel"; link "Voeg mijn schoen toe" | A6.1, A10 |
-| 7 | **Wat is nieuw** | Tabel t.o.v. de voorganger (stack hiel, stack voorvoet, drop, gewicht, foam, plaat) met verschilzinnen. Alleen als de voorganger bestaat | A2.9 |
-| 8 | **Alle kenmerken** | Gevoel: de 7 subjectieve kenmerken met bereik en bronverdeling. Specs: alle objectieve kenmerken met bron. Pasvorm: maatadvies, breedte-opties, maatbereik | A3.1, A3.2, D3 |
-| 9 | **Over deze gegevens** | Laatste update, bronnenbeleid in één zin, link naar "Hoe we werken" (als die pagina er komt) | brief |
+| 1 | **Kop** | Merk (label), naam (H1), status-banner indien nodig, productfoto met **heren/dames-switch rechtsboven in de foto**, daaronder de **tabbalk** | PO-review, A2.6, D13 |
+| 2 | **Beschikbaarheid** (`#overzicht`) | "Beschikbaarheid in {land}, op basis van je locatie. wijzig" · status bij de merkwebsite · gender, adviesprijs, gecontroleerd op · **primaire knop "Vind de beste prijs met je AI-assistent"** | D19, D22, D27 |
+| 3 | **Samenvatting** | Eigen tekst van 4 regels + AI-label | A9.2, D28 |
+| 4 | **Kerncijfers** | Lijst: Demping, Responsiviteit (energieteruggave), Drop, Gewicht (≈ in jouw maat). Daaronder het label Gebruik en het AI-label voor de scores | A3.5, A6.4, D26, D28 |
+| 5 | **Pluspunten en minpunten** | Max. 3 + 3, met bronnen per punt + AI-label | D6, D28 |
+| 6 | **Lijkt op** (`#lijkt-op`) | Top 3 met likeness-score, uitlegzin, "gebaseerd op x van 9 kenmerken"; knop "Vergelijk in tabel"; link "Voeg mijn schoen toe" | A6.1, A10 |
+| 7 | **Wat reviewers zeggen** (`#reviews`) | Per reviewer: naam, uitgelicht citaat (+ vertaling met AI-label), links. Daaronder "Ook op video" | A9.3, D14, ADR-0004, D28 |
+| 8 | **Wat is nieuw** (`#nieuw`) | Tabel t.o.v. de voorganger. Alleen als de voorganger bestaat | A2.9 |
+| 9 | **Alle kenmerken** (`#specs`) | Gevoel (7 kenmerken met bereik en bronverdeling, AI-label), Specs, Pasvorm | A3.1, A3.2, D3 |
+| – | **Over deze gegevens** | Laatste update, bronnen, en **de AI-regel van deze pagina** (D28) + link "Hoe we werken" | brief, D25, D28 |
 
-**Bij "niet meer verkrijgbaar"** (archief, D22): Kop (met banner, zonder beschikbaarheid en AI-knop) → Kerncijfers → **Alternatieven** (kop "Verkrijgbare alternatieven") → Samenvatting → Pros & cons → Reviews → Wat is nieuw → Alle kenmerken → Over deze gegevens.
+**Bij "niet meer verkrijgbaar"** (archief, D22): Kop (met status-banner) → tabbalk → **Lijkt op** met de kop "Verkrijgbare alternatieven" (direct onder de tabbalk, op de plek van de beschikbaarheid) → Samenvatting → Kerncijfers → Pros & cons → Reviews → Wat is nieuw → Alle kenmerken. De beschikbaarheid en de AI-knop vervallen. Tabvolgorde: Overzicht · Lijkt op · Reviews · Nieuw · Specs blijft gelijk, alleen het anker "Lijkt op" springt nu naar boven.
 
-Waarom deze volgorde:
-- **Beschikbaarheid in de kop**: de brief noemt beschikbaarheid de prioriteit, en met alleen de merkwebsite past het in een paar regels. Een aparte sectie lager op de pagina is niet meer nodig.
-- **Alternatieven (6) na reviews**: eerst weten wat deze schoen is, dan vergelijken.
-- **Wat is nieuw (7)** is een vraag van wie de vorige versie kent; compact en boven de diepte.
-- **Afweging**: de kop wordt op mobiel ca. 110 px hoger (land, status, AI-knop). Op een scherm van 375 × 812 beginnen de kerncijfers nog in beeld; op 375 × 667 (iPhone SE) net eronder. De statusregel en de knop beantwoorden de prioriteitsvraag, dus dat accepteren we. De foto blijft max. 220 px.
+Waarom deze volgorde (PO-review, toegelicht):
+- **Beschikbaarheid direct na de kop**: de brief noemt beschikbaarheid de prioriteit. Met alleen de merkwebsite past het in drie regels plus één knop.
+- **Samenvatting vóór de cijfers**: vier regels gewone taal geven context; de cijfers eronder bevestigen het. Voor wie alleen de cijfers wil: ze staan binnen één scroll.
+- **Alternatieven vóór reviews**: wie twijfelt, vergelijkt eerst; de reviews zijn de onderbouwing.
+- **Hoogte op 375 × 812**: header 56 + kop ca. 76 + foto 240 + tabbalk 44 + beschikbaarheid ca. 150 = ca. 570 px. De knop "Vind de beste prijs" staat op een iPhone 13 mini en groter in het eerste scherm; op 375 × 667 (iPhone SE) net eronder. De samenvatting begint na één korte scroll.
 
 ## 3. Sectie per sectie
 
-### 3.1 Kop
+### 3.1 Kop: titel, foto met heren/dames, tabbalk
 - **Merk** (`label`, content.secondary) boven de **naam** (H1, `headingXL`, 700).
-- **Toggle heren/dames** (segmented, 44 px) direct onder de naam, omdat hij de foto, het gewicht, het maatbereik, de beschikbaarheid, de adviesprijs en de AI-vraag verandert (A2.6). Standaard: de laatst gekozen waarde, anders heren. Eén gender: statisch label ("Heren").
-- **Foto** op het fotovlak, verhouding 4:3, volle breedte, max. 220 px hoog op mobiel. Alt-tekst: "Nike Vomero 18, heren" (geen colorway-beschrijving). Foto volgt de toggle (D13); is er maar één foto, dan blijft die staan.
-- **Beschikbaarheidsregel** (`AvailabilityStatus`, design system §8.10):
-  ```
-  Kopen in   [■ NL | BE | DE ]
-  ● Op voorraad bij Nike ↗
-  Heren · Adviesprijs € 160
-  Gecontroleerd op 1 dec. 2026
-  ```
-  - Land: standaard het eerder gekozen land, anders het gedetecteerde land, anders **NL** (ook op `/en/`, D22; IA §7).
-  - Status per land × gender, alleen van de merkwebsite (D19): "Op voorraad bij Nike" / "Nu niet op voorraad bij Nike" / "Niet op de website van Nike voor BE" / "Beschikbaarheid onbekend". "Niet meer verkrijgbaar" vervangt het hele blok door de banner (§4).
-  - "bij Nike ↗" linkt naar de productpagina van het merk voor dat land en die gender.
-  - Adviesprijs volgt land en toggle (D22).
-- **AI-prijszoeker** (`AiPriceSearch`, design system §8.20), direct onder de regel:
-  ```
-  [ Vind de beste prijs met je AI-assistent   ⌄ ]
-  ```
-  Opent in de pagina (`<details>`) met: de velden van de vraag (schoen, gender, maat, land), drie assistenten (ChatGPT, Claude, Perplexity) die openen met de vraag vooraf ingevuld, "Vraag kopiëren" voor andere assistenten, en de zin dat je de site verlaat en dat wij niets doorsturen. Prompttekst: §3.1.1.
-- Geen deelknop, geen favoriet, geen sterren (niet in de MVP; niets om te bewaren zonder login).
+- **Foto** op het fotovlak (`photo.surface`, radius 12), verhouding 4:3, volle breedte, **max. 240 px hoog** op mobiel. De afbeelding staat er met `object-fit: contain` in, met 12 px binnenruimte. Alt-tekst: "Nike Vomero 18, heren". Volgt de switch (D13); is er één foto, dan blijft die staan.
+- **Heren/dames-switch** (`Segmented`, variant "op de foto", design system §8.5): rechtsboven in de foto, 8 px van de rand, 44 px hoog, achtergrond `background.primary` met `elevation.overlay` (licht) of een rand (donker). Fieldset met legend "Heren of dames" (verborgen).
+  - Waarom daar: de switch verandert eerst de **foto** (en daarmee alles over het model). Op de foto is het verband direct zichtbaar, en de kop blijft kort.
+  - De switch verandert ook gewicht, maatbereik, beschikbaarheid, adviesprijs en de AI-vraag. Daarom staat de gekozen gender **ook als tekst** bij die waarden ("Heren · Adviesprijs € 160", "schatting · heren EU 42"), zodat niemand terug hoeft te scrollen om te zien welke waarde hij leest.
+  - Productfoto's van schoenen zijn breed en laag (zijaanzicht), dus de bovenhoek is bijna altijd leeg. Overlapt de switch toch het product, dan is dat acceptabel: de switch is klein en de foto is ter herkenning, niet ter beoordeling.
+  - Eén gender: geen switch, maar een statisch label in dezelfde hoek ("Heren"), `caption` op `background.primary`, radius 4.
+  - Standaard: de laatst gekozen waarde (localStorage), anders heren.
+- **Tabbalk** (`TabBar`, design system §8.16) direct onder de foto: **Overzicht · Lijkt op · Reviews · Nieuw · Specs**, in de volgorde van de pagina. "Nieuw" alleen met voorganger.
+  - Ankers, geen tabpanelen: alle inhoud blijft op één pagina (zoeken met Ctrl+F, schermlezers, zonder JS). Visueel het patroon van Base Web Tabs: label 14/500, actief item content.primary met een lijn van 2 px onder, de rest content.secondary.
+  - Sticky zodra hij de bovenkant bereikt, onder de header (zie §5.1 voor samenspel met de verbergende header).
+  - "Lijkt op" in plaats van "Alternatieven": korter (de vijf tabs passen zo op 375 px), en het is de sectiekop.
+  - Met JS: het actieve item volgt de scrollpositie (`aria-current="location"`). Zonder JS: geen actief item.
+- Geen deelknop, favoriet of sterren.
 
-### 3.1.1 Prompttekst AI-prijszoeker
+### 3.2 Beschikbaarheid (`AvailabilityStatus`, design system §8.10)
+```
+Beschikbaarheid in Nederland, op basis van je locatie. wijzig    ← bodyS, content.secondary; "wijzig" = tertiaire knop
+● Op voorraad bij Nike ↗                                         ← label 16/24 500, link
+Heren · Adviesprijs € 160 · gecontroleerd op 1 dec. 2026         ← bodyS, content.secondary
+[        Vind de beste prijs met je AI-assistent        ]        ← primaire knop, 48, volle breedte
+```
+- **Land** (D27): geen tabs. Het land komt in deze volgorde: (1) eerder gekozen land (localStorage); (2) afgeleid in de browser uit tijdzone en browsertaal (ADR-0006); (3) de standaard **NL** (ook op `/en/`, D22). De regel benoemt de herkomst:
+  | Herkomst | NL | EN |
+  |---|---|---|
+  | Afgeleid | Beschikbaarheid in Nederland, op basis van je locatie. | Availability in the Netherlands, based on your location. |
+  | Zelf gekozen | Beschikbaarheid in België, zoals je hebt gekozen. | Availability in Belgium, as you chose. |
+  | Standaard (geen afleiding, zonder JS) | Beschikbaarheid in Nederland. | Availability in the Netherlands. |
+  | Afgeleid land buiten NL/BE/DE | Beschikbaarheid in Nederland. We tonen alleen Nederland, België en Duitsland. | Availability in the Netherlands. We only cover the Netherlands, Belgium and Germany. |
+  - "op basis van je locatie" is eerlijk maar niet precies: het is de tijdzone van je toestel, geen GPS of IP. De uitleg staat op de privacypagina; hier geen extra tekst.
+  - **"wijzig"** (EN "change"): tertiaire knop (accent, onderstreept), tikvlak 44 px, toegankelijke naam "Wijzig land". Opent de laag **Land voor beschikbaarheid** (`CountryPicker`, §8.33): drie opties als lijst met radio's (Nederland, België, Duitsland), plus de zin "We gebruiken je land alleen voor de beschikbaarheid, de adviesprijs en de vraag aan je AI-assistent. Je keuze blijft in deze browser." Een keuze geldt direct (geen opslaan-knop); de laag sluit niet vanzelf, zodat de bezoeker de wijziging achter de laag ziet; sluiten met ✕, Esc of tikken ernaast.
+  - Het land kan ook in het menu en in de footer gekozen worden; alle plekken schrijven dezelfde voorkeur.
+- **Statusregel**: punt van 8 px (`aria-hidden`) + tekst; per land × gender, alleen van de merkwebsite (D19). Teksten in design system §8.10.
+- **Tweede regel**: gender · adviesprijs (volgt land en switch, D22) · "gecontroleerd op {datum}". Op één regel; breekt netjes af op 320 px.
+- **Nu niet op voorraad**: extra regel "Andere winkels kunnen hem nog hebben." Is hij in een ander land wel op voorraad: knop "Wel op voorraad bij Nike in DE" (tertiair) die het land wisselt.
+
+#### 3.2.1 AI-prijszoeker (`AiPriceSearch`, design system §8.20)
+- **Primaire knop** (Base Web Button `kind=primary`): `background.inverse`, 48 px, volle breedte op mobiel, eigen breedte vanaf 600 px. Tekst NL "Vind de beste prijs met je AI-assistent", EN "Find the best price with your AI assistant". Het is de enige primaire knop op de pagina.
+- Opent een laag: **Drawer vanaf onder** op mobiel (< 600 px), **Modal** vanaf 600 px (Base Web Drawer `anchor=bottom` en Modal; design system §8.24). Titel = de knoptekst.
+- Inhoud van de laag, van boven naar onder:
+  ```
+  Vind de beste prijs met je AI-assistent          ✕
+  Je vraagt naar: Vomero 18 · Heren · EU 42 ⌄ · Nederland
+  ────────────────────────────────────────────────
+  ChatGPT                          Openen met vraag ↗     ← List Item, 56 px, hele rij link
+  Claude                           Openen met vraag ↗
+  Perplexity                       Openen met vraag ↗
+  ────────────────────────────────────────────────
+  [⧉ Vraag kopiëren]  voor een andere assistent           ← secundaire knop (JS)
+  Vraag bekijken                                    ⌄     ← Accordion: textarea readonly
+  Je verlaat deze site. De vraag gaat alleen naar de assistent die je kiest;
+  wij sturen niets door en verdienen er niets aan. Controleer prijs en voorraad
+  altijd zelf bij de winkel: een AI-assistent kan zich vergissen.   ← caption
+  ```
+- "EU 42 ⌄" opent de maatkiezer (een tweede laag boven deze). Het land in de kopregel volgt de keuze uit §3.2; de laag heeft zelf geen landkeuze.
+- Gedrag, URL-patronen, privacy en "zonder JavaScript": design system §8.20. Prompttekst: §3.2.2.
+- Sluiten: ✕, Esc, tikken op de achtergrond (Drawer ook omlaag vegen is **niet** nodig; geen gebaar zonder knop-alternatief). Focus terug naar de knop.
+
+#### 3.2.2 Prompttekst AI-prijszoeker
 
 Sjabloon in de paginataal. Velden tussen `{}`; de server vult ze in (en JS werkt de maat bij). Na invullen `encodeURIComponent` voor de link.
 
@@ -75,9 +118,9 @@ Sjabloon in de paginataal. Velden tussen `{}`; de server vult ze in (en JS werkt
 |---|---|---|---|
 | `{merk}` / `{brand}` | `brand.name` | Nike | Nike |
 | `{model}` | naam van de versie, zonder merk | Vomero 18 | Vomero 18 |
-| `{gender}` | toggle | heren / dames | men's / women's |
+| `{gender}` | switch | heren / dames | men's / women's |
 | `{maat}` / `{size}` | maatkiezer, altijd als EU (US/UK omgerekend via de maattabel); standaard heren EU 42, dames EU 39 | EU 42 / EU 42,5 | EU 42 / EU 42.5 |
-| `{land}` / `{country}` | "Kopen in" | Nederland / België / Duitsland | the Netherlands / Belgium / Germany |
+| `{land}` / `{country}` | land uit §3.2 | Nederland / België / Duitsland | the Netherlands / Belgium / Germany |
 | `{adviesprijs}` / `{rrp}` | adviesprijs van het merk voor land × gender; optioneel | € 160 | €160 |
 
 **NL**
@@ -113,283 +156,249 @@ Make sure it is the {model} and not another version or variant. If you can't ver
 ```
 
 Regels:
-- **Geen adviesprijs bekend**: het deel tussen haakjes vervalt; de zin wordt "Noem ter vergelijking de adviesprijs van {merk} in {land}." / "For comparison, mention {brand}'s recommended retail price in {country}." De assistent zoekt hem dan zelf.
+- **Geen adviesprijs bekend**: het deel tussen haakjes vervalt; de zin wordt "Noem ter vergelijking de adviesprijs van {merk} in {land}." / "For comparison, mention {brand}'s recommended retail price in {country}."
 - **Getalnotatie** volgt de paginataal (NL `€ 160`, `EU 42,5`; EN `€160`, `EU 42.5`).
-- **Ingevuld voorbeeld (NL)**: "Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in Nederland. …"
 - **Lengte**: ca. 900 tekens; gecodeerd ruim onder de 2.000 tekens voor de URL.
 - De tekst staat in de i18n-bestanden onder `ai_prompt.template` (NL/EN). Wijzigingen gaan via UX.
 
-**Teksten in het paneel** (NL / EN):
+**Teksten in de laag** (NL / EN):
 | Element | NL | EN |
 |---|---|---|
-| Knop | Vind de beste prijs met je AI-assistent | Find the best price with your AI assistant |
-| Velden | Je vraagt naar: Vomero 18 · Heren · EU 42 · NL | You're asking about: Vomero 18 · Men's · EU 42 · NL |
+| Knop en titel | Vind de beste prijs met je AI-assistent | Find the best price with your AI assistant |
+| Velden | Je vraagt naar: Vomero 18 · Heren · EU 42 · Nederland | You're asking about: Vomero 18 · Men's · EU 42 · the Netherlands |
 | Rij per assistent | {Naam} · Openen met vraag ↗ | {Name} · Open with question ↗ |
-| Kopiëren | Andere assistent? Vraag kopiëren | Another assistant? Copy question |
+| Kopiëren | Vraag kopiëren · voor een andere assistent | Copy question · for another assistant |
 | Na kopiëren | Gekopieerd | Copied |
-| Uitklapper | Vraag bekijken | View question |
+| Accordion | Vraag bekijken | View question |
 | Uitleg | Je verlaat deze site. De vraag gaat alleen naar de assistent die je kiest; wij sturen niets door en verdienen er niets aan. Controleer prijs en voorraad altijd zelf bij de winkel: een AI-assistent kan zich vergissen. | You're leaving this site. The question only goes to the assistant you choose; we don't send anything and don't earn anything from it. Always check price and stock at the shop yourself: an AI assistant can make mistakes. |
 
-**Te verifiëren door frontend** (vóór de bouw, met een echte test in een schone browser):
-- `https://chatgpt.com/?q=` vult de vraag in (en verstuurt mogelijk direct).
-- `https://claude.ai/new?q=`: er zijn meldingen dat dit sinds eind 2025 niet meer werkt. Werkt het niet, dan wordt de rij "Claude · Vraag kopiëren en openen ↗" (kopieert met JS, opent `https://claude.ai/new`; zonder JS alleen de link + de textarea).
-- `https://www.perplexity.ai/search?q=` start direct een zoekopdracht.
-- Werkt een patroon niet betrouwbaar, dan valt die assistent terug op "kopiëren en openen". UX hoeft daarvoor niet opnieuw te ontwerpen.
-
-### 3.2 Kerncijfers
-Raster 2 × 2 (`StatTile`):
-| Tegel | Waarde | Label eronder |
-|---|---|---|
-| Demping | `8–10 /10` + balk | "3 bronnen" / "gebaseerd op 1 bron" |
-| Responsiviteit (energieteruggave) | `5–7 /10` + balk | idem |
-| Drop | `10 mm` | "Bron: Nike" of "berekend uit stack · schatting" |
-| Gewicht | `≈ 295 g` | "schatting voor EU 42 ▾" (knop: maatkiezer) |
-
-- De tegelnaam "Responsiviteit (energieteruggave)" is lang; op 343 px breed (2 kolommen van 163 px) breekt hij over twee regels. Toegestaan; alle tegels houden dezelfde hoogte (grid, `align-items: stretch`).
-- **Gewicht in jouw maat**: standaard **heren EU 42 / dames EU 39** (D22). Vergelijken (likeness, "wat is nieuw", vergelijkingstabel) blijft op heren EU 42 (A7.2). In de referentiemaat van de fabrikant geen ≈ maar "opgave Nike, EU 44". Maat kiezen via de maatkiezer (EU standaard, US/UK als optie, A7.2). De gewichten voor alle maten in het maatbereik staan in de HTML (geen fetch). De gekozen maat geldt ook voor de AI-vraag.
-- Elke tegel heeft een uitlegknop (?) met de jargontekst.
-- **Reviewers verschillen** (D22): bij een markering `tegenspraak` of `uitschieter` (D10) staat onder het bronlabel "Reviewers verschillen" met een uitlegknop; tikken op het bronlabel toont de bronnen (in de tegel: sprong naar de bronverdeling in §3.8).
-- **Labels** onder de tegels:
-  ```
-  Gebruik     [Rustig/dagelijks] [Lange duurloop] [Herstel]
-  ```
-  Het label "Ondergrond" is **verborgen in de MVP** (D26): het is altijd "Weg". Het komt terug zodra er trailschoenen zijn.
+**Te verifiëren door frontend** (vóór de bouw, in een schone browser): `https://chatgpt.com/?q=`, `https://claude.ai/new?q=` (meldingen dat dit sinds eind 2025 niet meer werkt; dan "Vraag kopiëren en openen ↗"), `https://www.perplexity.ai/search?q=`. Werkt een patroon niet betrouwbaar, dan valt die assistent terug op "kopiëren en openen"; geen nieuw ontwerp nodig.
 
 ### 3.3 Samenvatting
-- 4 regels (A9.2) als één alinea of als 4 korte zinnen; `body`, max. 68 tekens breed.
-- Onder de tekst: "Samenvatting door ons, op basis van 3 reviews en de specs van Nike." (`caption`). Geen fabrikanttekst.
+- H2 "Samenvatting" / "Summary". 4 regels (A9.2), `body`, max. 68 tekens breed.
+- Eronder het **AI-label** (§8.31): "Samengevat met AI uit 3 reviews en de specs van Nike, gecontroleerd door een mens" / "Summarised with AI from 3 reviews and Nike's specs, checked by a person". Het label vervangt de eerdere regel "Door ons geschreven …": één regel die bron én werkwijze noemt.
 
-### 3.4 Pluspunten en minpunten
+### 3.4 Kerncijfers (`StatList`, design system §8.6)
+H2 "Kerncijfers" / "Key figures". Een lijst (Base Web List Item), één rij per cijfer, lijnen `border.subtle` ertussen:
 ```
-Pluspunten
-+ Veel demping voor lange duurlopen
-  Believe in the Run, WearTesters
-+ …
-Minpunten
-− Dikke tong kan warm aanvoelen
-  WearTesters
+Demping (?)                                  8–10 /10     ← naam label 16/24 500 · waarde dataL 24/32 600
+░░░░░░░███                                  3 bronnen     ← bereikbalk (max 160 px) · bronlabel caption
+────────────────────────────────────────────────
+Responsiviteit (energieteruggave) (?)         5–7 /10
+░░░░███░░░                         gebaseerd op 1 bron
+────────────────────────────────────────────────
+Drop (?)                                        10 mm
+                                           Bron: Nike
+────────────────────────────────────────────────
+Gewicht (?)                                   ≈ 295 g
+                          schatting · heren EU 42 ⌄       ← knop: maatkiezer
+────────────────────────────────────────────────
+Gebruik   [Rustig/dagelijks] [Lange duurloop] [Herstel]   ← Tag
+Scores met AI uit reviews gehaald, gecontroleerd door een mens   ← AI-label
 ```
-- Twee lijsten onder elkaar op mobiel, naast elkaar vanaf medium.
-- Per punt de bronnen (`caption`, links naar de review). Geen kleur, wel + en − (§3.2 design system).
-- Minder dan 1 punt in een lijst: de lijst weglaten. Geen pros & cons: hele sectie weglaten.
+- **Waarom een lijst** (PO): cijfers staan rechts uitgelijnd onder elkaar (tabular), dus vergelijken met het oog gaat verticaal; lange namen ("Responsiviteit (energieteruggave)") breken niet meer over twee regels in een smalle tegel; geen grijze vlakken.
+- Waarde rechts in `dataL` (nieuw token, 24/32, 600, tnum); eenheid in `dataUnit`. Bron- of schattingslabel rechts eronder. Bereikbalk links eronder (alleen subjectief).
+- **Gewicht in jouw maat**: standaard heren EU 42 / dames EU 39 (D22). In de referentiemaat van de fabrikant geen ≈ maar "opgave Nike · dames EU 39". Het label noemt de gender, omdat de switch hoger op de pagina staat. Maat kiezen via de maatkiezer (EU standaard, US/UK als optie, A7.2).
+- Elke naam heeft een uitlegknop (help-icoon) met de jargontekst.
+- **Reviewers verschillen** (D22): regel onder het bronlabel, met uitlegknop; tikken op het bronlabel springt naar de bronverdeling in §3.9.
+- Label "Ondergrond" verborgen in de MVP (D26).
 
-### 3.5 Reviews
-- Kop "Wat reviewers zeggen" + één zin: "Scores komen alleen uit geschreven reviews van reviewers die de schoen zelf liepen." (ADR-0004: de bezoeker moet zien dat video's niet meetellen.)
-- Per reviewer een `Quote`-blok (origineel, taal, vertaling, links). Volgorde: paginataal eerst, dan de rest alfabetisch. Mobiel onder elkaar; desktop in 2 kolommen ("naast elkaar", brief).
-- **Ook op video**: lijst van video-only reviewers met links, met de zin "Deze video's tellen niet mee in de scores."
+### 3.5 Pluspunten en minpunten
+- Twee lijsten (H2 "Pluspunten", "Minpunten"), onder elkaar op mobiel, naast elkaar vanaf 600 px. + en −, geen kleur. Bronnen per punt (`caption`, links).
+- Eronder het **AI-label**: "Opgesteld met AI uit de reviews, gecontroleerd door een mens" / "Drafted with AI from the reviews, checked by a person".
+- Geen punten: sectie weglaten (en het label ook).
 
-### 3.6 Alternatieven
-- Kop "Lijkt op" (archief: "Verkrijgbare alternatieven"). Drie `AlternativeCard`s in volgorde van score.
-- GTX-variant: de uitlegzin begint met "Zelfde schoen met waterdichte upper" (A2.5); geen extra badge.
-- Knop "Vergelijk in tabel" → `/nl/vergelijk/{slug}`. Link "Voeg mijn schoen toe" (A10; alleen als die optionele functie gebouwd is).
-- Onder de kaarten (`caption`): "Alleen schoenen die nu verkrijgbaar zijn. Andere versies van dezelfde schoen tellen niet mee." (D7, D8).
+### 3.6 Lijkt op (alternatieven)
+- H2 "Lijkt op" (archief: "Verkrijgbare alternatieven"). Drie `AlternativeCard`s (Base Web List Item met artwork) in volgorde van score.
+- GTX-variant: uitlegzin begint met "Zelfde schoen met waterdichte upper" (A2.5).
+- Knop "Vergelijk in tabel" (secundair) → `/nl/vergelijk/{slug}`. Link "Voeg mijn schoen toe" (A10, alleen als die functie gebouwd is).
+- `caption`: "Alleen schoenen die nu verkrijgbaar zijn. Andere versies van dezelfde schoen tellen niet mee." (D7, D8).
+- **Geen AI-label**: de likeness en de uitlegzin komen uit een vaste rekenregel en vaste zinspatronen (A9.1), niet uit AI.
 
-### 3.7 Wat is nieuw
-```
-Wat is nieuw t.o.v. Vomero 17
-              Vomero 17   Vomero 18
-Stack hiel    40 mm       46 mm      +6 mm
-Stack voorv.  30 mm       36 mm      +6 mm
-Drop          10 mm       10 mm      gelijk
-Gewicht EU 42 ≈ 250 g     ≈ 295 g    +45 g
-Foam          ZoomX,      ZoomX,
-              ReactX      ReactX     gelijk
-Plaat         geen        geen       gelijk
-```
-- Waarden in het voorbeeld zijn illustratief, niet echt.
-- Tabel met 4 kolommen (kenmerk, oud, nieuw, verschil); past op 343 px door korte labels en `bodyS`. Verschilzinnen uit vaste patronen (A9.1). Voorganger is een link.
-- Gewicht altijd op heren-EU 42 met ≈ (data-model §7). Labels "gemeten door …" blijven staan.
+### 3.7 Wat reviewers zeggen
+- H2 + "Scores komen alleen uit geschreven reviews van reviewers die de schoen zelf liepen." (ADR-0004).
+- Per reviewer een `Quote` (§8.9). Bij een vertaling begint de vertaalregel met het AI-label als voorvoegsel: "**Vertaald met AI, gecontroleerd door een mens**: “…”" / "**Translated with AI, checked by a person**: “…”". Het origineel staat erboven, zonder label (het zijn de woorden van de reviewer).
+- Volgorde: paginataal eerst, dan alfabetisch. Desktop 2 kolommen.
+- **Ook op video**: video-only reviewers, "telt niet mee in de scores".
 
-### 3.8 Alle kenmerken ("stats for nerds")
-Drie groepen, elk een kop; de groepen zijn **open** (geen uitklapper om de groep zelf, om zoeken met Ctrl+F en schermlezers niet te hinderen). Alleen de bronverdeling per kenmerk klapt uit.
+### 3.8 Wat is nieuw
+- Tabel (Base Web Table, semantisch) met kenmerk, oud, nieuw, verschil. Verschilzinnen uit vaste patronen (A9.1): **geen AI-label**.
+- **Gewicht volgt de heren/dames-switch** (heren EU 42 / dames EU 39), net als de vergelijkingstabel (D30). De likeness rekent op heren EU 42; dat is een berekening, geen weergave. _Ter info aan de PO: D30 noemt alleen de vergelijkingstabel; UX trekt het door naar deze tabel voor consistentie._
 
-**Gevoel (reviewers en fabrikant)**: 7 regels (`RangeValue` in lijstvorm):
-```
-Demping (?)                         8–10 /10
-░░░░░░░███                          3 bronnen ▾
-Zachtheid (?)                        5–9 /10
-░░░░█████░                          3 bronnen ▾
-Reviewers verschillen (?)
-…
-Zoolduurzaamheid (?)                    – 
-Nog geen oordeel: alleen na echte kilometers.
-```
-Volgorde: demping, responsiviteit, zachtheid, stabiliteit, afwikkeling, breedte voorvoet, zoolduurzaamheid.
+### 3.9 Alle kenmerken ("stats for nerds")
+- **Gevoel**: 7 regels (`RangeValue` in lijstvorm), elk met bronverdeling (Accordion). Onder de groep het **AI-label** "Scores met AI uit reviews gehaald, gecontroleerd door een mens".
+- **Specs**: tabel met bronlabel onder elke waarde. **Pasvorm**: maatadvies, breedte-opties, maatbereik (volgt de switch).
+- Groepen zijn open (geen uitklapper om de groep), alleen de bronverdeling klapt uit.
+- Bij "Reviewers verschillen": "wijkt af" bij de uitschieter, alle bronnen met link.
 
-**Bronverdeling bij "Reviewers verschillen"** (D22): de uitklapper toont per bron het bereik; de uitschieter krijgt "wijkt af" achter de bronnaam. Bij tegenspraak tussen 2 reviewers (D10) geen "wijkt af", alleen de twee bereiken. Elke bronnaam linkt naar de review (transparantie, A9.3).
+### 3.10 Over deze gegevens en de AI-regel (D28)
+`caption`, twee alinea's:
+- NL: "Specs: Nike (bijgewerkt 1 dec. 2026). Reviews: 3 geschreven reviews. Beschikbaarheid: dagelijks gecontroleerd op de website van Nike."
+- NL: "**AI op deze pagina**: de samenvatting, de plus- en minpunten, de vertalingen van citaten en de scores uit reviews zijn voorgesteld door een AI-model (Claude) en door een mens gecontroleerd. Specs, beschikbaarheid en de vergelijkbare schoenen komen niet van AI. Hoe we werken"
+- EN: "**AI on this page**: the summary, the pros and cons, the translations of quotes and the scores from reviews were suggested by an AI model (Claude) and checked by a person. Specs, availability and the similar shoes don't come from AI. How we work"
+- "Hoe we werken" linkt naar `/nl/over#ai`.
+- Waarom onderaan en niet bovenaan: de labels staan al bij elk onderdeel; een regel bovenaan zou de eerste blik op de schoen vullen met uitleg. De PO vroeg om een rustige oplossing. Zie open punt 2.
 
-**Specs** (tabel 2 kolommen, met bronlabel onder de waarde):
-stack hiel, stack voorvoet, drop, gewicht (referentie fabrikant + ≈ jouw maat), foam (per foam: naam + type uit de foamlijst, bijv. "ZoomX · PEBA", "ReactX · EVA"), plaat, rocker, steuntype, materiaal upper, rubberdekking buitenzool, opgegeven levensduur (als die er is), ondergrond.
-
-**Pasvorm**: maatadvies ("Valt normaal · 3 reviewers" / "wisselend", D12), breedte voorvoet (verwijzing naar het bereik hierboven), breedte-opties ("Normaal, Wide"), maatbereik (volgt de toggle, in het gekozen maatsysteem).
-
-### 3.9 Over deze gegevens
-`caption`: "Specs: Nike (bijgewerkt 1 dec. 2026). Reviews: 3 geschreven reviews. Beschikbaarheid: dagelijks gecontroleerd op de website van Nike." + link "Hoe we werken" (als die pagina er komt).
+**Wanneer valt een AI-label weg?** Als het onderdeel er niet is (geen samenvatting, geen pros & cons, geen vertaling, geen reviewer-scores). Het label in "Kerncijfers" valt weg als demping en responsiviteit alleen van de fabrikant komen. De AI-regel onderaan noemt alleen de onderdelen die op de pagina staan; staat er niets van AI, dan: "Op deze pagina is geen AI gebruikt." / "No AI was used on this page."
 
 ## 4. States
 
 | State | Wanneer | Gedrag |
 |---|---|---|
-| **Laden** | Pagina is vooraf gerenderd | Geen laadstatus voor de inhoud. Alleen de maatkiezer, "Vraag kopiëren" en "mijn schoen" zijn client-side; foto's krijgen vaste afmetingen (`width`/`height`), zodat er geen verschuiving is |
-| **Weinig data** | Een subjectief kenmerk zonder bronnen | Tegel: "–" + "Nog geen oordeel". Ontbreken demping én responsiviteit, dan blijven de tegels staan (de vraag is relevant; het antwoord is "nog niet") |
-| **1 bron** | `source_count = 1` | Het bereik van die bron, met "gebaseerd op 1 bron" (D2). Geen andere styling; de tekst is de waarschuwing |
-| **Reviewers verschillen** | Markering `tegenspraak` of `uitschieter` (D10) | Publiek (D22): regel "Reviewers verschillen" onder het bronlabel, in tegel en lijst. In de bronverdeling "wijkt af" bij de uitschieter; alle bronnen met link |
-| **Alleen fabrikant, geen reviewers** | Score komt alleen uit een fabrikantlabel | Bronlabel "gebaseerd op 1 bron (Nike)". Sectie Reviews: "Nog geen geschreven reviews van onze reviewers." + eventueel "Ook op video". Pros & cons en samenvatting kunnen ontbreken: secties weglaten |
-| **Geen reviewers, geen video's** | – | Sectie Reviews toont alleen de zin "Nog geen reviews. We voegen ze toe zodra reviewers deze schoen getest hebben." |
-| **Waarde gemeten door reviewer** | `entry_method = reviewer_meting` (D3) | Waarde met label "gemeten door {reviewer}" (link naar de review); overal zichtbaar, ook in tabellen |
-| **Schatting** | Gewicht niet in referentiemaat, berekende drop | `≈` + "schatting" in het label |
-| **Op voorraad** | Merkwebsite toont voorraad voor land × gender, gecontroleerd ≤ 48 uur (A8.1) | "● Op voorraad bij Nike ↗" (positive), adviesprijs, "Gecontroleerd op {datum}", AI-knop |
-| **Nu niet op voorraad** | Productpagina bestaat, geen voorraad in het gekozen land × gender (A8.3) | "● Nu niet op voorraad bij Nike ↗" (warning) + "Andere winkels kunnen hem nog hebben." AI-knop blijft. Is hij in een ander land wel op voorraad, dan een regel "Wel op voorraad bij Nike in DE" als knop die het land wisselt |
-| **Niet op de merkwebsite voor dit land** | Productpagina ontbreekt in dit land, maar bestaat elders (dus niet gearchiveerd) | "Niet op de website van Nike voor BE" (content.tertiary, zonder punt-kleur), geen link. AI-knop blijft (andere winkels kunnen hem leveren) |
-| **Beschikbaarheid onbekend** | Laatste geslaagde controle > 48 uur | "● Beschikbaarheid onbekend · laatste controle 3 dagen geleden" (warning, tekst draagt de betekenis). Link naar de merkpagina blijft. AI-knop blijft |
-| **Geen adviesprijs** | Merk publiceert geen prijs voor land × gender | Tweede regel toont alleen de gender. In de AI-vraag vervalt het deel tussen haakjes (§3.1.1) |
-| **Niet meer verkrijgbaar** | `sales_status = niet_meer_verkrijgbaar` (archief) | Status-banner onder de H1: "**Niet meer verkrijgbaar.** Nike verkoopt deze schoen niet meer. De gegevens blijven staan om te vergelijken." Beschikbaarheidsregel, adviesprijs en AI-knop vervallen. **Alternatieven schuiven naar plek 3** (D22), direct na de kerncijfers, met kop "Verkrijgbare alternatieven". Reviews en specs blijven. In zoekresultaten lager, met het label |
-| **Geen voorganger** | `predecessor_id` leeg of voorganger niet in de database | Sectie "Wat is nieuw" en het anker in de sectienav vervallen. Geen lege staat |
-| **Minder dan 3 alternatieven** | Dekking < 70 % voor kandidaten (A6.1) | Toon wat er is. Nul: "Nog te weinig gegevens om vergelijkbare schoenen te kiezen." en de knop "Vergelijk in tabel" vervalt; "Voeg mijn schoen toe" blijft |
-| **Eén gender** | `genders` heeft één waarde | Geen toggle, statisch label |
-| **Geen foto** | `product_image` ontbreekt | Fotovlak met de tekst "Geen foto beschikbaar" (`caption`), zelfde afmeting |
-| **Fout** | Pagina niet gevonden | 404 in de paginataal: "Deze schoen kennen we niet (meer)." + zoekveld |
-| **Fout client-side** | Maatkiezer, kopiëren of mijn schoen werkt niet | Inhoud blijft staan; standaardmaat blijft zichtbaar en staat in de AI-vraag. Kopiëren mislukt: de textarea "Vraag bekijken" gaat open, zodat de bezoeker zelf kan kopiëren. Geen foutmelding over iets dat de bezoeker niet vroeg |
-| **Zonder JavaScript** | – | Alles leesbaar; toggles, land en de AI-keuze werken (HTML + CSS). AI-links voor alle 6 combinaties land × gender met de standaardmaat; vraag kopiëren via de textarea. Maatkiezer toont de standaardmaat en een tabel "Gewicht per maat" in de specs |
+| **Laden** | Pagina is vooraf gerenderd | Geen laadstatus. Alleen maatkiezer, "Vraag kopiëren" en "mijn schoen" zijn client-side. Foto met vaste afmetingen (geen CLS) |
+| **Eerste bezoek** | Browsertaal ≠ paginataal (IA §7) | Taalbanner (§8.11) onder de header, boven de kop. Sluitbaar; daarna niet meer |
+| **Weinig data** | Subjectief kenmerk zonder bronnen | Rij in de kerncijfers: "–" + "Nog geen oordeel". De rij blijft staan |
+| **1 bron** | `source_count = 1` | "gebaseerd op 1 bron" (D2) |
+| **Reviewers verschillen** | D10 | Regel "Reviewers verschillen" in de lijst en in Alle kenmerken; "wijkt af" in de bronverdeling |
+| **Alleen fabrikant, geen reviewers** | – | Bronlabel "gebaseerd op 1 bron (Nike)". Reviews: "Nog geen geschreven reviews van onze reviewers." Samenvatting en pros & cons kunnen ontbreken: secties en hun AI-labels weglaten |
+| **Geen reviewers, geen video's** | – | Reviews: "Nog geen reviews. We voegen ze toe zodra reviewers deze schoen getest hebben." |
+| **Gemeten door reviewer** | D3 | "gemeten door {reviewer}" (link), overal zichtbaar |
+| **Schatting** | Gewicht niet in referentiemaat, berekende drop | `≈` + "schatting" |
+| **Op voorraad** | ≤ 48 uur (A8.1) | "● Op voorraad bij Nike ↗" (positive), adviesprijs, datum, AI-knop |
+| **Nu niet op voorraad** | A8.3 | "● Nu niet op voorraad bij Nike ↗" (warning) + "Andere winkels kunnen hem nog hebben." + eventueel "Wel op voorraad bij Nike in DE". AI-knop blijft |
+| **Niet op de merkwebsite voor dit land** | – | "Niet op de website van Nike voor BE" (content.tertiary, geen punt), geen link. AI-knop blijft |
+| **Beschikbaarheid onbekend** | > 48 uur | "● Beschikbaarheid onbekend · laatste controle 3 dagen geleden" (warning); link naar de merkpagina; AI-knop blijft |
+| **Land niet afgeleid** | Geen JS, of tijdzone/taal geeft geen NL/BE/DE | Regel zonder "op basis van je locatie" (tabel §3.2); NL |
+| **Geen adviesprijs** | – | Tweede regel zonder prijs; in de AI-vraag vervalt het deel tussen haakjes |
+| **Niet meer verkrijgbaar** | Archief | Status-banner onder de H1: "**Niet meer verkrijgbaar.** Nike verkoopt deze schoen niet meer. De gegevens blijven staan om te vergelijken." Beschikbaarheid en AI-knop vervallen. "Verkrijgbare alternatieven" direct onder de tabbalk (D22) |
+| **Geen voorganger** | – | "Wat is nieuw" en de tab "Nieuw" vervallen |
+| **Minder dan 3 alternatieven** | A6.1 | Toon wat er is. Nul: "Nog te weinig gegevens om vergelijkbare schoenen te kiezen."; "Vergelijk in tabel" vervalt |
+| **Eén gender** | – | Statisch label in de hoek van de foto |
+| **Geen foto** | – | Fotovlak met "Geen foto beschikbaar" (`caption`), zelfde afmeting; switch blijft in de hoek |
+| **Fout** | 404 | "Deze schoen kennen we niet (meer)." + zoekveld + link "Alle schoenen" |
+| **Fout client-side** | Maatkiezer, kopiëren, mijn schoen | Inhoud blijft staan. Kopiëren mislukt: "Vraag bekijken" gaat open |
+| **Zonder JavaScript** | – | Alles leesbaar. Switch en land werken (HTML + CSS). Lagen openen via het `popover`-attribuut (niet modaal). AI-links voor alle 6 combinaties land × gender. Header verbergt niet. Tabbalk zonder actief item |
 
-## 5. Wireframe mobiel (375 px)
+## 5. Wireframes
 
+### 5.1 Mobiel (375 px), en het samenspel van header en tabbalk
 ```
 ┌─────────────────────────────────────────┐
-│ Comparun              🔍   EN  │ header 56, sticky
+│ Comparun                      [🔍] [☰]  │ header 56 (App Nav Bar); verbergt bij omlaag scrollen
 ├─────────────────────────────────────────┤
-│ Overzicht  Reviews  Alternatieven  Specs│ sectienav 44, sticky
-├─────────────────────────────────────────┤
-│ Nike                                    │
+│ Nike                                    │ label
 │ Vomero 18                               │ H1 28/36, 700
-│ ┌──────────────┬──────────────┐         │
-│ │■ Heren       │  Dames       │         │ segmented 44
-│ └──────────────┴──────────────┘         │
 │ ┌─────────────────────────────────────┐ │
-│ │                                     │ │
-│ │            [productfoto]            │ │ fotovlak 4:3, max 220
-│ │                                     │ │
+│ │                     ┌──────┬──────┐ │ │ switch 44, rechtsboven, 8 px inset
+│ │                     │■Heren│Dames │ │ │
+│ │                     └──────┴──────┘ │ │
+│ │            [productfoto]            │ │ fotovlak 4:3, max 240
 │ └─────────────────────────────────────┘ │
-│ Kopen in  ┌─────┬─────┬─────┐           │
-│           │■ NL │ BE  │ DE  │           │ segmented 44
-│           └─────┴─────┴─────┘           │
+├─────────────────────────────────────────┤
+│ Overzicht  Lijkt op  Reviews  Nieuw  Specs│ tabbalk 44, sticky
+├─────────────────────────────────────────┤
+│ Beschikbaarheid in Nederland, op basis  │ bodyS c2
+│ van je locatie. wijzig                  │
 │ ● Op voorraad bij Nike ↗                │ label 16/24
-│ Heren · Adviesprijs € 160               │ bodyS
-│ Gecontroleerd op 1 dec. 2026            │ caption
+│ Heren · Adviesprijs € 160 · gecontro-   │ bodyS c2
+│ leerd op 1 dec. 2026                    │
 │ ┌─────────────────────────────────────┐ │
-│ │ Vind de beste prijs met je AI-ass… ⌄│ │ secundair 48
+│ │ Vind de beste prijs met je AI-ass…  │ │ PRIMAIR 48, zwart
 │ └─────────────────────────────────────┘ │
-│                                         │
-│ ┌──────────────────┐┌──────────────────┐│
-│ │Demping        (?)││Responsiviteit (?)││
-│ │8–10 /10          ││(energieteruggave)││
-│ │░░░░░░░███        ││5–7 /10           ││
-│ │3 bronnen         ││░░░░███░░░        ││
-│ │                  ││3 bronnen         ││
-│ └──────────────────┘└──────────────────┘│
-│ ┌──────────────────┐┌──────────────────┐│
-│ │Drop           (?)││Gewicht        (?)││
-│ │10 mm             ││≈ 295 g           ││
-│ │Bron: Nike        ││schatting, EU 42 ⌄││
-│ └──────────────────┘└──────────────────┘│
-│ Gebruik     [Rustig/dagelijks]          │
-│             [Lange duurloop] [Herstel]  │
 │                                         │
 │ Samenvatting                            │ H2
-│ …                                       │
-│ Pluspunten / Minpunten                  │
-│ …                                       │
+│ Een zwaar gedempte trainer voor …       │ body, 4 regels
+│ Samengevat met AI uit 3 reviews en de   │ AI-label (caption, stippellijn)
+│ specs van Nike, gecontroleerd door een… │
+│                                         │
+│ Kerncijfers                             │ H2
+│ ─────────────────────────────────────── │
+│ Demping (?)                    8–10 /10 │ lijst
+│ ░░░░░░░███                    3 bronnen │
+│ ─────────────────────────────────────── │
+│ Responsiviteit (energie-        5–7 /10 │
+│ teruggave) (?)                          │
+│ ░░░░███░░░          gebaseerd op 1 bron │
+│ ─────────────────────────────────────── │
+│ Drop (?)                          10 mm │
+│                              Bron: Nike │
+│ ─────────────────────────────────────── │
+│ Gewicht (?)                     ≈ 295 g │
+│               schatting · heren EU 42 ⌄ │
+│ ─────────────────────────────────────── │
+│ Gebruik [Rustig/dagelijks] [Lange duur…]│
+│ Scores met AI uit reviews gehaald, …    │ AI-label
+│ Pluspunten / Minpunten + AI-label       │
+│ Lijkt op (3)                            │ H2
 │ Wat reviewers zeggen                    │ H2
-│ …                                       │
-│ Lijkt op                                │ H2
-│ …                                       │
-│ Wat is nieuw t.o.v. Vomero 17           │ H2 (alleen met voorganger)
-│ Alle kenmerken                          │ H2
-│ Over deze gegevens                      │
+│ Wat is nieuw t.o.v. Vomero 17           │
+│ Alle kenmerken                          │
+│ Over deze gegevens + AI-regel           │
 ├─────────────────────────────────────────┤
-│ footer: taal · land · hoe we werken     │
+│ footer (§8.29)                          │
 └─────────────────────────────────────────┘
 ```
 
-**AI-prijszoeker open** (mobiel):
+**Header en tabbalk tijdens het scrollen** (mobiel en tablet, < 1136 px):
 ```
-│ ┌─────────────────────────────────────┐ │
-│ │ Vind de beste prijs met je AI-ass… ⌃│ │
-│ └─────────────────────────────────────┘ │
-│ Je vraagt naar: Vomero 18 · Heren ·     │ bodyS
-│ EU 42 ⌄ · NL                            │ "EU 42" opent de maatkiezer
-│ ─────────────────────────────────────── │
-│ ChatGPT            Openen met vraag ↗   │ rij 48
-│ Claude             Openen met vraag ↗   │ rij 48
-│ Perplexity         Openen met vraag ↗   │ rij 48
-│ ─────────────────────────────────────── │
-│ Andere assistent?  [Vraag kopiëren]     │ 44
-│ ▸ Vraag bekijken                        │ 44, <details> met textarea
-│ Je verlaat deze site. De vraag gaat     │ caption
-│ alleen naar de assistent die je kiest;  │
-│ wij sturen niets door en verdienen er   │
-│ niets aan. Controleer prijs en voorraad │
-│ altijd zelf bij de winkel.              │
+Begin van de pagina      Omlaag gescrold, voorbij de foto   Daarna weer iets omhoog
+┌──────────────────┐     ┌──────────────────┐              ┌──────────────────┐
+│ header 56        │     │ tabbalk 44       │ top 0        │ header 56        │ terug (200 ms)
+├──────────────────┤     ├──────────────────┤              ├──────────────────┤
+│ titel, foto      │     │ inhoud           │              │ tabbalk 44       │ top 56 (200 ms)
+│ tabbalk (in flow)│     │                  │              ├──────────────────┤
+│ inhoud           │     │                  │              │ inhoud           │
 ```
+- Eén regel: **de tabbalk plakt altijd direct onder wat er van de header zichtbaar is.** Header en tabbalk bewegen tegelijk, met dezelfde duur en curve (200 ms, `motion.easing.standard`), zodat ze als één blok lijken. Uitwerking in design system §8.27.
+- Zichtbare hoogte bovenin: 100 px (header + tabbalk) of 44 px (alleen de tabbalk). `scroll-padding-top` volgt: 108 px of 52 px.
+- Een tik op een tab scrollt omlaag; de header verbergt dan meteen, zodat de sectiekop direct onder de tabbalk komt.
 
-## 6. Wireframe desktop (≥ 1136 px)
-
+### 5.2 Desktop (≥ 1136 px)
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ Comparun        [Zoek een schoen…                       ]   EN | NL │
+│ Comparun  Alle schoenen  Hoe we werken   [🔍 Zoek een schoen…   ]  [NL|EN]  │ header 56, blijft staan
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ ┌──────────────────────────────┐  Nike                                       │
-│ │                              │  Vomero 18                    H1 36/44, 700 │
-│ │        [productfoto]         │  [■ Heren | Dames]                          │
-│ │                              │  Kopen in [■ NL | BE | DE]                  │
-│ │                              │  ● Op voorraad bij Nike ↗                   │
-│ └──────────────────────────────┘  Heren · Adviesprijs € 160 · Gecontr. 1 dec.│
-│        5 kolommen                 [ Vind de beste prijs met je AI-assistent ⌄]│
-│                                   ┌─────────┬─────────┬─────────┬─────────┐  │
-│                                   │Demping  │Respons. │Drop     │Gewicht  │  │
-│                                   │8–10 /10 │5–7 /10  │10 mm    │≈ 295 g  │  │
-│                                   └─────────┴─────────┴─────────┴─────────┘  │
-│                                   Gebruik [..][..][..]                       │
-│                                         7 kolommen                           │
+│ ┌──────────────────────────┐                                                 │
+│ │            ┌──────┬─────┐│                                                 │
+│ │            │■Heren│Dames││                                                 │
+│ │ [productfoto]           ││  Nike                                           │
+│ │                          │  Vomero 18                         H1 36/44     │
+│ └──────────────────────────┘  (titel onderaan uitgelijnd naast de foto)      │
+│        5 kolommen                         7 kolommen                         │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ Samenvatting (max. 68 tekens breed)                                          │
-│ Pluspunten                         | Minpunten                               │
-│ Wat reviewers zeggen (2 kolommen citaten)                                    │
-│ Lijkt op (3 kaarten naast elkaar)                                            │
-│ Wat is nieuw (tabel, 8 kolommen breed)                                       │
-│ Alle kenmerken (Gevoel | Specs naast elkaar, Pasvorm eronder)                │
-│                              12 kolommen                                     │
+│ Overzicht   Lijkt op   Reviews   Nieuw   Specs                               │ tabbalk, sticky top 56
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Beschikbaarheid in Nederland,…  │ Samenvatting                               │
+│ ● Op voorraad bij Nike ↗        │ Een zwaar gedempte trainer …               │
+│ Heren · € 160 · gecontr. 1 dec. │ Samengevat met AI …                        │
+│ [Vind de beste prijs met je AI] │ Kerncijfers                                │
+│                                 │ Demping (?)                     8–10 /10   │
+│        5 kolommen               │ …                 7 kolommen               │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Pluspunten | Minpunten · Lijkt op (3 naast elkaar) · Wat reviewers zeggen    │
+│ (2 kolommen) · Wat is nieuw · Alle kenmerken (Gevoel | Specs)                │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
-- Header met zoekveld inline; geen sectienav (de kop met beschikbaarheid staat al in beeld, de rest is één scroll).
-- **Geen zijkolom meer**: de sticky winkelkolom verviel met D19. Secties met een raster gebruiken de volle 12 kolommen; lopende tekst blijft max. 68 tekens breed.
-- De AI-prijszoeker klapt open binnen de rechterkolom van de kop (7 kolommen) en duwt de kerncijfers omlaag; geen overlay.
-- Tablet (600–1135): mobiel ontwerp, maar kerncijfers 4 naast elkaar, pros/cons naast elkaar, alternatieven 2 + 1.
+- De kop volgt het patroon van een albumkop (foto links, titel rechts onderaan uitgelijnd): de naam en de foto vormen één blok, de tabbalk ligt eronder over de volle breedte.
+- In de HTML staat de titel vóór de foto (zoals mobiel); op desktop plaatst het grid de foto links. De titel is niet focusbaar, dus de focusvolgorde verandert niet.
+- De header verbergt op desktop niet (er is ruimte genoeg); de tabbalk plakt op `top: 56px`.
+- AI-prijszoeker als Modal (480 px breed).
+- Tablet (600–1135): mobiel ontwerp; pros/cons naast elkaar; alternatieven 2 + 1; lagen als Modal.
 
-## 7. Interactie en toegankelijkheid
-- Toggle, land en maat: radio-groepen; pijltjestoetsen binnen de groep. Een wijziging verplaatst de focus niet en verandert alleen waarden; een `aria-live="polite"`-regio meldt kort, bijv. "Gewicht 263 g, dames EU 39, opgave Nike" of "Op voorraad bij Nike in België".
-- AI-prijszoeker: `<details>`/`<summary>`; de summary is de knop (min. 48 px). Na openen blijft de focus op de summary; Tab gaat naar de velden en de links. Elke assistent-link heeft de toegankelijke naam "{Naam}: openen met ingevulde vraag (opent externe site)".
-- Uitlegknoppen: popover; focus naar de popover, Esc sluit en zet focus terug.
-- Sectienav: ankers; `scroll-padding-top: 100px`.
-- Alle externe links: `↗` (in het font) met verborgen tekst "(opent externe site)"; openen in hetzelfde tabblad (voorspelbaar; de bezoeker kiest zelf).
-- Citaten in een andere taal: `lang`-attribuut op het origineel.
+## 6. Interactie en toegankelijkheid
+- Switch, land en maat: radiogroepen; pijltjestoetsen binnen de groep. Een wijziging verplaatst de focus niet; een `aria-live="polite"`-regio meldt kort, bijv. "Dames: gewicht 263 g, opgave Nike" of "Land: België. Nu niet op voorraad bij Nike".
+- De switch staat visueel in de foto, maar in de HTML direct na de foto (`<figure>` met de afbeelding, daarna de fieldset), zodat schermlezers eerst de foto en dan de keuze horen.
+- Tabbalk: `<nav aria-label="Op deze pagina">` met links; geen `role="tablist"` (het zijn geen panelen).
+- Lagen (Drawer/Modal): titel als `aria-labelledby`, focus naar de titel of het eerste element bij openen, Esc en ✕ sluiten, focus terug naar de knop. Met JS modaal (achtergrond inert); zonder JS via `popover` (niet modaal, wel Esc en tikken ernaast).
+- AI-labels zijn links met een volledige naam ("Samengevat met AI uit 3 reviews en de specs van Nike, gecontroleerd door een mens. Lees hoe we AI gebruiken").
+- Header die verbergt: komt altijd terug als de toetsenbordfocus erin komt (WCAG 2.4.11: focus niet bedekt); `scroll-padding-top` volgt de zichtbare hoogte.
+- Externe links: `↗` (in het font) met verborgen tekst "(opent externe site)"; hetzelfde tabblad.
+- Citaten in een andere taal: `lang` op het origineel.
 
-## 8. Open punten
-1. **Prefill-links AI-assistenten**: te verifiëren door frontend (§3.1.1). Geen PO-beslissing nodig, tenzij een assistent helemaal niet werkt en de PO een andere wil.
+## 7. Open punten
+1. **Prefill-links AI-assistenten**: te verifiëren door frontend (§3.2.2). Geen PO-beslissing nodig.
+2. **De ene AI-regel per pagina staat onderaan** (bij "Over deze gegevens"), niet bovenaan. Reden: elk AI-onderdeel heeft al een label op de plek zelf; bovenaan zou het de eerste blik vullen. **Akkoord PO?** Alternatief: dezelfde regel direct onder de tabbalk.
+3. **"Wat is nieuw" volgt de switch** (§3.8), naar analogie van D30. Ter info.
+4. **Formulering AI-labels**: "gecontroleerd door een mens" (EN "checked by a person"). Het is nu één persoon (de PO). "Gecontroleerd door de redactie" klinkt groter dan het is. Ter info.
 
-Afgehandeld (D23–D26): accentkleur kobaltblauw 70% verzadiging, naam Comparun, pagina "Hoe we werken" in de MVP, label "Ondergrond" verborgen.
+Afgehandeld: accentkleur, naam, "Hoe we werken", "Ondergrond" verborgen (D23–D26); land automatisch (D27); AI-transparantie (D28); iconen (D29); gewicht in de vergelijking volgt gender (D30); hamburgermenu (D31); header, privacy, contact (D32).
 
-Afgehandeld (D22): volgorde, archief → alternatieven op plek 3, standaardmaat heren EU 42 / dames EU 39, "Reviewers verschillen" publiek, adviesprijs volgt de toggle. "Voeg mijn schoen toe" wordt alleen getoond als de optionele functie gebouwd is (A10); geen open punt.
-
-## 9. Wat frontend van backend nodig heeft (aanvulling op het contract, data-model §11)
-- **Gewicht per maat** voor alle maten in het maatbereik, per gender, in EU/US/UK, plus de referentiemaat. Ofwel de lijst, ofwel `size_chart` + formule (`weight-interp-v1`). Voorkeur UX: de lijst in de HTML, zodat de maatkiezer zonder fetch werkt. De maattabel is ook nodig om een US/UK-keuze naar EU om te rekenen voor de AI-vraag.
-- **Bronverdeling** per subjectief kenmerk: per bron naam, type (fabrikant/reviewer), bereik, URL, markering uitschieter/tegenspraak.
-- **Bron per objectieve waarde** met `entry_method` (voor "gemeten door …" en "schatting").
-- **Taal van elk citaat** en de vertaling in de paginataal; `related_video_url`.
-- **Video-only reviewers** per schoen (naam + URL), los van de scorende reviews.
-- **Beschikbaarheid bij de merkwebsite** per land × gender (D19): status (`op_voorraad` / `nu_niet_op_voorraad` / `niet_op_merkwebsite` / onbekend), de URL van de productpagina van het merk voor dat land en die gender, en `checked_at` (laatste geslaagde controle). Geen lijst van aanbieders meer.
-- **Adviesprijs** per land × gender (mag leeg zijn), met valuta.
-- **Bronnen per pro/con** (review-id's → bronnaam + URL).
-- **Likeness**: score, coverage als "x van 9", uitlegzin EN/NL.
-- **"Wat is nieuw"**: waarden van beide versies en de verschilzinnen EN/NL.
-- **Laatste update** van specs en beschikbaarheid (voor §3.9).
+## 8. Wat frontend van backend nodig heeft (aanvulling op het contract, data-model §11)
+- **Gewicht per maat** voor alle maten, per gender, in EU/US/UK, plus de referentiemaat (voorkeur: lijst in de HTML).
+- **Bronverdeling** per subjectief kenmerk; **bron per objectieve waarde** met `entry_method`.
+- **Taal van elk citaat**, de vertaling in de paginataal, en of de vertaling met AI is gemaakt (altijd ja in de MVP, maar als veld, zodat het label klopt als er ooit een menselijke vertaling komt).
+- **Per AI-onderdeel een vlag `ai_assisted` + `reviewed_at`** (samenvatting, pros & cons, vertaling, scores uit reviews), zodat het label alleen verschijnt waar het klopt en de AI-regel onderaan de juiste onderdelen noemt.
+- **Video-only reviewers** per schoen.
+- **Beschikbaarheid bij de merkwebsite** per land × gender (status, URL, `checked_at`) en **adviesprijs** per land × gender.
+- **Bronnen per pro/con**; **likeness** (score, coverage, uitlegzin EN/NL); **"Wat is nieuw"** (waarden + verschilzinnen, gewicht per gender).
+- **Laatste update** van specs en beschikbaarheid (voor §3.10 en de footer).

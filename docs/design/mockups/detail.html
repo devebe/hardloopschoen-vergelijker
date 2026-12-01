@@ -6,18 +6,21 @@
 <title>Nike Vomero 18 · Mock detailpagina (illustratieve data)</title>
 <meta name="color-scheme" content="light dark">
 <!--
-  Statische mock voor de product owner. Alleen HTML + CSS, geen JavaScript.
-  Bijgewerkt na D19 (beschikbaarheid via de merkwebsite + AI-prijszoeker), D21 (font) en D22.
+  Statische mock voor de product owner. Bijgewerkt na de PO-review (D27–D32).
   - Open lokaal in een browser; versmal het venster tot ~375 px voor mobiel.
-  - Licht/donker volgt de systeeminstelling.
-  - Heren/dames en Kopen in NL/BE/DE werken met radio's + CSS :has(); jargonuitleg met het popover-attribuut;
-    de AI-prijszoeker met <details>.
-  - Font: Schibsted Grotesk. ALLEEN IN DEZE MOCK geladen van jsDelivr: eerst het complete variabele WOFF2 uit de
-    GitHub-repo van Schibsted (bevat ≈ en ↗), en als dat niet laadt de Fontsource-latin-subset (zonder ≈ en ↗;
-    die tekens vallen dan terug op het systeemfont). Op de site wordt het font zelf gehost, zonder CDN (ADR-0007).
-  - AI-links: in de mock staat de vraag als leesbare tekst in de href (spaties letterlijk, regeleinden als %0A).
-    Op de site gebruikt frontend encodeURIComponent. Of de prefill werkt per assistent is nog te verifiëren.
-  - "Vraag kopiëren" is een knop die JavaScript nodig heeft; de mock toont alleen de variant zonder JS (textarea).
+  - De gestippelde balk bovenaan hoort NIET bij de site. Daarin:
+      * Thema: Systeem / Licht / Donker. Werkt zonder JavaScript (radio + :has() forceert de tokens).
+        Op de site volgt het thema altijd de systeeminstelling; er is daar geen schakelaar.
+      * Banner eerste bezoek aan/uit.
+  - Heren/dames (in de hoek van de foto) en het land (via "wijzig") werken met radio's + CSS :has().
+  - Lagen (menu, AI-prijszoeker, land, maat, jargon) gebruiken het popover-attribuut: werkt zonder JS.
+    Op de site worden het modale lagen (<dialog> met showModal) zodra JS geladen is (design-system §8.24).
+  - Het ENIGE script in deze mock simuleert de header die verbergt bij omlaag scrollen (design-system §8.27).
+    Op de site bouwt frontend dit als klein eiland.
+  - Iconen: Base Web (MIT, uber/baseweb, src/icon/svg). "help" en "copy" zijn zelf getekend in dezelfde stijl.
+  - Font: Schibsted Grotesk. ALLEEN IN DEZE MOCK geladen van jsDelivr. Op de site zelf gehost (ADR-0007).
+  - AI-links: de vraag staat leesbaar in de href (regeleinden als %0A). Op de site: encodeURIComponent.
+  - "Vraag kopiëren" heeft JS nodig; de textarea onder "Vraag bekijken" is de variant zonder JS.
   - ALLE DATA IS ILLUSTRATIEF: geen goedgekeurde scores, prijzen of voorraad.
 -->
 <style>
@@ -26,453 +29,438 @@
   src:url("https://cdn.jsdelivr.net/gh/schibsted/schibsted-grotesk@main/fonts/variable/SchibstedGrotesk%5Bwght%5D.woff2") format("woff2"),
       url("https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5.3.0/files/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
 }
+/* ---------- tokens: licht (standaard) ---------- */
 :root{
+  color-scheme:light dark;
   --bg:#FFFFFF;--bg2:#F6F6F6;--inv:#000000;
   --c1:#000000;--c2:#545454;--c3:#6B6B6B;--cinv:#FFFFFF;
   --line:#E2E2E2;--ctl:#8F8F8F;
   --accent:#255DCF;--accent-subtle:#E8EFFC;
   --pos:#0E7A3A;--warn:#8A5300;
   --track:#E2E2E2;--photo:#F3F3F3;
+  --layer:#FFFFFF;--overlay:0 4px 16px rgba(0,0,0,.16);
   --r-s:4px;--r-m:8px;--r-l:12px;
   --font:"Schibsted Grotesk","Schibsted Grotesk Fallback",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --ease:cubic-bezier(.2,.8,.4,1);
+  --nav-h:56px;
 }
+/* ---------- tokens: donker (systeem, tenzij de mock "Licht" forceert) ---------- */
 @media (prefers-color-scheme:dark){
-  :root{
+  :root:not(:has(#th-light:checked)){
+    color-scheme:dark;
     --bg:#121212;--bg2:#1E1E1E;--inv:#FFFFFF;
     --c1:#FFFFFF;--c2:#B3B3B3;--c3:#8F8F8F;--cinv:#000000;
     --line:#2E2E2E;--ctl:#757575;
     --accent:#84A7E9;--accent-subtle:#16243F;
     --pos:#4CC27A;--warn:#F0B429;
     --track:#2E2E2E;--photo:#E6E6E6;
+    --layer:#1E1E1E;--overlay:0 0 0 1px #2E2E2E;
   }
 }
+/* ---------- alleen mock: thema forceren ---------- */
+:root:has(#th-dark:checked){
+  color-scheme:dark;
+  --bg:#121212;--bg2:#1E1E1E;--inv:#FFFFFF;
+  --c1:#FFFFFF;--c2:#B3B3B3;--c3:#8F8F8F;--cinv:#000000;
+  --line:#2E2E2E;--ctl:#757575;
+  --accent:#84A7E9;--accent-subtle:#16243F;
+  --pos:#4CC27A;--warn:#F0B429;
+  --track:#2E2E2E;--photo:#E6E6E6;
+  --layer:#1E1E1E;--overlay:0 0 0 1px #2E2E2E;
+}
+:root:has(#th-light:checked){color-scheme:light}
+@media (prefers-contrast:more){:root{--line:var(--ctl)}}
+
 *{box-sizing:border-box}
-html{scroll-padding-top:100px}
+html{scroll-padding-top:calc(var(--nav-h) + 52px)}
+html[data-nav=hidden]{--nav-h:0px}
 body{margin:0;background:var(--bg);color:var(--c1);font:400 16px/24px var(--font);-webkit-font-smoothing:antialiased}
-a{color:var(--accent)}
+a{color:var(--accent);text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .num{font-variant-numeric:tabular-nums}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--bg);padding:8px;z-index:9}
-.mockflag{background:var(--bg2);color:var(--c2);font-size:12px;line-height:16px;padding:4px 16px;text-align:center}
-.ico{width:16px;height:16px;flex:none;vertical-align:middle}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--bg);padding:8px;z-index:99}
+.ico{width:16px;height:16px;flex:none;vertical-align:middle;fill:currentColor}
+.ico20{width:20px;height:20px;flex:none;fill:currentColor}
+.ico24{width:24px;height:24px;flex:none;fill:currentColor}
+h1{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.01em;margin:0}
+h2{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.005em;margin:0 0 12px}
+h3{font-size:16px;line-height:24px;font-weight:600;margin:24px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.small{font-size:14px;line-height:20px}
+.cap{font-size:12px;line-height:16px;color:var(--c3)}
+.c2{color:var(--c2)}
 
-/* header + sectienav */
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.hbar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;max-width:1136px;margin:0 auto}
-.wordmark{font-weight:600;color:var(--c1);text-decoration:none}
-.hact{display:flex;gap:4px}
-.iconbtn{min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--c1);text-decoration:none;font:500 14px/20px var(--font);background:none;border:0;border-radius:var(--r-m);cursor:pointer}
-.secnav{display:flex;gap:4px;overflow-x:auto;padding:0 12px;height:44px;align-items:stretch;max-width:1136px;margin:0 auto;scrollbar-width:none}
-.secnav a{display:flex;align-items:center;padding:0 8px;color:var(--c2);text-decoration:none;font:500 14px/20px var(--font);white-space:nowrap}
+/* ---------- mockbalk (geen onderdeel van de site) ---------- */
+.mockbar{background:var(--bg2);color:var(--c2);font-size:12px;line-height:16px;padding:4px 8px;border-bottom:1px dashed var(--ctl);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.mockbar fieldset{border:0;margin:0;padding:0;display:flex;align-items:center;gap:4px}
+.mockbar legend{float:left;margin-right:4px}
+.mockbar input{position:absolute;opacity:0}
+.mockbar label{min-height:44px;display:inline-flex;align-items:center;padding:0 10px;border:1px dashed var(--ctl);border-radius:var(--r-s);cursor:pointer;font:500 12px/16px var(--font);color:var(--c1)}
+.mockbar input:checked+label{background:var(--inv);color:var(--cinv);border-style:solid}
+.mockbar input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- knoppen (Base Web Button: primary / secondary / tertiary) ---------- */
+.btn1,.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:var(--r-m);font:500 16px/24px var(--font);text-decoration:none;cursor:pointer}
+.btn1{background:var(--inv);color:var(--cinv)}
+.btn2{background:var(--bg2);color:var(--c1)}
+.full{width:100%}
+.btn3{background:none;border:0;padding:0 4px;min-height:44px;display:inline-flex;align-items:center;color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.iconbtn{min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--c1);text-decoration:none;font:500 14px/20px var(--font);background:none;border:0;border-radius:var(--r-m);cursor:pointer;padding:0}
+
+/* ---------- header (Base Web App Nav Bar) ---------- */
+.nav{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);transition:transform .2s var(--ease)}
+html[data-nav=hidden] .nav{transform:translateY(-100%)}
+.navbar{height:56px;display:flex;align-items:center;gap:4px;padding:0 4px 0 16px;max-width:1136px;margin:0 auto}
+.wordmark{font:600 18px/24px var(--font);letter-spacing:-.01em;color:var(--c1);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;margin-right:auto}
+.navlinks,.hfield,.langseg{display:none}
+.navlinks a{display:flex;align-items:center;height:56px;padding:0 12px;color:var(--c2);text-decoration:none;font:500 14px/20px var(--font)}
+.navlinks a[aria-current=page]{color:var(--c1);box-shadow:inset 0 -2px 0 var(--c1)}
+
+/* ---------- banner (Base Web Banner, laag) ---------- */
+.banner{display:none;margin:12px 16px 0;background:var(--bg2);border-left:4px solid var(--accent);border-radius:var(--r-m);padding:12px 4px 12px 16px;font-size:14px;line-height:20px;max-width:1104px}
+body:has(#mb-banner:checked) .banner{display:grid;grid-template-columns:1fr 44px;column-gap:4px}
+.banner p{margin:0}
+.banner .acts{grid-column:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.banner .acts .btn2{min-height:44px;font-size:14px;background:var(--bg);padding:0 14px}
+.banner .x{grid-column:2;grid-row:1/span 2;align-self:start;margin-top:-10px}
 
 main{max-width:1136px;margin:0 auto;padding:0 16px 48px}
 section{margin-top:40px}
-h1{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.01em;margin:0}
-h2{font-size:20px;line-height:28px;font-weight:600;margin:0 0 12px}
-h3{font-size:16px;line-height:24px;font-weight:600;margin:24px 0 8px}
-p{margin:0 0 12px;max-width:68ch}
-.brand{font:500 14px/20px var(--font);color:var(--c2);margin-top:16px}
-.cap{font-size:12px;line-height:16px;color:var(--c3)}
-.small{font-size:14px;line-height:20px}
-.c2{color:var(--c2)}
 
-/* segmented control */
-.seg{border:0;padding:0;margin:12px 0 0;display:inline-flex;border:1px solid var(--ctl);border-radius:var(--r-m);overflow:hidden}
+/* ---------- kop: titel, foto met heren/dames, tabbalk ---------- */
+.brand{font:500 14px/20px var(--font);color:var(--c2)}
+.titleblk{margin-top:16px}
+.photo{position:relative;margin-top:12px;background:var(--photo);border-radius:var(--r-l);aspect-ratio:4/3;max-height:240px;width:100%}
+.photo .img{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#545454;font-size:14px}
+/* segmented control (Base Web Segmented Control) */
+.seg{border:0;padding:0;margin:0;display:inline-flex;border:1px solid var(--ctl);border-radius:var(--r-m);overflow:hidden;background:var(--bg)}
 .seg legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .seg input{position:absolute;opacity:0}
-.seg label{min-width:72px;height:42px;display:flex;align-items:center;justify-content:center;padding:0 16px;font:500 14px/20px var(--font);cursor:pointer;transition:background .2s var(--ease)}
-.seg.s label{min-width:56px;padding:0 12px}
-.seg label+input+label,.seg input+label~label{border-left:1px solid var(--ctl)}
-.seg input:checked+label{background:var(--inv);color:var(--cinv)}
+.seg label,.seg a{min-width:64px;height:42px;display:flex;align-items:center;justify-content:center;padding:0 14px;font:500 14px/20px var(--font);cursor:pointer;color:var(--c1);text-decoration:none;transition:background .2s var(--ease)}
+.seg label+input+label,.seg label+label,.seg a+a{border-left:1px solid var(--ctl)}
+.seg input:checked+label,.seg a[aria-current]{background:var(--inv);color:var(--cinv)}
 .seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:-4px}
-
+.seg.onphoto{position:absolute;top:8px;right:8px;box-shadow:var(--overlay);border-color:var(--c3)}
 /* gender + land: zonder JS via :has() */
-body:has(#g-d:checked) .g-h{display:none}
-body:not(:has(#g-d:checked)) .g-d{display:none}
-body:has(#c-be:checked) :is(.c-nl,.c-de){display:none}
-body:has(#c-de:checked) :is(.c-nl,.c-be){display:none}
-body:not(:has(#c-be:checked,#c-de:checked)) :is(.c-be,.c-de){display:none}
+body:has(#g-d:checked) .g-h{display:none!important}
+body:not(:has(#g-d:checked)) .g-d{display:none!important}
+body:has(#c-be:checked) :is(.c-nl,.c-de){display:none!important}
+body:has(#c-de:checked) :is(.c-nl,.c-be){display:none!important}
+body:not(:has(#c-be:checked,#c-de:checked)) :is(.c-be,.c-de){display:none!important}
+body:has(#c-be:checked,#c-de:checked) .src-auto{display:none}
+body:not(:has(#c-be:checked,#c-de:checked)) .src-chosen{display:none}
+/* labels die naar dezelfde land-radio's wijzen (menu, footer) */
+body:has(#c-nl:checked) .seg label[for=c-nl],body:has(#c-be:checked) .seg label[for=c-be],body:has(#c-de:checked) .seg label[for=c-de]{background:var(--inv);color:var(--cinv)}
 
-.photo{margin-top:16px;background:var(--photo);border-radius:var(--r-l);aspect-ratio:4/3;max-height:220px;width:100%;display:flex;align-items:center;justify-content:center;color:#545454;font-size:14px}
+/* tabbalk (Base Web Tabs, als ankernavigatie) */
+.tabs{position:sticky;top:var(--nav-h);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin:16px -16px 0;transition:top .2s var(--ease)}
+.tabrow{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 4px;max-width:1136px;margin:0 auto}
+.tabrow a{flex:none;display:flex;align-items:center;height:44px;padding:0 12px;color:var(--c2);text-decoration:none;font:500 14px/20px var(--font);white-space:nowrap}
+.tabrow a[aria-current]{color:var(--c1);box-shadow:inset 0 -2px 0 var(--c1)}
 
-/* beschikbaarheidsregel */
-.avail{margin-top:16px}
-.buyrow{display:flex;align-items:center;gap:12px}
-.buyrow .seg{margin:0}
-.status{margin:8px 0 0;font:500 16px/24px var(--font);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+/* ---------- beschikbaarheid + AI-knop ---------- */
+.avail{margin-top:20px}
+.where{margin:0;font-size:14px;line-height:20px;color:var(--c2)}
+.where .btn3{margin:-12px 0;font-size:14px}
+.status{margin:4px 0 0;font:500 16px/24px var(--font);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .status a{color:var(--c1);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ctl);min-height:44px;display:inline-flex;align-items:center}
-.status a .ext{color:var(--accent);margin-left:4px;text-decoration:none}
+.status a .ext{color:var(--accent);margin-left:4px}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
 .dot.pos{background:var(--pos)}.dot.warn{background:var(--warn)}
-.meta{margin:0}
-.switch{color:var(--accent);text-decoration:underline;cursor:pointer;display:inline-flex;min-height:44px;align-items:center;font-size:14px}
+.meta{margin:0;font-size:14px;line-height:20px;color:var(--c2)}
+.avail .btn1{margin-top:16px}
 
-/* AI-prijszoeker */
-.ai{margin-top:12px}
-.ai>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 16px;background:var(--bg2);border-radius:var(--r-m);font:500 16px/24px var(--font);cursor:pointer}
-.ai>summary::-webkit-details-marker{display:none}
-.ai>summary .ico{transition:transform .2s var(--ease)}
-.ai[open]>summary .ico{transform:rotate(180deg)}
-.aipanel{padding:12px 0 0}
-.ailist{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}
-.ailist li{border-bottom:1px solid var(--line)}
-.ailist a{display:flex;justify-content:space-between;align-items:center;min-height:48px;color:var(--c1);text-decoration:none;font:500 16px/24px var(--font)}
-.ailist a .go{font:400 14px/20px var(--font);color:var(--accent)}
-.pq summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;color:var(--c1)}
-.pq textarea{width:100%;min-height:240px;font:400 14px/20px var(--font);color:var(--c1);background:var(--bg2);border:1px solid var(--ctl);border-radius:var(--r-m);padding:12px;resize:vertical}
-.leave{margin-top:12px;font-size:12px;line-height:16px;color:var(--c2)}
+/* ---------- AI-label ---------- */
+.ailabel{display:inline-flex;align-items:center;min-height:44px;font-size:12px;line-height:16px;color:var(--c2);text-decoration:underline dotted;text-underline-offset:3px}
+p .ailabel{min-height:0;padding:12px 0;margin:-12px 0}
 
-/* kerncijfers */
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
-.tile{background:var(--bg2);border-radius:var(--r-m);padding:12px;display:flex;flex-direction:column;gap:4px}
-.tlabel{display:flex;justify-content:space-between;align-items:flex-start;font:500 14px/20px var(--font);gap:4px}
-.explain{width:44px;height:44px;margin:-12px -12px -12px 0;flex:none;border:0;background:none;color:var(--c3);font:600 14px/1 var(--font);cursor:pointer;border-radius:var(--r-m)}
-.explain span{display:inline-flex;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;align-items:center;justify-content:center;font-size:11px}
-.explain.inl{margin:0 0 0 -8px;vertical-align:middle;width:44px;height:44px}
-.big{font-size:32px;line-height:36px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.unit{font-size:14px;font-weight:400;color:var(--c2);letter-spacing:0}
-.bar{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;height:4px;margin:4px 0 2px}
+/* ---------- kerncijfers als lijst (Base Web List Item) ---------- */
+.stats{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.stat{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name val" "bar src";column-gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.stat .nm{grid-area:name;display:flex;align-items:center;font:500 16px/24px var(--font)}
+.stat .val{grid-area:val;text-align:right;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat .unit{font-size:14px;font-weight:400;color:var(--c2);letter-spacing:0}
+.stat .bar{grid-area:bar;max-width:160px}
+.stat .src{grid-area:src;text-align:right}
+.stat.obj{grid-template-areas:"name val" ". src"}
+.explain{width:44px;height:44px;margin:-10px 0 -10px -4px;flex:none;border:0;background:none;color:var(--c3);cursor:pointer;border-radius:var(--r-m);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.bar{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;height:4px}
 .bar i{background:var(--track);border-radius:999px}
 .bar i.on{background:var(--accent)}
-.sizebtn{background:none;border:0;padding:0;min-height:44px;margin:-12px 0;font:inherit;color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;text-align:left;display:inline-flex;align-items:center;gap:2px}
-.sizebtn.inl{margin:0}
-.labels{margin-top:16px;display:grid;grid-template-columns:88px 1fr;gap:8px 8px;align-items:start;font-size:14px;line-height:20px}
+.sizebtn{background:none;border:0;padding:0;min-height:44px;margin:-14px 0;font:inherit;color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;display:inline-flex;align-items:center;gap:2px}
+.labels{margin:12px 0 0;display:grid;grid-template-columns:72px 1fr;gap:8px;align-items:start;font-size:14px;line-height:20px}
 .labels dt{color:var(--c2);padding-top:4px}
 .labels dd{margin:0;display:flex;flex-wrap:wrap;gap:6px}
 .tag{border:1px solid var(--ctl);border-radius:var(--r-s);padding:3px 8px;font-weight:500}
 
-/* pros/cons */
+/* ---------- pros/cons ---------- */
 .pc ul{list-style:none;margin:0;padding:0}
 .pc li{display:grid;grid-template-columns:20px 1fr;padding:6px 0}
 .pc li b{font-weight:600}
 .pc .src{grid-column:2}
+.pc h2{font-size:16px;line-height:24px}
 
-/* citaten */
-.quotes{display:grid;gap:0}
+/* ---------- alternatieven (List Item met artwork) ---------- */
+.alt{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--c1);text-decoration:none}
+.alts{border-top:1px solid var(--line)}
+.thumb{width:56px;height:56px;background:var(--photo);border-radius:var(--r-m)}
+.alt .score{font-weight:500;font-variant-numeric:tabular-nums}
+
+/* ---------- citaten ---------- */
 figure{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
 figcaption{font:500 14px/20px var(--font)}
 blockquote{margin:8px 0}
 .trans{font-size:14px;line-height:20px;color:var(--c2);margin:0 0 8px}
+.trans .ailabel{min-height:0;display:inline}
 .links{display:flex;gap:16px;font-size:14px}
 .links a{min-height:44px;display:inline-flex;align-items:center}
 
-/* alternatieven */
-.alt{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--c1);text-decoration:none}
-.thumb{width:56px;height:56px;background:var(--photo);border-radius:var(--r-m)}
-.alt .score{font-weight:500;font-variant-numeric:tabular-nums}
-.btn2{display:flex;align-items:center;justify-content:center;height:48px;margin-top:16px;background:var(--bg2);color:var(--c1);border-radius:var(--r-m);font:500 16px/24px var(--font);text-decoration:none}
-
-/* tabellen */
+/* ---------- tabellen (Base Web Table, semantisch) ---------- */
 table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
 th,td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
-thead th{color:var(--c2);font-weight:500}
+thead th{color:var(--c2);font-weight:500;border-bottom-color:var(--ctl)}
 td.n{font-variant-numeric:tabular-nums}
 tbody th{font-weight:500}
 
-/* bereiken in de diepte */
+/* ---------- alle kenmerken ---------- */
 .rv{display:grid;grid-template-columns:1fr auto;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .rv .v{font-weight:500;font-variant-numeric:tabular-nums}
-.rv .bar{grid-column:1/-1;max-width:200px}
+.rv .bar{grid-column:1/-1;max-width:200px;margin:4px 0}
 .rv details{grid-column:1/-1}
-.rv details summary{min-height:44px;display:flex;align-items:center;gap:4px;cursor:pointer;font-size:12px;color:var(--c3)}
+.rv summary{min-height:44px;display:flex;align-items:center;gap:4px;cursor:pointer;font-size:12px;color:var(--c3);list-style:none}
+.rv summary::-webkit-details-marker{display:none}
+.rv summary .ico{transition:transform .2s var(--ease)}
+.rv details[open] summary .ico{transform:rotate(180deg)}
 .differ{grid-column:1/-1;font-size:12px;line-height:16px;color:var(--c2);display:flex;align-items:center}
 .bd{display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-size:14px;padding-bottom:8px}
 
-/* popover (jargon) */
-[popover]{border:0;border-radius:var(--r-l);padding:16px 16px 8px;max-width:min(92vw,360px);background:var(--bg);color:var(--c1);box-shadow:0 4px 16px rgba(0,0,0,.16)}
-@media (prefers-color-scheme:dark){[popover]{box-shadow:0 0 0 1px #2E2E2E;background:var(--bg2)}}
+/* ---------- lagen: drawer (mobiel) / modal (vanaf 600 px) ---------- */
+[popover]{border:0;padding:0;margin:0;color:var(--c1);background:var(--layer);box-shadow:var(--overlay)}
 [popover]::backdrop{background:rgba(0,0,0,.32)}
-[popover] h4{margin:0 0 4px;font-size:16px;font-weight:600}
-[popover] .close{float:right;margin:-12px -12px 0 0}
+.layer{position:fixed;inset:auto 0 0 0;width:100%;max-width:none;max-height:90dvh;overflow:auto;border-radius:var(--r-l) var(--r-l) 0 0;padding:4px 16px 24px}
+.side{position:fixed;inset:0 0 0 auto;width:min(320px,85vw);height:100dvh;max-height:none;overflow:auto;border-radius:0;padding:4px 16px 24px}
+.side:popover-open{display:flex;flex-direction:column}
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px}
+.lhead h2{margin:0;font-size:20px;line-height:28px}
+.lhead .iconbtn{margin-right:-12px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.list a,.list label.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;color:var(--c1);text-decoration:none;font:500 16px/24px var(--font);cursor:pointer}
+.list .go{font:400 14px/20px var(--font);color:var(--accent);white-space:nowrap}
+.list input[type=radio]{width:20px;height:20px;margin:0;accent-color:var(--inv)}
+.copyrow{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.copyrow .btn2{min-height:44px;font-size:14px}
+.acc{border-bottom:1px solid var(--line);margin-top:8px}
+.acc summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font:500 14px/20px var(--font);list-style:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .ico{transition:transform .2s var(--ease)}
+.acc[open] summary .ico{transform:rotate(180deg)}
+.acc textarea{width:100%;min-height:220px;margin-bottom:12px;font:400 14px/20px var(--font);color:var(--c1);background:var(--bg2);border:1px solid var(--ctl);border-radius:var(--r-m);padding:12px;resize:vertical}
+.leave{margin:16px 0 0;font-size:12px;line-height:16px;color:var(--c2)}
+.menuprefs{margin-top:auto;padding-top:32px}
+.menuprefs .lbl{font:500 14px/20px var(--font);color:var(--c2);margin:16px 0 8px}
 
-.notice{margin-top:12px;background:var(--bg2);border-left:4px solid var(--c1);border-radius:var(--r-m);padding:12px 16px;font-size:14px;line-height:20px}
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);margin-top:48px}
+.fwrap{max-width:1136px;margin:0 auto;padding:24px 16px 32px;font-size:14px;line-height:20px;color:var(--c2)}
+.fwrap .wm{font:600 16px/24px var(--font);color:var(--c1);margin:0 0 8px}
+.flinks{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;column-gap:16px}
+.flinks a{color:var(--c1);min-height:44px;display:inline-flex;align-items:center}
+.fprefs{display:flex;flex-wrap:wrap;gap:12px 24px;margin:16px 0}
+.fprefs .lbl{display:block;font:500 12px/16px var(--font);margin-bottom:4px}
+.fprefs .seg label,.fprefs .seg a{min-width:48px;height:42px;padding:0 10px}
+.fwrap p{margin:0 0 8px}
+.fwrap .cap a{color:var(--c3)}
+.ph{background:var(--bg2);border:1px dashed var(--ctl);border-radius:var(--r-s);padding:0 6px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
 
-footer{border-top:1px solid var(--line);padding:24px 16px;color:var(--c2);font-size:14px;max-width:1136px;margin:0 auto}
-
-/* tablet */
+/* ---------- tablet ---------- */
 @media (min-width:600px){
   main{padding:0 24px 64px}
-  .tiles{grid-template-columns:repeat(4,1fr)}
+  .tabs{margin:16px -24px 0}
+  .layer{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(92vw,480px);max-height:80dvh;border-radius:var(--r-l);padding:4px 24px 24px}
   .pc{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  .ai{max-width:480px}
+  .pc .ailine{grid-column:1/-1}
+  .avail .btn1{width:auto}
+  .banner{margin:12px 24px 0}
+  .fwrap{padding:32px 24px}
 }
-/* desktop */
+/* ---------- desktop ---------- */
 @media (min-width:1136px){
+  html{scroll-padding-top:108px}
+  html[data-nav=hidden]{--nav-h:56px}
   h1{font-size:36px;line-height:44px}
   h2{font-size:24px;line-height:32px}
-  .secnav{display:none}
-  html{scroll-padding-top:72px}
-  .hero{display:grid;grid-template-columns:5fr 7fr;gap:24px;align-items:start;margin-top:24px}
-  .photo{max-height:none;margin-top:0}
-  .quotes{grid-template-columns:1fr 1fr;column-gap:24px}
-  .alts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .navbar{padding:0 24px;gap:8px}
+  .wordmark{margin-right:16px}
+  .navlinks{display:flex;margin-right:auto}
+  .hfield{display:flex;align-items:center;position:relative;width:320px;height:44px;border:1px solid var(--ctl);border-radius:var(--r-m)}
+  .hfield svg{position:absolute;left:12px;color:var(--c2)}
+  .hfield input{flex:1;height:42px;border:0;background:transparent;color:var(--c1);font:400 16px/24px var(--font);padding:0 8px 0 40px}
+  .hfield input:focus{outline:none}
+  .hfield:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+  .langseg{display:inline-flex}
+  .langseg a{min-width:44px;padding:0 10px}
+  .m-only{display:none}
+  .hero{display:grid;grid-template-columns:5fr 7fr;column-gap:24px;align-items:end;margin-top:24px}
+  .hero .photo{grid-column:1;grid-row:1;max-height:none;margin:0}
+  .hero .titleblk{grid-column:2;grid-row:1;margin:0 0 8px}
+  .tabs{margin:24px 0 0}
+  .ov{display:grid;grid-template-columns:5fr 7fr;column-gap:48px;align-items:start}
+  .ov .avail{grid-column:1;grid-row:1/span 2}
+  .ov .sum{grid-column:2;grid-row:1;margin-top:20px}
+  .ov .key{grid-column:2;grid-row:2}
+  .quotes{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+  .alts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:0}
   .alt{grid-template-columns:1fr;border:0}
   .thumb{width:100%;height:auto;aspect-ratio:4/3}
   .deep{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
-  .deep>h2{grid-column:1/-1}
+  .deep>h2,.deep>.ailine{grid-column:1/-1}
+  .fwrap{display:grid;grid-template-columns:4fr 5fr 3fr;column-gap:24px}
+  .fwrap>.wm{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<!-- Iconen. Base Web (MIT, Copyright (c) Uber Technologies, Inc.): search, menu, delete, chevron-down, chevron-right, check.
+     Zelf getekend in dezelfde stijl (24 × 24, 2 px, ronde uiteinden): help, copy. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M11 6C8.79086 6 7 7.79086 7 10C7 12.2091 8.79086 14 11 14C13.2091 14 15 12.2091 15 10C15 7.79086 13.2091 6 11 6ZM5 10C5 6.68629 7.68629 4 11 4C14.3137 4 17 6.68629 17 10C17 11.2958 16.5892 12.4957 15.8907 13.4765L19.7071 17.2929C20.0976 17.6834 20.0976 18.3166 19.7071 18.7071C19.3166 19.0976 18.6834 19.0976 18.2929 18.7071L14.4765 14.8907C13.4957 15.5892 12.2958 16 11 16C7.68629 16 5 13.3137 5 10Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="2" rx="1"/><rect x="4" y="5" width="16" height="2" rx="1"/><rect x="4" y="17" width="16" height="2" rx="1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.29289 7.29289C7.68342 6.90237 8.31658 6.90237 8.70711 7.29289L12 10.5858L15.2929 7.29289C15.6834 6.90237 16.3166 6.90237 16.7071 7.29289C17.0976 7.68342 17.0976 8.31658 16.7071 8.70711L13.4142 12L16.7071 15.2929C17.0976 15.6834 17.0976 16.3166 16.7071 16.7071C16.3166 17.0976 15.6834 17.0976 15.2929 16.7071L12 13.4142L8.70711 16.7071C8.31658 17.0976 7.68342 17.0976 7.29289 16.7071C6.90237 16.3166 6.90237 15.6834 7.29289 15.2929L10.5858 12L7.29289 8.70711C6.90237 8.31658 6.90237 7.68342 7.29289 7.29289Z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path transform="rotate(270, 12, 12)" fill-rule="evenodd" clip-rule="evenodd" d="M9 12C9 12.2652 9.10536 12.5196 9.29289 12.7071L13.2929 16.7071C13.6834 17.0976 14.3166 17.0976 14.7071 16.7071C15.0976 16.3166 15.0976 15.6834 14.7071 15.2929L11.4142 12L14.7071 8.70711C15.0976 8.31658 15.0976 7.68342 14.7071 7.29289C14.3166 6.90237 13.6834 6.90237 13.2929 7.29289L9.29289 11.2929C9.10536 11.4804 9 11.7348 9 12Z"/></symbol>
+  <symbol id="i-chevr" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.29289 7.29289C8.90237 7.68342 8.90237 8.31658 9.29289 8.70711L12.5858 12L9.29289 15.2929C8.90237 15.6834 8.90237 16.3166 9.29289 16.7071C9.68342 17.0976 10.3166 17.0976 10.7071 16.7071L14.7071 12.7071C14.8946 12.5196 15 12.2652 15 12C15 11.7348 14.8946 11.4804 14.7071 11.2929L10.7071 7.29289C10.3166 6.90237 9.68342 6.90237 9.29289 7.29289Z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.75 9.75a2.25 2.25 0 1 1 3.1 2.08c-.52.22-.85.72-.85 1.27v.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.25" r="1.1"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="10" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 6V5.5A1.5 1.5 0 0 0 13.5 4h-7A1.5 1.5 0 0 0 5 5.5v8A1.5 1.5 0 0 0 6.5 15H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
-<a class="skip" href="#inhoud">Naar de inhoud</a>
-<div class="mockflag">Mock · illustratieve data, geen echte scores, prijzen of voorraad</div>
 
-<header>
-  <div class="hbar">
+<div class="mockbar">
+  <span>Mock · illustratieve data · deze balk hoort niet bij de site</span>
+  <fieldset>
+    <legend>Thema</legend>
+    <input type="radio" name="th" id="th-sys" checked><label for="th-sys">Systeem</label>
+    <input type="radio" name="th" id="th-light"><label for="th-light">Licht</label>
+    <input type="radio" name="th" id="th-dark"><label for="th-dark">Donker</label>
+  </fieldset>
+  <fieldset>
+    <legend>Staat</legend>
+    <input type="checkbox" id="mb-banner" checked><label for="mb-banner">Banner eerste bezoek</label>
+  </fieldset>
+</div>
+
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+
+<!-- Header: Base Web App Nav Bar. Mobiel: woordmerk, zoeken, menu. Desktop: menu-items, zoekveld, taal. -->
+<header class="nav">
+  <div class="navbar">
     <a class="wordmark" href="#">Comparun</a>
-    <div class="hact">
-      <a class="iconbtn" href="#" aria-label="Zoeken">🔍︎</a>
-      <a class="iconbtn" href="#" aria-label="Taal: Nederlands. Wissel naar Engels" lang="en">EN</a>
-    </div>
+    <nav class="navlinks" aria-label="Hoofdmenu"><a href="#">Alle schoenen</a><a href="#">Hoe we werken</a></nav>
+    <form class="hfield" role="search" action="#"><svg class="ico20" aria-hidden="true"><use href="#i-search"/></svg><input type="search" aria-label="Zoek een schoen" placeholder="Zoek een schoen"></form>
+    <div class="seg langseg" role="group" aria-label="Taal"><a href="#" aria-current="true" lang="nl">NL</a><a href="#" lang="en">EN</a></div>
+    <a class="iconbtn m-only" href="#" aria-label="Zoeken"><svg class="ico24" aria-hidden="true"><use href="#i-search"/></svg></a>
+    <button class="iconbtn m-only" popovertarget="menu" aria-label="Menu"><svg class="ico24" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
-  <nav class="secnav" aria-label="Secties">
-    <a href="#overzicht">Overzicht</a><a href="#reviews">Reviews</a><a href="#alternatieven">Alternatieven</a><a href="#nieuw">Nieuw</a><a href="#specs">Specs</a>
-  </nav>
 </header>
 
+<!-- Taalbanner bij het eerste bezoek (Base Web Banner). Tekst in de doeltaal. -->
+<div class="banner" role="region" aria-label="Taalkeuze" lang="en">
+  <p>This page is in Dutch. View Comparun in English?</p>
+  <div class="acts"><a class="btn2" href="#">English</a><label class="btn2" for="mb-banner" lang="nl">Blijf in het Nederlands</label></div>
+  <label class="iconbtn x" for="mb-banner" aria-label="Close"><svg class="ico20" aria-hidden="true"><use href="#i-x"/></svg></label>
+</div>
+
 <main id="inhoud">
-  <div class="hero" id="overzicht">
-    <div>
-      <div class="photo g-h" role="img" aria-label="Nike Vomero 18, heren">productfoto heren</div>
-      <div class="photo g-d" role="img" aria-label="Nike Vomero 18, dames">productfoto dames</div>
-    </div>
-    <div>
+  <!-- (1) titel, foto met heren/dames, tabbalk -->
+  <div class="hero">
+    <div class="titleblk">
       <div class="brand">Nike</div>
       <h1>Vomero 18</h1>
-
-      <fieldset class="seg">
-        <legend>Model</legend>
+    </div>
+    <div class="photo">
+      <div class="img g-h" role="img" aria-label="Nike Vomero 18, heren">productfoto heren</div>
+      <div class="img g-d" role="img" aria-label="Nike Vomero 18, dames">productfoto dames</div>
+      <fieldset class="seg onphoto">
+        <legend>Heren of dames</legend>
         <input type="radio" name="g" id="g-h" checked><label for="g-h">Heren</label>
         <input type="radio" name="g" id="g-d"><label for="g-d">Dames</label>
       </fieldset>
-
-      <!-- Beschikbaarheidsregel (design system §8.10) -->
-      <section class="avail" aria-labelledby="h-buy" style="margin-top:16px">
-        <h2 id="h-buy" class="sr">Kopen</h2>
-        <div class="buyrow">
-          <span class="small c2" aria-hidden="true">Kopen in</span>
-          <fieldset class="seg s">
-            <legend>Kopen in</legend>
-            <input type="radio" name="c" id="c-nl" checked><label for="c-nl">NL</label>
-            <input type="radio" name="c" id="c-be"><label for="c-be">BE</label>
-            <input type="radio" name="c" id="c-de"><label for="c-de">DE</label>
-          </fieldset>
-        </div>
-
-        <div class="c-nl">
-          <p class="status"><span class="dot pos" aria-hidden="true"></span><a href="#">Op voorraad bij Nike<span class="ext" aria-hidden="true">↗</span><span class="sr"> in Nederland (opent externe site)</span></a></p>
-          <p class="meta small c2"><span class="g-h">Heren</span><span class="g-d">Dames</span> · Adviesprijs <span class="num">€&nbsp;160</span></p>
-          <p class="meta cap">Gecontroleerd op 1 dec. 2026</p>
-        </div>
-        <div class="c-be">
-          <p class="status"><span class="dot warn" aria-hidden="true"></span><a href="#">Nu niet op voorraad bij Nike<span class="ext" aria-hidden="true">↗</span><span class="sr"> in België (opent externe site)</span></a></p>
-          <p class="meta small c2"><span class="g-h">Heren</span><span class="g-d">Dames</span> · Adviesprijs <span class="num">€&nbsp;160</span></p>
-          <p class="meta cap">Gecontroleerd op 1 dec. 2026</p>
-          <p class="meta small">Andere winkels kunnen hem nog hebben.</p>
-          <label for="c-nl" class="switch">Wel op voorraad bij Nike in NL</label>
-        </div>
-        <div class="c-de">
-          <p class="status"><span class="dot warn" aria-hidden="true"></span><span>Beschikbaarheid onbekend</span></p>
-          <p class="meta small c2">Laatste controle 3 dagen geleden · <a href="#">Bekijk bij Nike <span aria-hidden="true">↗</span><span class="sr">(opent externe site)</span></a></p>
-          <p class="meta small c2"><span class="g-h">Heren</span><span class="g-d">Dames</span> · Adviesprijs <span class="num">€&nbsp;160</span></p>
-        </div>
-
-        <!-- AI-prijszoeker (design system §8.20). Links per land × gender; CSS toont de juiste combinatie. -->
-        <details class="ai">
-          <summary>Vind de beste prijs met je AI-assistent <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-          <div class="aipanel">
-            <p class="small" style="margin:0">Je vraagt naar: Vomero 18 · <span class="g-h">Heren</span><span class="g-d">Dames</span> · <button class="sizebtn inl" popovertarget="x-size"><span class="g-h">EU 42</span><span class="g-d">EU 39</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg><span class="sr">, maat wijzigen</span></button> · <span class="c-nl">NL</span><span class="c-be">BE</span><span class="c-de">DE</span></p>
-
-            <!-- NL · heren -->
-            <div class="c-nl g-h">
-              <ul class="ailist">
-                <li><a href="https://chatgpt.com/?q=Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in Nederland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar Nederland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Nederland;%0A- of maat EU 42 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Nederland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>ChatGPT</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
-                <li><a href="https://claude.ai/new?q=Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in Nederland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar Nederland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Nederland;%0A- of maat EU 42 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Nederland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Claude</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
-                <li><a href="https://www.perplexity.ai/search?q=Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in Nederland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar Nederland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Nederland;%0A- of maat EU 42 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Nederland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Perplexity</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
-              </ul>
-              <details class="pq"><summary>Andere assistent? Vraag bekijken en kopiëren</summary>
-<textarea readonly aria-label="Vraag voor je AI-assistent">Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in Nederland.
-
-Zoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar Nederland leveren. Geef per winkel:
-- de naam van de winkel en een directe link naar de productpagina;
-- de totaalprijs inclusief verzendkosten naar Nederland;
-- of maat EU 42 volgens de winkel echt op voorraad is.
-
-Zet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Nederland (volgens de website van Nike: € 160).
-
-Neem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.
-
-Let op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan.</textarea>
-              </details>
-            </div>
-
-            <!-- NL · dames -->
-            <div class="c-nl g-d">
-              <ul class="ailist">
-                <li><a href="https://chatgpt.com/?q=Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in Nederland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar Nederland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Nederland;%0A- of maat EU 39 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Nederland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>ChatGPT</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
-                <li><a href="https://claude.ai/new?q=Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in Nederland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar Nederland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Nederland;%0A- of maat EU 39 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Nederland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Claude</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
-                <li><a href="https://www.perplexity.ai/search?q=Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in Nederland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar Nederland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Nederland;%0A- of maat EU 39 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Nederland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Perplexity</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
-              </ul>
-              <details class="pq"><summary>Andere assistent? Vraag bekijken en kopiëren</summary>
-<textarea readonly aria-label="Vraag voor je AI-assistent">Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in Nederland.
-
-Zoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar Nederland leveren. Geef per winkel:
-- de naam van de winkel en een directe link naar de productpagina;
-- de totaalprijs inclusief verzendkosten naar Nederland;
-- of maat EU 39 volgens de winkel echt op voorraad is.
-
-Zet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Nederland (volgens de website van Nike: € 160).
-
-Neem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.
-
-Let op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan.</textarea>
-              </details>
-            </div>
-
-            <!-- BE · heren -->
-            <div class="c-be g-h">
-              <ul class="ailist">
-                <li><a href="https://chatgpt.com/?q=Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in België.%0A%0AZoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar België leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar België;%0A- of maat EU 42 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in België (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>ChatGPT</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
-                <li><a href="https://claude.ai/new?q=Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in België.%0A%0AZoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar België leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar België;%0A- of maat EU 42 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in België (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Claude</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
-                <li><a href="https://www.perplexity.ai/search?q=Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in België.%0A%0AZoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar België leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar België;%0A- of maat EU 42 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in België (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Perplexity</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
-              </ul>
-              <details class="pq"><summary>Andere assistent? Vraag bekijken en kopiëren</summary>
-<textarea readonly aria-label="Vraag voor je AI-assistent">Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in België.
-
-Zoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar België leveren. Geef per winkel:
-- de naam van de winkel en een directe link naar de productpagina;
-- de totaalprijs inclusief verzendkosten naar België;
-- of maat EU 42 volgens de winkel echt op voorraad is.
-
-Zet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in België (volgens de website van Nike: € 160).
-
-Neem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.
-
-Let op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan.</textarea>
-              </details>
-            </div>
-
-            <!-- BE · dames -->
-            <div class="c-be g-d">
-              <ul class="ailist">
-                <li><a href="https://chatgpt.com/?q=Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in België.%0A%0AZoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar België leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar België;%0A- of maat EU 39 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in België (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>ChatGPT</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
-                <li><a href="https://claude.ai/new?q=Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in België.%0A%0AZoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar België leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar België;%0A- of maat EU 39 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in België (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Claude</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
-                <li><a href="https://www.perplexity.ai/search?q=Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in België.%0A%0AZoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar België leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar België;%0A- of maat EU 39 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in België (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Perplexity</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
-              </ul>
-              <details class="pq"><summary>Andere assistent? Vraag bekijken en kopiëren</summary>
-<textarea readonly aria-label="Vraag voor je AI-assistent">Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in België.
-
-Zoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar België leveren. Geef per winkel:
-- de naam van de winkel en een directe link naar de productpagina;
-- de totaalprijs inclusief verzendkosten naar België;
-- of maat EU 39 volgens de winkel echt op voorraad is.
-
-Zet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in België (volgens de website van Nike: € 160).
-
-Neem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.
-
-Let op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan.</textarea>
-              </details>
-            </div>
-
-            <!-- DE · heren -->
-            <div class="c-de g-h">
-              <ul class="ailist">
-                <li><a href="https://chatgpt.com/?q=Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in Duitsland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar Duitsland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Duitsland;%0A- of maat EU 42 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Duitsland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>ChatGPT</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
-                <li><a href="https://claude.ai/new?q=Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in Duitsland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar Duitsland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Duitsland;%0A- of maat EU 42 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Duitsland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Claude</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
-                <li><a href="https://www.perplexity.ai/search?q=Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in Duitsland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar Duitsland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Duitsland;%0A- of maat EU 42 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Duitsland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Perplexity</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
-              </ul>
-              <details class="pq"><summary>Andere assistent? Vraag bekijken en kopiëren</summary>
-<textarea readonly aria-label="Vraag voor je AI-assistent">Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in Duitsland.
-
-Zoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar Duitsland leveren. Geef per winkel:
-- de naam van de winkel en een directe link naar de productpagina;
-- de totaalprijs inclusief verzendkosten naar Duitsland;
-- of maat EU 42 volgens de winkel echt op voorraad is.
-
-Zet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Duitsland (volgens de website van Nike: € 160).
-
-Neem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.
-
-Let op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan.</textarea>
-              </details>
-            </div>
-
-            <!-- DE · dames -->
-            <div class="c-de g-d">
-              <ul class="ailist">
-                <li><a href="https://chatgpt.com/?q=Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in Duitsland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar Duitsland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Duitsland;%0A- of maat EU 39 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Duitsland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>ChatGPT</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
-                <li><a href="https://claude.ai/new?q=Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in Duitsland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar Duitsland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Duitsland;%0A- of maat EU 39 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Duitsland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Claude</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
-                <li><a href="https://www.perplexity.ai/search?q=Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in Duitsland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar Duitsland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Duitsland;%0A- of maat EU 39 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Duitsland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Perplexity</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
-              </ul>
-              <details class="pq"><summary>Andere assistent? Vraag bekijken en kopiëren</summary>
-<textarea readonly aria-label="Vraag voor je AI-assistent">Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in Duitsland.
-
-Zoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar Duitsland leveren. Geef per winkel:
-- de naam van de winkel en een directe link naar de productpagina;
-- de totaalprijs inclusief verzendkosten naar Duitsland;
-- of maat EU 39 volgens de winkel echt op voorraad is.
-
-Zet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Duitsland (volgens de website van Nike: € 160).
-
-Neem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.
-
-Let op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan.</textarea>
-              </details>
-            </div>
-
-            <p class="leave">Je verlaat deze site. De vraag gaat alleen naar de assistent die je kiest; wij sturen niets door en verdienen er niets aan. Controleer prijs en voorraad altijd zelf bij de winkel: een AI-assistent kan zich vergissen.</p>
-          </div>
-        </details>
-      </section>
-
-      <div class="tiles">
-        <div class="tile">
-          <div class="tlabel">Demping <button class="explain" popovertarget="x-cush" aria-label="Uitleg: Demping"><span>?</span></button></div>
-          <div class="big" aria-hidden="true">8–10<span class="unit">&nbsp;/10</span></div>
-          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-          <div class="cap" aria-hidden="true">3 bronnen</div>
-          <span class="sr">8 tot 10 van 10, gebaseerd op 3 bronnen</span>
-        </div>
-        <div class="tile">
-          <div class="tlabel">Responsiviteit (energie&shy;teruggave) <button class="explain" popovertarget="x-resp" aria-label="Uitleg: Responsiviteit"><span>?</span></button></div>
-          <div class="big" aria-hidden="true">5–7<span class="unit">&nbsp;/10</span></div>
-          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
-          <div class="cap" aria-hidden="true">gebaseerd op 1 bron</div>
-          <span class="sr">5 tot 7 van 10, gebaseerd op 1 bron</span>
-        </div>
-        <div class="tile">
-          <div class="tlabel">Drop <button class="explain" popovertarget="x-drop" aria-label="Uitleg: Drop"><span>?</span></button></div>
-          <div class="big">10<span class="unit">&nbsp;mm</span></div>
-          <div class="cap">Bron: Nike</div>
-        </div>
-        <div class="tile">
-          <div class="tlabel">Gewicht <button class="explain" popovertarget="x-weight" aria-label="Uitleg: Gewicht per maat"><span>?</span></button></div>
-          <div class="big g-h"><span aria-hidden="true">≈&nbsp;</span><span class="sr">ongeveer </span>295<span class="unit">&nbsp;g</span></div>
-          <div class="big g-d">263<span class="unit">&nbsp;g</span></div>
-          <div class="cap"><button class="sizebtn" popovertarget="x-size"><span class="g-h">schatting voor EU 42</span><span class="g-d">opgave Nike, EU 39</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
-        </div>
-      </div>
-
-      <dl class="labels">
-        <dt>Gebruik</dt><dd><span class="tag">Rustig/dagelijks</span><span class="tag">Lange duurloop</span><span class="tag">Herstel</span></dd>
-      </dl>
     </div>
   </div>
 
-  <section aria-labelledby="h-sum">
-    <h2 id="h-sum">Samenvatting</h2>
-    <p>Een zwaar gedempte trainer voor rustige en lange kilometers. Reviewers noemen de demping ruim en de foam stevig-zacht met een beetje terugveer. Hoger en zwaarder dan de Vomero 17. Minder geschikt voor tempowerk.</p>
-    <p class="cap">Door ons geschreven, op basis van 3 reviews en de specs van Nike.</p>
-  </section>
+  <nav class="tabs" aria-label="Op deze pagina">
+    <div class="tabrow">
+      <a href="#overzicht" aria-current="location">Overzicht</a><a href="#lijkt-op">Lijkt op</a><a href="#reviews">Reviews</a><a href="#nieuw">Nieuw</a><a href="#specs">Specs</a>
+    </div>
+  </nav>
 
+  <div class="ov" id="overzicht">
+    <!-- (2) beschikbaarheid op basis van locatie + AI-prijsknop -->
+    <section class="avail" aria-labelledby="h-buy">
+      <h2 id="h-buy" class="sr">Kopen</h2>
+      <p class="where">
+        Beschikbaarheid in <span class="c-nl">Nederland</span><span class="c-be">België</span><span class="c-de">Duitsland</span><span class="src-auto">, op basis van je locatie</span><span class="src-chosen">, zoals je hebt gekozen</span>.
+        <button class="btn3" popovertarget="land">wijzig<span class="sr"> land</span></button>
+      </p>
+      <div class="c-nl">
+        <p class="status"><span class="dot pos" aria-hidden="true"></span><a href="#">Op voorraad bij Nike<span class="ext" aria-hidden="true">↗</span><span class="sr"> in Nederland (opent externe site)</span></a></p>
+        <p class="meta"><span class="g-h">Heren</span><span class="g-d">Dames</span> · Adviesprijs <span class="num">€&nbsp;160</span> · gecontroleerd op 1 dec. 2026</p>
+      </div>
+      <div class="c-be">
+        <p class="status"><span class="dot warn" aria-hidden="true"></span><a href="#">Nu niet op voorraad bij Nike<span class="ext" aria-hidden="true">↗</span><span class="sr"> in België (opent externe site)</span></a></p>
+        <p class="meta"><span class="g-h">Heren</span><span class="g-d">Dames</span> · Adviesprijs <span class="num">€&nbsp;160</span> · gecontroleerd op 1 dec. 2026</p>
+        <p class="meta" style="margin-top:8px;color:var(--c1)">Andere winkels kunnen hem nog hebben. <label class="btn3" for="c-nl">Wel op voorraad bij Nike in NL</label></p>
+      </div>
+      <div class="c-de">
+        <p class="status"><span class="dot warn" aria-hidden="true"></span><span>Beschikbaarheid onbekend</span></p>
+        <p class="meta">Laatste controle 3 dagen geleden · <a href="#">Bekijk bij Nike <span aria-hidden="true">↗</span><span class="sr">(opent externe site)</span></a></p>
+      </div>
+      <button class="btn1 full" popovertarget="ai">Vind de beste prijs met je AI-assistent</button>
+    </section>
+
+    <!-- (3) samenvatting met AI-label -->
+    <section class="sum" aria-labelledby="h-sum">
+      <h2 id="h-sum">Samenvatting</h2>
+      <p>Een zwaar gedempte trainer voor rustige en lange kilometers. Reviewers noemen de demping ruim en de foam stevig-zacht met een beetje terugveer. Hoger en zwaarder dan de Vomero 17. Minder geschikt voor tempowerk.</p>
+      <a class="ailabel" href="#">Samengevat met AI uit 3 reviews en de specs van Nike, gecontroleerd door een mens</a>
+    </section>
+
+    <!-- (4) kerncijfers als lijst -->
+    <section class="key" aria-labelledby="h-key">
+      <h2 id="h-key">Kerncijfers</h2>
+      <ul class="stats">
+        <li class="stat">
+          <span class="nm">Demping <button class="explain" popovertarget="x-cush" aria-label="Uitleg: Demping"><svg class="ico20" aria-hidden="true"><use href="#i-help"/></svg></button></span>
+          <span class="val"><span aria-hidden="true">8–10<span class="unit">&nbsp;/10</span></span><span class="sr">8 tot 10 van 10, gebaseerd op 3 bronnen</span></span>
+          <span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+          <span class="src cap" aria-hidden="true">3 bronnen</span>
+        </li>
+        <li class="stat">
+          <span class="nm">Responsiviteit (energie&shy;teruggave) <button class="explain" popovertarget="x-resp" aria-label="Uitleg: Responsiviteit"><svg class="ico20" aria-hidden="true"><use href="#i-help"/></svg></button></span>
+          <span class="val"><span aria-hidden="true">5–7<span class="unit">&nbsp;/10</span></span><span class="sr">5 tot 7 van 10, gebaseerd op 1 bron</span></span>
+          <span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+          <span class="src cap" aria-hidden="true">gebaseerd op 1 bron</span>
+        </li>
+        <li class="stat obj">
+          <span class="nm">Drop <button class="explain" popovertarget="x-drop" aria-label="Uitleg: Drop"><svg class="ico20" aria-hidden="true"><use href="#i-help"/></svg></button></span>
+          <span class="val">10<span class="unit">&nbsp;mm</span></span>
+          <span class="src cap">Bron: Nike</span>
+        </li>
+        <li class="stat obj">
+          <span class="nm">Gewicht <button class="explain" popovertarget="x-weight" aria-label="Uitleg: Gewicht per maat"><svg class="ico20" aria-hidden="true"><use href="#i-help"/></svg></button></span>
+          <span class="val g-h"><span aria-hidden="true">≈&nbsp;</span><span class="sr">ongeveer </span>295<span class="unit">&nbsp;g</span></span>
+          <span class="val g-d">263<span class="unit">&nbsp;g</span></span>
+          <span class="src cap"><button class="sizebtn" popovertarget="x-size"><span class="g-h">schatting · heren EU 42</span><span class="g-d">opgave Nike · dames EU 39</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg><span class="sr">, maat wijzigen</span></button></span>
+        </li>
+      </ul>
+      <dl class="labels">
+        <dt>Gebruik</dt><dd><span class="tag">Rustig/dagelijks</span><span class="tag">Lange duurloop</span><span class="tag">Herstel</span></dd>
+      </dl>
+      <a class="ailabel" href="#">Scores met AI uit reviews gehaald, gecontroleerd door een mens</a>
+    </section>
+  </div>
+
+  <!-- (5) pros & cons -->
   <section class="pc" aria-label="Pluspunten en minpunten">
     <div>
       <h2>Pluspunten</h2>
@@ -488,8 +476,23 @@ Let op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun
         <li><b aria-hidden="true">−</b><span>Dikke tong kan warm aanvoelen</span><span class="src cap"><a href="#">WearTesters</a></span></li>
       </ul>
     </div>
+    <div class="ailine"><a class="ailabel" href="#">Opgesteld met AI uit de reviews, gecontroleerd door een mens</a></div>
   </section>
 
+  <!-- (6) alternatieven -->
+  <section id="lijkt-op" aria-labelledby="h-alt">
+    <h2 id="h-alt">Lijkt op</h2>
+    <div class="alts">
+      <a class="alt" href="#"><div class="thumb" aria-hidden="true"></div><div><div class="small c2">Saucony</div><div><b style="font-weight:500">Triumph 23</b></div><div class="score">89% gelijk</div><div class="small c2">Vergelijkbare responsiviteit en zelfde drop, maar iets lichter en niet voor herstel.</div><div class="cap">Gebaseerd op 8 van 9 kenmerken</div></div></a>
+      <a class="alt" href="#"><div class="thumb" aria-hidden="true"></div><div><div class="small c2">Puma</div><div><b style="font-weight:500">MagMax Nitro</b></div><div class="score">84% gelijk</div><div class="small c2">Zelfde gebruik en vergelijkbare demping, maar duidelijk lagere drop.</div><div class="cap">Gebaseerd op 9 van 9 kenmerken</div></div></a>
+      <a class="alt" href="#"><div class="thumb" aria-hidden="true"></div><div><div class="small c2">Nike</div><div><b style="font-weight:500">Vomero 18 GORE-TEX</b></div><div class="score">82% gelijk</div><div class="small c2">Zelfde schoen met waterdichte upper, iets zwaarder.</div><div class="cap">Gebaseerd op 7 van 9 kenmerken</div></div></a>
+    </div>
+    <a class="btn2" href="#" style="margin-top:16px">Vergelijk in tabel</a>
+    <p class="small" style="margin-top:4px"><a class="btn3" href="#" style="padding:0">Voeg mijn schoen toe</a></p>
+    <p class="cap">Alleen schoenen die nu verkrijgbaar zijn. Andere versies van dezelfde schoen tellen niet mee.</p>
+  </section>
+
+  <!-- (7) wat reviewers zeggen -->
   <section id="reviews" aria-labelledby="h-rev">
     <h2 id="h-rev">Wat reviewers zeggen</h2>
     <p class="small c2">Scores komen alleen uit geschreven reviews van reviewers die de schoen zelf liepen.</p>
@@ -502,31 +505,20 @@ Let op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun
       <figure>
         <figcaption>Correr una Maratón · <span class="c2">Spaans</span></figcaption>
         <blockquote lang="es" cite="#">“Cita de ejemplo en español, como máximo una frase.”</blockquote>
-        <p class="trans">Vertaling: “Voorbeeldcitaat in het Spaans, maximaal één zin.”</p>
+        <p class="trans"><a class="ailabel" href="#">Vertaald met AI, gecontroleerd door een mens</a>: “Voorbeeldcitaat in het Spaans, maximaal één zin.”</p>
         <div class="links"><a href="#">Lees review <span aria-hidden="true">↗</span></a><a href="#">Bekijk video <span aria-hidden="true">↗</span></a></div>
       </figure>
       <figure>
         <figcaption>Bieganie.pl · <span class="c2">Pools</span></figcaption>
         <blockquote lang="pl" cite="#">“Przykładowy cytat: amortyzacja jest świetna, ale but jest dość ciężki.”</blockquote>
-        <p class="trans">Vertaling: “Voorbeeldcitaat: de demping is uitstekend, maar de schoen is vrij zwaar.”</p>
+        <p class="trans"><a class="ailabel" href="#">Vertaald met AI, gecontroleerd door een mens</a>: “Voorbeeldcitaat: de demping is uitstekend, maar de schoen is vrij zwaar.”</p>
         <div class="links"><a href="#">Lees review <span aria-hidden="true">↗</span></a></div>
       </figure>
     </div>
     <p class="small" style="margin-top:12px">Ook op video: <a href="#">Ben Parkes ↗</a> <span class="c2">(telt niet mee in de scores)</span></p>
   </section>
 
-  <section id="alternatieven" aria-labelledby="h-alt">
-    <h2 id="h-alt">Lijkt op</h2>
-    <div class="alts">
-      <a class="alt" href="#"><div class="thumb" aria-hidden="true"></div><div><div class="small c2">Saucony</div><div><b>Triumph 23</b></div><div class="score">89% gelijk</div><div class="small c2">Vergelijkbare responsiviteit en zelfde drop, maar iets lichter en niet voor herstel.</div><div class="cap">Gebaseerd op 8 van 9 kenmerken</div></div></a>
-      <a class="alt" href="#"><div class="thumb" aria-hidden="true"></div><div><div class="small c2">Puma</div><div><b>MagMax Nitro</b></div><div class="score">84% gelijk</div><div class="small c2">Zelfde gebruik en vergelijkbare demping, maar duidelijk lagere drop.</div><div class="cap">Gebaseerd op 9 van 9 kenmerken</div></div></a>
-      <a class="alt" href="#"><div class="thumb" aria-hidden="true"></div><div><div class="small c2">Nike</div><div><b>Vomero 18 GORE-TEX</b></div><div class="score">82% gelijk</div><div class="small c2">Zelfde schoen met waterdichte upper, iets zwaarder.</div><div class="cap">Gebaseerd op 7 van 9 kenmerken</div></div></a>
-    </div>
-    <a class="btn2" href="#">Vergelijk in tabel</a>
-    <p class="small" style="margin-top:8px"><a href="#">Voeg mijn schoen toe</a></p>
-    <p class="cap">Alleen schoenen die nu verkrijgbaar zijn. Andere versies van dezelfde schoen tellen niet mee.</p>
-  </section>
-
+  <!-- (8) wat is nieuw -->
   <section id="nieuw" aria-labelledby="h-new">
     <h2 id="h-new">Wat is nieuw t.o.v. <a href="#">Vomero 17</a></h2>
     <table style="max-width:752px">
@@ -534,12 +526,14 @@ Let op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun
       <tbody>
         <tr><th scope="row">Stack hiel</th><td class="n">40 mm</td><td class="n">46 mm<div class="cap">gemeten door BITR</div></td><td class="n">+6 mm</td></tr>
         <tr><th scope="row">Drop</th><td class="n">10 mm</td><td class="n">10 mm</td><td>gelijk</td></tr>
-        <tr><th scope="row">Gewicht (EU 42)</th><td class="n">≈ 250 g</td><td class="n">≈ 295 g</td><td class="n">+45 g</td></tr>
+        <tr class="g-h"><th scope="row">Gewicht (heren EU 42)</th><td class="n">≈ 250 g</td><td class="n">≈ 295 g</td><td class="n">+45 g</td></tr>
+        <tr class="g-d"><th scope="row">Gewicht (dames EU 39)</th><td class="n">≈ 222 g</td><td class="n">263 g</td><td class="n">≈ +40 g</td></tr>
         <tr><th scope="row">Plaat</th><td>geen</td><td>geen</td><td>gelijk</td></tr>
       </tbody>
     </table>
   </section>
 
+  <!-- (9) alle kenmerken -->
   <section id="specs" class="deep" aria-labelledby="h-all">
     <h2 id="h-all">Alle kenmerken</h2>
     <div>
@@ -555,12 +549,13 @@ Let op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun
       <div class="rv">
         <span>Zachtheid</span><span class="v">4–9 /10</span>
         <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-        <span class="differ">Reviewers verschillen <button class="explain inl" popovertarget="x-differ" aria-label="Uitleg: Reviewers verschillen"><span>?</span></button></span>
+        <span class="differ">Reviewers verschillen <button class="explain" popovertarget="x-differ" aria-label="Uitleg: Reviewers verschillen" style="margin:0"><svg class="ico20" aria-hidden="true"><use href="#i-help"/></svg></button></span>
         <details><summary>3 bronnen <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
           <div class="bd"><a href="#">Believe in the Run</a><span class="num">8–9</span><a href="#">WearTesters</a><span class="num">7–8</span><span><a href="#">Correr una Maratón</a> <span class="c2">· wijkt af</span></span><span class="num">4–5</span></div>
         </details>
       </div>
       <div class="rv"><span>Zoolduurzaamheid</span><span class="v">–</span><span class="cap" style="grid-column:1/-1">Nog geen oordeel: alleen na echte kilometers.</span></div>
+      <a class="ailabel" href="#">Scores met AI uit reviews gehaald, gecontroleerd door een mens</a>
     </div>
 
     <div>
@@ -570,12 +565,11 @@ Let op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun
           <tr><th scope="row">Stack hiel</th><td class="n">46 mm<div class="cap">gemeten door <a href="#">Believe in the Run</a></div></td></tr>
           <tr><th scope="row">Stack voorvoet</th><td class="n">36 mm<div class="cap">gemeten door <a href="#">Believe in the Run</a></div></td></tr>
           <tr><th scope="row">Foam</th><td>ZoomX · PEBA<br>ReactX · EVA<div class="cap">Bron: Nike</div></td></tr>
-          <tr><th scope="row">Gewicht</th><td class="n g-h">325 g<div class="cap">opgave Nike, EU 44</div></td><td class="n g-d">263 g<div class="cap">opgave Nike, EU 39</div></td></tr>
+          <tr><th scope="row">Gewicht</th><td class="n g-h">325 g<div class="cap">opgave Nike, heren EU 44</div></td><td class="n g-d">263 g<div class="cap">opgave Nike, dames EU 39</div></td></tr>
           <tr><th scope="row">Plaat</th><td>Geen</td></tr>
           <tr><th scope="row">Steuntype</th><td>Neutraal</td></tr>
         </tbody>
       </table>
-
       <h3>Pasvorm</h3>
       <table><tbody>
         <tr><th scope="row">Maatadvies</th><td>Valt normaal<div class="cap">3 reviewers</div></td></tr>
@@ -585,19 +579,224 @@ Let op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun
     </div>
   </section>
 
+  <!-- Over deze gegevens, met de ene AI-regel per detailpagina (D28) -->
   <section aria-label="Over deze gegevens">
     <p class="cap">Specs: Nike (bijgewerkt 1 dec. 2026). Reviews: 3 geschreven reviews. Beschikbaarheid: dagelijks gecontroleerd op de website van Nike.</p>
+    <p class="cap">AI op deze pagina: de samenvatting, de plus- en minpunten, de vertalingen van citaten en de scores uit reviews zijn voorgesteld door een AI-model (Claude) en door een mens gecontroleerd. Specs, beschikbaarheid en de vergelijkbare schoenen komen niet van AI. <a href="#">Hoe we werken</a></p>
   </section>
 </main>
 
-<footer>English · Land: NL · Hoe we werken · Font: Schibsted Grotesk (OFL)</footer>
+<!-- Footer -->
+<footer class="foot">
+  <div class="fwrap">
+    <p class="wm">Comparun</p>
+    <div>
+      <ul class="flinks">
+        <li><a href="#">Alle schoenen</a></li>
+        <li><a href="#">Hoe we werken</a></li>
+        <li><a href="#">Zo gebruiken we AI</a></li>
+        <li><a href="#">Privacy</a></li>
+      </ul>
+      <p>Comparun is een hobbyproject. Geen advertenties, geen affiliatelinks.</p>
+      <p>Contact: <span class="ph">[contactadres]</span></p>
+    </div>
+    <div>
+      <p>Specs en beschikbaarheid komen van de websites van Nike, Puma en Saucony; scores uit geschreven reviews van 6 reviewsites. Laatste data-update: 1 dec. 2026.</p>
+      <div class="fprefs">
+        <div><span class="lbl">Taal</span><div class="seg" role="group" aria-label="Taal"><a href="#" aria-current="true" lang="nl">NL</a><a href="#" lang="en">EN</a></div></div>
+        <div><span class="lbl" id="fl-land">Land</span><div class="seg" role="group" aria-labelledby="fl-land"><label for="c-nl">NL</label><label for="c-be">BE</label><label for="c-de">DE</label></div></div>
+      </div>
+    </div>
+    <p class="cap" style="align-self:end">Lettertype: <a href="#">Schibsted Grotesk</a> (SIL Open Font License 1.1). Iconen: <a href="#">Base Web</a> (MIT-licentie).</p>
+  </div>
+</footer>
 
-<!-- jargon-popovers (tekst uit docs/design/jargon.md) -->
-<div popover id="x-cush" role="dialog" aria-labelledby="xh1"><button class="iconbtn close" popovertarget="x-cush" popovertargetaction="hide" aria-label="Sluiten"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button><h4 id="xh1">Demping</h4><p><b>Hoeveel bescherming de zool geeft tegen de klap van elke stap.</b></p><p class="small">Meer demping houdt je benen frisser op lange afstanden. Het is niet hetzelfde als zachtheid: een stevige schoen kan toch veel demping hebben.</p><p class="small c2">2 minimaal · 5 gemiddeld · 8 veel</p></div>
-<div popover id="x-resp" role="dialog" aria-labelledby="xh2"><button class="iconbtn close" popovertarget="x-resp" popovertargetaction="hide" aria-label="Sluiten"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button><h4 id="xh2">Responsiviteit (energieteruggave)</h4><p><b>Hoeveel terugveer de schoen geeft, en of hij uitnodigt om te versnellen.</b></p><p class="small">Gebaseerd op hoe reviewers het lopen beschrijven, niet op labmetingen. Claims van het merk tellen niet mee.</p></div>
-<div popover id="x-drop" role="dialog" aria-labelledby="xh3"><button class="iconbtn close" popovertarget="x-drop" popovertargetaction="hide" aria-label="Sluiten"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button><h4 id="xh3">Drop</h4><p><b>Hoogteverschil tussen hiel en voorvoet.</b></p><p class="small">Een hogere drop (8–12 mm) is gangbaar en ontlast de kuiten; een lagere drop (0–6 mm) vraagt meer van kuiten en achillespees. Wissel geleidelijk.</p></div>
-<div popover id="x-weight" role="dialog" aria-labelledby="xh4"><button class="iconbtn close" popovertarget="x-weight" popovertargetaction="hide" aria-label="Sluiten"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button><h4 id="xh4">Gewicht per maat</h4><p><b>Gewicht van één schoen, geschat voor jouw maat.</b></p><p class="small">Merken geven het gewicht voor één maat. Andere maten schatten we op basis van de voetlengte (ongeveer 4% per EU-maat).</p></div>
-<div popover id="x-differ" role="dialog" aria-labelledby="xh6"><button class="iconbtn close" popovertarget="x-differ" popovertargetaction="hide" aria-label="Sluiten"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button><h4 id="xh6">Reviewers verschillen</h4><p class="small">De bronnen zijn het hier duidelijk oneens. Hieronder zie je wie wat gaf; lees de reviews om te zien waarom.</p></div>
-<div popover id="x-size" role="dialog" aria-labelledby="xh5"><button class="iconbtn close" popovertarget="x-size" popovertargetaction="hide" aria-label="Sluiten"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button><h4 id="xh5">Jouw maat</h4><p class="small c2">In de site: EU/US/UK kiezen en een raster van maten (44 × 44 px). Wordt onthouden in de browser en geldt ook voor de vraag aan je AI-assistent.</p></div>
+<!-- ===================== LAGEN ===================== -->
+
+<!-- Menu (Base Web Drawer, vanaf rechts) -->
+<div popover id="menu" class="side" role="dialog" aria-labelledby="h-menu">
+  <div class="lhead"><h2 id="h-menu">Menu</h2><button class="iconbtn" popovertarget="menu" popovertargetaction="hide" aria-label="Sluiten"><svg class="ico24" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <nav aria-label="Hoofdmenu">
+    <ul class="list">
+      <li><a href="#">Alle schoenen <svg class="ico20" aria-hidden="true"><use href="#i-chevr"/></svg></a></li>
+      <li><a href="#">Hoe we werken <svg class="ico20" aria-hidden="true"><use href="#i-chevr"/></svg></a></li>
+    </ul>
+  </nav>
+  <div class="menuprefs">
+    <p class="lbl">Taal</p>
+    <div class="seg" role="group" aria-label="Taal"><a href="#" aria-current="true" lang="nl">Nederlands</a><a href="#" lang="en">English</a></div>
+    <p class="lbl" id="ml-land">Land</p>
+    <div class="seg" role="group" aria-labelledby="ml-land"><label for="c-nl">NL</label><label for="c-be">BE</label><label for="c-de">DE</label></div>
+    <p class="cap" style="margin-top:8px">Het land bepaalt de beschikbaarheid en de adviesprijs.</p>
+  </div>
+</div>
+
+<!-- Land wijzigen (Drawer / Modal). Hier staan de echte radio's; menu en footer wijzen ernaar. -->
+<div popover id="land" class="layer" role="dialog" aria-labelledby="h-land">
+  <div class="lhead"><h2 id="h-land">Land voor beschikbaarheid</h2><button class="iconbtn" popovertarget="land" popovertargetaction="hide" aria-label="Sluiten"><svg class="ico24" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <fieldset style="border:0;margin:0;padding:0">
+    <legend class="sr">Land</legend>
+    <ul class="list">
+      <li><label class="row" for="c-nl">Nederland <input type="radio" name="c" id="c-nl" checked></label></li>
+      <li><label class="row" for="c-be">België <input type="radio" name="c" id="c-be"></label></li>
+      <li><label class="row" for="c-de">Duitsland <input type="radio" name="c" id="c-de"></label></li>
+    </ul>
+  </fieldset>
+  <p class="cap" style="margin-top:12px">We gebruiken je land alleen voor de beschikbaarheid, de adviesprijs en de vraag aan je AI-assistent. Je keuze blijft in deze browser.</p>
+</div>
+
+<!-- AI-prijszoeker (Drawer op mobiel, Modal vanaf 600 px). Links per land × gender; CSS toont de juiste combinatie. -->
+<div popover id="ai" class="layer" role="dialog" aria-labelledby="h-ai">
+  <div class="lhead"><h2 id="h-ai">Vind de beste prijs met je AI-assistent</h2><button class="iconbtn" popovertarget="ai" popovertargetaction="hide" aria-label="Sluiten"><svg class="ico24" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <p class="small c2" style="margin:0 0 12px">Je vraagt naar: Vomero 18 · <span class="g-h">Heren</span><span class="g-d">Dames</span> · <button class="sizebtn" popovertarget="x-size" style="margin:-12px 0"><span class="g-h">EU 42</span><span class="g-d">EU 39</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg><span class="sr">, maat wijzigen</span></button> · <span class="c-nl">Nederland</span><span class="c-be">België</span><span class="c-de">Duitsland</span></p>
+
+  <!-- NL · heren -->
+  <ul class="list c-nl g-h">
+    <li><a href="https://chatgpt.com/?q=Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in Nederland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar Nederland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Nederland;%0A- of maat EU 42 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Nederland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>ChatGPT</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
+    <li><a href="https://claude.ai/new?q=Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in Nederland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar Nederland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Nederland;%0A- of maat EU 42 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Nederland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Claude</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
+    <li><a href="https://www.perplexity.ai/search?q=Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in Nederland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar Nederland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Nederland;%0A- of maat EU 42 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Nederland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Perplexity</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
+  </ul>
+  <!-- NL · dames -->
+  <ul class="list c-nl g-d">
+    <li><a href="https://chatgpt.com/?q=Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in Nederland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar Nederland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Nederland;%0A- of maat EU 39 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Nederland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>ChatGPT</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
+    <li><a href="https://claude.ai/new?q=Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in Nederland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar Nederland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Nederland;%0A- of maat EU 39 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Nederland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Claude</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
+    <li><a href="https://www.perplexity.ai/search?q=Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in Nederland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar Nederland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Nederland;%0A- of maat EU 39 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Nederland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Perplexity</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
+  </ul>
+  <!-- BE · heren -->
+  <ul class="list c-be g-h">
+    <li><a href="https://chatgpt.com/?q=Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in België.%0A%0AZoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar België leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar België;%0A- of maat EU 42 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in België (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>ChatGPT</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
+    <li><a href="https://claude.ai/new?q=Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in België.%0A%0AZoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar België leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar België;%0A- of maat EU 42 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in België (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Claude</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
+    <li><a href="https://www.perplexity.ai/search?q=Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in België.%0A%0AZoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar België leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar België;%0A- of maat EU 42 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in België (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Perplexity</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
+  </ul>
+  <!-- BE · dames -->
+  <ul class="list c-be g-d">
+    <li><a href="https://chatgpt.com/?q=Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in België.%0A%0AZoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar België leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar België;%0A- of maat EU 39 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in België (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>ChatGPT</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
+    <li><a href="https://claude.ai/new?q=Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in België.%0A%0AZoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar België leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar België;%0A- of maat EU 39 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in België (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Claude</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
+    <li><a href="https://www.perplexity.ai/search?q=Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in België.%0A%0AZoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar België leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar België;%0A- of maat EU 39 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in België (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Perplexity</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
+  </ul>
+  <!-- DE · heren -->
+  <ul class="list c-de g-h">
+    <li><a href="https://chatgpt.com/?q=Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in Duitsland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar Duitsland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Duitsland;%0A- of maat EU 42 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Duitsland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>ChatGPT</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
+    <li><a href="https://claude.ai/new?q=Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in Duitsland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar Duitsland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Duitsland;%0A- of maat EU 42 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Duitsland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Claude</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
+    <li><a href="https://www.perplexity.ai/search?q=Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in Duitsland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar Duitsland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Duitsland;%0A- of maat EU 42 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Duitsland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Perplexity</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
+  </ul>
+  <!-- DE · dames -->
+  <ul class="list c-de g-d">
+    <li><a href="https://chatgpt.com/?q=Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in Duitsland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar Duitsland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Duitsland;%0A- of maat EU 39 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Duitsland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>ChatGPT</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
+    <li><a href="https://claude.ai/new?q=Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in Duitsland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar Duitsland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Duitsland;%0A- of maat EU 39 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Duitsland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Claude</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
+    <li><a href="https://www.perplexity.ai/search?q=Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in Duitsland.%0A%0AZoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar Duitsland leveren. Geef per winkel:%0A- de naam van de winkel en een directe link naar de productpagina;%0A- de totaalprijs inclusief verzendkosten naar Duitsland;%0A- of maat EU 39 volgens de winkel echt op voorraad is.%0A%0AZet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Duitsland (volgens de website van Nike: € 160).%0A%0ANeem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.%0A%0ALet op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan." rel="noopener noreferrer"><span>Perplexity</span><span class="go">Openen met vraag <span aria-hidden="true">↗</span></span><span class="sr">(opent externe site met ingevulde vraag)</span></a></li>
+  </ul>
+
+  <div class="copyrow">
+    <button class="btn2" type="button"><svg class="ico20" aria-hidden="true"><use href="#i-copy"/></svg>Vraag kopiëren</button>
+    <span class="small c2">voor een andere assistent</span>
+  </div>
+  <details class="acc">
+    <summary>Vraag bekijken <svg class="ico20" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+<textarea class="c-nl g-h" readonly aria-label="Vraag voor je AI-assistent">Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in Nederland.
+
+Zoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar Nederland leveren. Geef per winkel:
+- de naam van de winkel en een directe link naar de productpagina;
+- de totaalprijs inclusief verzendkosten naar Nederland;
+- of maat EU 42 volgens de winkel echt op voorraad is.
+
+Zet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Nederland (volgens de website van Nike: € 160).
+
+Neem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.
+
+Let op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan.</textarea>
+<textarea class="c-nl g-d" readonly aria-label="Vraag voor je AI-assistent">Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in Nederland.
+
+Zoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar Nederland leveren. Geef per winkel:
+- de naam van de winkel en een directe link naar de productpagina;
+- de totaalprijs inclusief verzendkosten naar Nederland;
+- of maat EU 39 volgens de winkel echt op voorraad is.
+
+Zet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Nederland (volgens de website van Nike: € 160).
+
+Neem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.
+
+Let op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan.</textarea>
+<textarea class="c-be g-h" readonly aria-label="Vraag voor je AI-assistent">Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in België.
+
+Zoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar België leveren. Geef per winkel:
+- de naam van de winkel en een directe link naar de productpagina;
+- de totaalprijs inclusief verzendkosten naar België;
+- of maat EU 42 volgens de winkel echt op voorraad is.
+
+Zet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in België (volgens de website van Nike: € 160).
+
+Neem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.
+
+Let op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan.</textarea>
+<textarea class="c-be g-d" readonly aria-label="Vraag voor je AI-assistent">Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in België.
+
+Zoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar België leveren. Geef per winkel:
+- de naam van de winkel en een directe link naar de productpagina;
+- de totaalprijs inclusief verzendkosten naar België;
+- of maat EU 39 volgens de winkel echt op voorraad is.
+
+Zet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in België (volgens de website van Nike: € 160).
+
+Neem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.
+
+Let op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan.</textarea>
+<textarea class="c-de g-h" readonly aria-label="Vraag voor je AI-assistent">Ik wil de Nike Vomero 18 voor heren kopen, in maat EU 42, in Duitsland.
+
+Zoek webwinkels die deze schoen nu in maat EU 42 op voorraad hebben en naar Duitsland leveren. Geef per winkel:
+- de naam van de winkel en een directe link naar de productpagina;
+- de totaalprijs inclusief verzendkosten naar Duitsland;
+- of maat EU 42 volgens de winkel echt op voorraad is.
+
+Zet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Duitsland (volgens de website van Nike: € 160).
+
+Neem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.
+
+Let op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan.</textarea>
+<textarea class="c-de g-d" readonly aria-label="Vraag voor je AI-assistent">Ik wil de Nike Vomero 18 voor dames kopen, in maat EU 39, in Duitsland.
+
+Zoek webwinkels die deze schoen nu in maat EU 39 op voorraad hebben en naar Duitsland leveren. Geef per winkel:
+- de naam van de winkel en een directe link naar de productpagina;
+- de totaalprijs inclusief verzendkosten naar Duitsland;
+- of maat EU 39 volgens de winkel echt op voorraad is.
+
+Zet de winkels op volgorde van totaalprijs, de goedkoopste eerst. Noem ter vergelijking de adviesprijs van Nike in Duitsland (volgens de website van Nike: € 160).
+
+Neem alleen betrouwbare winkels op: de website van het merk, bekende winkels, of verkopers met een duidelijk adres, retourbeleid en goede reviews. Waarschuw me voor aanbiedingen die veel goedkoper zijn dan de adviesprijs, want daarachter zitten vaak nepwinkels.
+
+Let op dat het om de Vomero 18 gaat en niet om een andere versie of variant. Kun je de voorraad of de prijs niet controleren, zeg dat dan.</textarea>
+  </details>
+  <p class="leave">Je verlaat deze site. De vraag gaat alleen naar de assistent die je kiest; wij sturen niets door en verdienen er niets aan. Controleer prijs en voorraad altijd zelf bij de winkel: een AI-assistent kan zich vergissen.</p>
+</div>
+
+<!-- Maat (Drawer / Modal) -->
+<div popover id="x-size" class="layer" role="dialog" aria-labelledby="h-size">
+  <div class="lhead"><h2 id="h-size">Jouw maat</h2><button class="iconbtn" popovertarget="x-size" popovertargetaction="hide" aria-label="Sluiten"><svg class="ico24" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <p class="small c2">In de site: EU/US/UK kiezen (segmented control) en een raster van maten (44 × 44 px). Wordt onthouden in de browser en geldt ook voor de vraag aan je AI-assistent.</p>
+</div>
+
+<!-- Jargon (Drawer op mobiel, Modal vanaf 600 px). Tekst uit docs/design/jargon.md -->
+<div popover id="x-cush" class="layer" role="dialog" aria-labelledby="xh1"><div class="lhead"><h2 id="xh1">Demping</h2><button class="iconbtn" popovertarget="x-cush" popovertargetaction="hide" aria-label="Sluiten"><svg class="ico24" aria-hidden="true"><use href="#i-x"/></svg></button></div><p><b style="font-weight:500">Hoeveel bescherming de zool geeft tegen de klap van elke stap.</b></p><p class="small">Meer demping houdt je benen frisser op lange afstanden. Het is niet hetzelfde als zachtheid: een stevige schoen kan toch veel demping hebben.</p><p class="small c2">2 minimaal · 5 gemiddeld · 8 veel</p></div>
+<div popover id="x-resp" class="layer" role="dialog" aria-labelledby="xh2"><div class="lhead"><h2 id="xh2">Responsiviteit (energieteruggave)</h2><button class="iconbtn" popovertarget="x-resp" popovertargetaction="hide" aria-label="Sluiten"><svg class="ico24" aria-hidden="true"><use href="#i-x"/></svg></button></div><p><b style="font-weight:500">Hoeveel terugveer de schoen geeft, en of hij uitnodigt om te versnellen.</b></p><p class="small">Gebaseerd op hoe reviewers het lopen beschrijven, niet op labmetingen. Claims van het merk tellen niet mee.</p></div>
+<div popover id="x-drop" class="layer" role="dialog" aria-labelledby="xh3"><div class="lhead"><h2 id="xh3">Drop</h2><button class="iconbtn" popovertarget="x-drop" popovertargetaction="hide" aria-label="Sluiten"><svg class="ico24" aria-hidden="true"><use href="#i-x"/></svg></button></div><p><b style="font-weight:500">Hoogteverschil tussen hiel en voorvoet.</b></p><p class="small">Een hogere drop (8–12 mm) is gangbaar en ontlast de kuiten; een lagere drop (0–6 mm) vraagt meer van kuiten en achillespees. Wissel geleidelijk.</p></div>
+<div popover id="x-weight" class="layer" role="dialog" aria-labelledby="xh4"><div class="lhead"><h2 id="xh4">Gewicht per maat</h2><button class="iconbtn" popovertarget="x-weight" popovertargetaction="hide" aria-label="Sluiten"><svg class="ico24" aria-hidden="true"><use href="#i-x"/></svg></button></div><p><b style="font-weight:500">Gewicht van één schoen, geschat voor jouw maat.</b></p><p class="small">Merken geven het gewicht voor één maat. Andere maten schatten we op basis van de voetlengte (ongeveer 4% per EU-maat).</p></div>
+<div popover id="x-differ" class="layer" role="dialog" aria-labelledby="xh6"><div class="lhead"><h2 id="xh6">Reviewers verschillen</h2><button class="iconbtn" popovertarget="x-differ" popovertargetaction="hide" aria-label="Sluiten"><svg class="ico24" aria-hidden="true"><use href="#i-x"/></svg></button></div><p class="small">De bronnen zijn het hier duidelijk oneens. Hieronder zie je wie wat gaf; lees de reviews om te zien waarom.</p></div>
+
+<script>
+/* ALLEEN MOCK: simuleert de header die verbergt bij omlaag scrollen (< 1136 px) en terugkomt bij omhoog scrollen.
+   Zet data-nav="hidden" op <html>; CSS schuift de header weg en zet de sticky tabbalk op top: 0.
+   Op de site bouwt frontend dit (design-system §8.27). */
+(function(){
+  var h=document.documentElement,last=scrollY,wide=matchMedia('(min-width:1136px)');
+  addEventListener('scroll',function(){
+    var y=scrollY,d=y-last;
+    if(Math.abs(d)<8)return;
+    if(wide.matches||y<56||d<0||document.querySelector('.nav').contains(document.activeElement))h.removeAttribute('data-nav');
+    else h.setAttribute('data-nav','hidden');
+    last=y;
+  },{passive:true});
+  document.querySelector('.nav').addEventListener('focusin',function(){h.removeAttribute('data-nav')});
+})();
+</script>
 </body>
 </html>
