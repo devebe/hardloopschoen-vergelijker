@@ -46,6 +46,10 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | A5.2 | Trail | **De MVP kent geen trailschoenen.** Uitwerking PM: het veld ondergrond blijft in het datamodel (voor later); de startdata bevat alleen wegschoenen. Trail-varianten (A2.4) komen na de MVP. Open: hybride (road-to-trail) en de vermelding in de brief | dit log; datamodel-ADR |
 | A5.3 | Stabiliteit | **Geen filter**, maar een kenmerk (steuntype + stabiliteitsscore). Een stabiliteitsschoen scoort lager als alternatief voor een neutrale schoen, maar wordt niet uitgesloten | dit log; datamodel-ADR |
 | A5.4 | Hybride en brief | **Road-to-trail-schoenen vallen ook buiten de MVP.** Brief aangepast (MVP-scope, punt 7): "Alleen wegschoenen; trail- en road-to-trail-schoenen komen na de MVP" (akkoord PO) | `docs/PRODUCT_BRIEF.md`; datamodel-ADR |
+| A4.4 | Bronnenonderzoek (PR #15), PM-details | TRAIL Magazin valt af (alleen trail; MVP is alleen weg, A5.4). Lezerscores (bijv. de "user score" van Running Shoes Guru) worden niet gebruikt: de brief spreekt van reviewers. Open voor de PO: uitzondering voor hardloopmagazines, controle van bereikcijfers, toestemming vragen | dit log; PR #15 |
+| A6.1 | Likeness-gewichten v0 | **Akkoord als startpunt**: demping 15, zachtheid 10, responsiviteit 15, drop 10, gewicht 15, stack hiel 10, stabiliteit 10, gebruik (overlap) 10, plaat 5. Minimale dekking 70%; uitlegzin "{score}% gelijk: {overeenkomsten}, {verschillen}". Open: de PO mist energieteruggave | dit log; datamodel-ADR |
+| A6.2 | Buiten de berekening | **Afwikkeling en breedte voorvoet doen niet mee** in de likeness (wel in de vergelijkingstabel), net als zoolduurzaamheid, foam en upper | dit log; datamodel-ADR |
+| A6.3 | Kalibratie | **Geen subjectieve beoordeling door de PO.** De gewichten worden gekalibreerd op geaggregeerde data. Uitwerking (voorstel PM, ter bevestiging): de vergelijkingen die reviewers zelf maken ("lijkt sterk op", "zachter dan") | dit log; datamodel-ADR |
 
 ## Open agendapunten
 - **Toegang tot reviewers**: beslist in V9 (alleen geschreven reviews).
@@ -54,4 +58,5 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 - A3: **afgerond**.
 - A4: **afgerond**, behalve de startlijst (wacht op het bronnenonderzoek van backend) en het goedkeuren van de pilotscores (PR #13).
 - A5: **afgerond**.
-- A6 t/m A10: open.
+- A6: open: energieteruggave en de bevestiging van de kalibratiebron.
+- A7 t/m A10: open.
