@@ -30,9 +30,11 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | A2.7 | Voorganger en top 3 | **De voorganger valt uit de 3 meest gelijkende schoenen.** Hij krijgt alleen de aparte vergelijking (A2.2) | dit log; datamodel-ADR |
 | A2.8 | Brief: beschikbaarheid | Brief aangepast: "per model per land" → **"per versie per land"** (akkoord PO) | `docs/PRODUCT_BRIEF.md` |
 | A2.9 | Voorganger-tabel in de MVP | **Optie B**: een tabel "wat is nieuw" met alleen objectieve specs (stack, drop, gewicht, foam, plaat), alleen als de voorganger in de database staat. Reviewer-scores van de voorganger volgen na de MVP. Brief aangepast (detailpagina) | `docs/PRODUCT_BRIEF.md`; datamodel-ADR; UX-spec detailpagina |
+| A3.1 | Subjectieve kenmerken en schaal (O8) | **7 kenmerken**: demping, responsiviteit, zachtheid (nieuw, los van demping), stabiliteit (gevoel) (was: steun), zoolduurzaamheid (alleen met bewijs uit ervaring of meting; een verwachting wordt pro/con), breedte voorvoet (nieuw), afwikkeling (nieuw). **Schaal 1–10, gehele getallen, als bereik**; per bron max. 3 punten breed. Alleen pro/con: grip, ademend vermogen, tongdikte, hielslip, gewichtsbeleving, prijs-kwaliteit | dit log; datamodel-ADR; rubric v1 |
 
 ## Open agendapunten
 - **Nieuw: toegang tot reviewers.** Toestemming vragen aan reviewers (welke, wie stuurt het bericht)? Voorstel: bespreken bij A4.
 
 - A2: **afgerond**.
-- A3 t/m A10: open.
+- A3: deel 2 (objectieve kenmerken, O3) en deel 3 (samenvattingscijfers, O9) open.
+- A4 t/m A10: open.
