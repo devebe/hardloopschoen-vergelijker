@@ -14,12 +14,11 @@ Repo ingericht; de datamodel-sessie loopt (voorstart en pilot gedaan, agendapunt
 - **PR #3, repo-inrichting** (Spec Kit 1.4.5, constitution v1.0.1, templates, `docs/ops.md`): **QA goedgekeurd**, klaar om te mergen. Sluit #4 en #5.
 - **PR #12, ADR-0003 + besluitenlog voorstart**: klaar om te mergen.
 - **PR #13, pilot Vomero 18**: voorgestelde scores (2 reviewers) en een inventaris van datapunten. Input voor A3, A4 en A6. Niet mergen vóór de sessie; de PO keurt de scores goed.
-- **PR #12, ADR-0003 (geaccepteerd) + besluitenlog**: klaar om te mergen.
-- **PR #13, pilot Nike Vomero 18**: scores staan op "voorgesteld" en wachten op goedkeuring per score door de PO. Bevat ook de inventaris van datapunten (input A3).
 - **PR #9, conceptdatamodel** (`docs/data-model-concept.md`): de input voor de sessie. Niet mergen vóór de sessie; wordt na de sessie verwerkt in `docs/data-model.md` + ADR.
 
 ## Lopend
 - **Datamodel-sessie** (gestart 30 november via Remote Control, verder op 1 december). Besluiten V1–V8 staan in de besluitenlog (PR #12). Zie het [sessieplan](sessions/2026-12-datamodel-sessie.md). 21 open vragen (O1–O21 in PR #9), gebundeld naar de 10 agendapunten.
+
 ## Volgende stappen (vastgesteld door de product owner)
 1. **Datamodel vastleggen**: aparte sessie (backend + PM). Oplevering: `docs/data-model.md` + ADR. Inclusief een status per reviewer-score (voorgesteld / goedgekeurd), bewijs en bron (zie ADR-0001), en de verfijning van de likeness-gewichten.
 2. **Dagelijkse LLM-interpretatie-job uitwerken** (backend + DevOps + QA). Eisen in `docs/interpretation-job.md`; het ontwerp moet elke maatregel tegen een lek in tokenverbruik invullen. Oplevering: een ontwerp + ADR met budget, aanbieder, model en toegestane bronnen.
@@ -30,7 +29,6 @@ Repo ingericht; de datamodel-sessie loopt (voorstart en pilot gedaan, agendapunt
 | [0001](decisions/0001-reviewer-scores-mvp.md) | Reviewer-scores in de MVP: halfautomatisch via Claude Code | geaccepteerd |
 | [0002](decisions/0002-repo-inrichting-en-zichtbaarheid.md) | Repo-inrichting en zichtbaarheid (openbaar maken voor gratis branch protection) | geaccepteerd |
 | 0003 (PR #12) | YouTube-transcripts voor extractie van reviewer-scores (wijzigt ADR-0001) | geaccepteerd |
-| 0003 (PR #12) | YouTube-transcripts gebruiken voor extractie, één stem per reviewer | geaccepteerd |
 
 Detailbesluiten PM: alleen squash-merge; precies één `role:`-label per issue (de eigenaar).
 
@@ -51,7 +49,6 @@ Detailbesluiten PM: alleen squash-merge; precies één `role:`-label per issue (
 - **Datamodel-sessie 1 december**: de beslissingen O1–O21.
 
 ## Risico's en open vragen
-- **Reviewer-data schaars** (pilot): maar 2 bruikbare reviewers voor de Vomero 18. 4 grote reviewsites sluiten AI uit in robots.txt (opt-out) en YouTube gaf HTTP 429. Dit raakt het onderscheidend vermogen uit de brief (reviewer-bereiken). Opties bespreken bij A4: toestemming vragen aan reviewers, meer kleine reviewers, en de verwachting bijstellen (bereik bij n ≥ 2).
 - **Merken die bots blokkeren** (Adidas, New Balance, Asics, HOKA; On onzeker): automatisch scrapen kan voor de helft van de merken uit de brief mogelijk niet. Niet omzeilen. In de sessie beslissen (O4): handmatige invoer met bron-URL en beschikbaarheid via aanbieders.
 - **Scraper vanaf GitHub Actions** (datacenter-IP) wordt mogelijk vaker geblokkeerd dan de steekproef. Voorstel: een spike vóór de stack-ADR (O2).
 - **Licentie**: de repo is openbaar zonder licentie; keuze volgt later (geen MVP-blokker).
