@@ -3,7 +3,7 @@
 - **Vraag van de PO** (issue #25, PR #27): een font dicht bij **Univers** (Adrian Frutiger, 1957, neo-grotesk). Univers zelf is commercieel.
 - **Opsteller:** UX designer. **Gecontroleerd op:** 1 december 2026.
 - **Bekijken:** open `docs/design/mockups/fonts.html` in een browser. Per font zie je hetzelfde blok, licht en donker naast elkaar.
-- **Status:** voorstel. De keuze gaat via de PM naar de PO en wordt vastgelegd in ADR-0007.
+- **Status:** afgerond. **De PO koos Schibsted Grotesk** (1 december 2026, D21), vastgelegd in ADR-0007. Nagekomen controle: Schibsted Grotesk bevat ≈ (U+2248) en ↗ (U+2197) (bron: `sources/SchibstedGrotesk.glyphs` in de repo van Schibsted); ze worden aan de eigen latin-subset toegevoegd (design-system.md §4.1). Het complete variabele WOFF2 uit die repo is 70.444 bytes.
 
 ## Waarop we beoordelen
 

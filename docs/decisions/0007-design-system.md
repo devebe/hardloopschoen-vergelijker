@@ -1,7 +1,7 @@
 # ADR-0007: Design system: font en accentkleur
 
-- **Status:** voorgesteld
-- **Datum:** 2026-12-01 (font-opties herzien op 2026-12-01 na de vraag van de PO om een font dicht bij Univers, issue #25)
+- **Status:** geaccepteerd (akkoord product owner, 1 december 2026: font D21, accentkleur D23)
+- **Datum:** 2026-12-01 (font-opties herzien op 2026-12-01 na de vraag van de PO om een font dicht bij Univers, issue #25; fontkeuze verwerkt op 2026-12-01)
 - **Betrokken:** UX designer (opsteller), PM, frontend, QA, product owner
 
 ## Context
@@ -56,38 +56,37 @@ Contrast gemeten tegen `#FFFFFF` (licht) en `#121212` (donker).
 
 | | Optie | Licht | Donker | Contrast licht / donker | Voordelen | Nadelen |
 |---|---|---|---|---|---|---|
-| A | **Kobaltblauw** | `#1E5BD6` | `#6EA1FF` | 6,0:1 / 7,3:1 | Blauw is de sterkste conventie voor "klikbaar". Botst met geen enkele statuskleur. Rustig | Weinig onderscheidend; dicht bij Base Web |
+| A | **Kobaltblauw** | `#1E5BD6` → **`#255DCF`** (70% verzadiging, D23) | `#6EA1FF` → **`#84A7E9`** | 5,9:1 / 7,7:1 | Blauw is de sterkste conventie voor "klikbaar". Botst met geen enkele statuskleur. Rustig | Weinig onderscheidend; dicht bij Base Web |
 | B | Baanoranje | `#C2410C` | `#FF8A4C` | 5,2:1 / 8,0:1 | Onderscheidend en sportief (de kleur van de atletiekbaan) | Lijkt op waarschuwing of fout. Een oranje bereik leest als "let op" |
 | C | Indigo | `#5B3FD6` | `#A596FF` | 6,7:1 / 7,5:1 | Onderscheidend, botst niet met statuskleuren | Paars betekent op het web "bezochte link": minder duidelijk klikbaar |
 
 ## Beslissing
-**Advies van UX (ter keuze door de PO): Archivo en kobaltblauw (A).**
 
-**Font: Archivo.**
-- De PO vraagt een font dicht bij Univers. Archivo heeft de herkenbare kenmerken: horizontale afsnijdingen, rationele vormen, een ruime x-hoogte en een familie met breedtes.
-- Het is de enige kandidaat waarvoor een externe bron de koppeling met Univers legt (open-metric-fonts).
-- Het heeft `tnum`, ondersteunt Pools en Spaans, en past met 65,9 KiB in het budget.
-- Wij gebruiken alleen 400, 500 en 600. Daarin valt het stevigere karakter van de vette gewichten weinig op.
-- **Tweede keus: Geist.** Het rustigst en het lichtst (44,8 KiB), en Univers is expliciet als inspiratie genoemd. Kies Geist als rust en laadgewicht zwaarder wegen dan de gelijkenis met Univers.
-- **Inter valt terug van aanbeveling naar referentie.** Het lijkt minder op Univers en haalt met de standaardsubsets het lettertypebudget niet (130 KiB).
+**Font: Schibsted Grotesk** (keuze van de PO, 1 december 2026, D21). UX had Archivo geadviseerd; de PO koos uit de vijf alternatieven voor Schibsted Grotesk.
+- **Licentie:** OFL 1.1, zelf te hosten.
+- **Cijfers:** tabular figures (`tnum`) aanwezig, grote x-hoogte.
+- **Tekens:** NL, DE, ES en PL (latin + latin-ext). Het font bevat ook **≈ (U+2248)**, **↗ (U+2197)** en − (U+2212), gecontroleerd in de bron (`sources/SchibstedGrotesk.glyphs` in de repo van Schibsted). Schattingen blijven daarom `≈ 295 g`; "ca." is niet nodig.
+- **Gewicht:** latin + latin-ext ca. 66 KiB (45,7 + 20,4 KiB), binnen ADR-0006 (≤ 2 bestanden, ≤ 100 KB).
+- **Gewichten:** 400 (tekst), 500 (labels, tabelcijfers), 600 (koppen, kerncijfers) en 700 alleen voor de H1. De vette gewichten (vanaf 700) hebben wigvormige binnenvormen met veel karakter; die bewaren we voor de naam van de schoen. De `wght`-as wordt beperkt tot 400–700.
 
-**Accent: kobaltblauw (A).**
+**Accent: kobaltblauw (A) met 70% verzadiging** (keuze van de PO, D23): licht `#255DCF`, donker `#84A7E9`.
 - Het accent heeft een functie: het markeert wat je kunt bedienen (links, focus, selectie) en toont waarden (de bereikbalk).
 - Blauw doet dat zonder uitleg en is niet te verwarren met groen ("op voorraad") of een waarschuwing.
 - Het karakter komt uit de typografie en de rust, niet uit kleur.
 
 ## Gevolgen
 - **Frontend:**
-  - Host het gekozen font zelf als variabel WOFF2, alleen de as `wght`, alleen rechtop. Gebruik 2 bestanden:
+  - Host Schibsted Grotesk zelf als variabel WOFF2, alleen de as `wght` (beperkt tot 400–700), alleen rechtop. Gebruik 2 bestanden:
     - **latin**: altijd, met preload;
     - **latin-ext**: via `unicode-range`, alleen geladen als de pagina zulke tekens bevat, zoals Poolse citaten.
-  - Maak de subsets zelf, bijvoorbeeld met `pyftsubset`. Voeg aan latin de tekens **≈ (U+2248)** en − (U+2212) toe, want de standaard Google-subset bevat ≈ niet. Behoud `tnum`, `lnum`, `case`, `kern`, `liga` en `calt`.
-  - Gebruik `font-display: swap` met een fallback op basis van Arial, met maten aangepast aan het gekozen font.
+  - Maak de subsets zelf, bijvoorbeeld met `fonttools varLib.instancer` en `pyftsubset`. Voeg aan latin **≈ (U+2248)** en **↗ (U+2197)** toe, want de standaard Google-subset bevat ze niet. Behoud `tnum`, `lnum`, `case`, `kern`, `liga` en `calt` (voor zover aanwezig). De exacte `unicode-range` staat in `docs/design/design-system.md` §4.1.
+  - Eenvoudiger alternatief binnen het budget: het complete variabele WOFF2 uit de repo van Schibsted (ca. 69 KiB, één bestand).
+  - Gebruik `font-display: swap` met een fallback "Schibsted Grotesk Fallback" op basis van Arial; frontend berekent de metrische overrides uit het gebouwde bestand.
   - Lever de tokens als CSS custom properties, met licht en donker via `prefers-color-scheme`.
   - Geen font- of CSS-CDN.
 - **UX:**
-  - Controleer na de keuze of het font ≈ bevat. Zo niet, dan wordt het label "ca. 295 g".
-  - Werk in `tokens.json` alleen `font.family` bij, en in `design-system.md` de fontsectie.
+  - ≈ is gecontroleerd: het zit in het font. Het label blijft `≈ 295 g`.
+  - `tokens.json` (`font.family`, `font.weight`, `headingXL` 700) en de fontsectie van `design-system.md` zijn bijgewerkt.
 - **QA:**
   - Meet het contrast in beide thema's (axe en Lighthouse).
   - Bewaak het lettertypebudget (≤ 2 bestanden, ≤ 100 KB) in Lighthouse CI.
@@ -98,7 +97,10 @@ Contrast gemeten tegen `#FFFFFF` (licht) en `#121212` (donker).
   - de breedte-as in de MVP (past niet in het budget, behalve bij Instrument Sans);
   - een tweede accentkleur;
   - kleur als enige drager van betekenis.
-- **Kiest de PO een ander font of een andere accentkleur:** alleen `font.family` en `color.*.accent` in `tokens.json` veranderen. De rest van het systeem blijft gelijk.
+- **Kiest de PO een andere accentkleur:** alleen `color.*.accent` en `color.*.dataviz.fill` in `tokens.json` veranderen, plus de contrasttabel in `design-system.md` §3.3. De rest van het systeem blijft gelijk.
+
+## Accentkleur (besloten)
+- **Kobaltblauw met 70% verzadiging** (D23): licht `#255DCF` (5,9:1 op wit), donker `#84A7E9` (7,7:1 op `#121212`). Beide WCAG 2.2 AA.
 
 ## Bronnen (gecontroleerd op 1 december 2026)
 - Overzicht en alle bron-URL's per font: `docs/design/fonts/vergelijking.md`
@@ -107,3 +109,6 @@ Contrast gemeten tegen `#FFFFFF` (licht) en `#121212` (donker).
 - Features en talen: `https://fontsource.org/fonts/<font>/about`
 - Univers als inspiratie voor Geist: https://github.com/vercel/geist-font
 - Archivo als basis voor een Univers-vervanger: https://github.com/open-metric-fonts/open-metric-fonts
+- Schibsted Grotesk, tekenset (≈ = `approxequal`, unicode 8776): https://github.com/schibsted/schibsted-grotesk/blob/main/sources/SchibstedGrotesk.glyphs
+- Schibsted Grotesk, compleet variabel WOFF2 (70.444 bytes): https://github.com/schibsted/schibsted-grotesk/tree/main/fonts/variable
+- Subsetbereiken: https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5.3.0/index.css

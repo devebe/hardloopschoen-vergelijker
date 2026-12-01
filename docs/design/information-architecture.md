@@ -1,8 +1,8 @@
 # Informatiearchitectuur
 
-_UX, 1 december 2026. Status: **voorgesteld**. Issue #25._
+_UX, 1 december 2026 (bijgewerkt na D19, D21 en D22). Status: **voorgesteld**. Issue #25._
 
-Gerelateerd: [design system](design-system.md), [detailpagina](screens/detail.md), [jargon](jargon.md). Bronnen: brief (MVP-scope), besluitenlog (A2.6, A7, A8, A10), data-model §6 en §11.
+Gerelateerd: [design system](design-system.md), [detailpagina](screens/detail.md), [jargon](jargon.md). Bronnen: brief (MVP-scope), besluitenlog (A2.6, A7, A8, A10, D19, D22), data-model §6 en §11.
 
 ---
 
@@ -25,7 +25,7 @@ Geen merkpagina's, categorieën, filters of ranglijsten in de MVP (niet in de br
 /{lang}/{zoeken}?q=     Zoekresultaten (werkt ook zonder JS)
 /{lang}/{schoenen}/{slug}     Detail
 /{lang}/{vergelijk}/{slug}    Vergelijking: deze schoen + top 3 (+ mijn schoen)
-/{lang}/{over}          Hoe we werken (voorstel, zie open punt)
+/{lang}/{over}          Hoe we werken (D25)
 404 per taal
 ```
 
@@ -45,7 +45,7 @@ Regels:
 - **Slug is in beide talen gelijk** en komt uit het datamodel (`shoe_version.slug`, bijv. `nike-vomero-18`). Het pad-segment is vertaald, zodat de URL in de taal van de pagina leest.
 - **Taal wisselen** behoudt de pagina: `/nl/schoenen/x` ↔ `/en/shoes/x`, inclusief query.
 - Elke pagina heeft `<link rel="alternate" hreflang="nl|en|x-default">` en een canonical URL.
-- **Land staat niet in de URL.** Het land bepaalt alleen welke winkels en adviesprijs je ziet; alle drie landen (NL, BE, DE) staan in de HTML van de detailpagina. Zo blijft één vooraf gerenderde pagina per taal genoeg.
+- **Land staat niet in de URL.** Het land bepaalt alleen de beschikbaarheid bij de merkwebsite, de adviesprijs en het land in de AI-vraag (D19); alle drie landen (NL, BE, DE) staan in de HTML van de detailpagina. Zo blijft één vooraf gerenderde pagina per taal genoeg.
 - **Maat en heren/dames staan niet in de URL**; het zijn voorkeuren in de browser. Uitzondering voor delen: `?gender=dames` mag (optioneel) de toggle vooraf zetten.
 - Vergelijking met een eigen schoen is deelbaar via `?mine={slug}`; anders komt de eigen schoen uit localStorage.
 - Gearchiveerde schoenen houden hun URL. Een verwijderde of onbekende slug geeft een 404 met een zoekveld.
@@ -56,17 +56,19 @@ Regels:
 **Header** (56 px, sticky op mobiel):
 ```
 ┌───────────────────────────────────────────┐
-│ Schoenvergelijker          [🔍]  [NL ▾]   │
+│ Comparun          [🔍]  [NL ▾]   │
 └───────────────────────────────────────────┘
 ```
 - Woordmerk links (tekst, link naar start). De werknaam is een open punt.
 - Zoekknop opent het zoekveld bovenin (overlay op mobiel, inline op desktop). Op de startpagina staat het zoekveld al in beeld, dus geen zoekknop.
-- Taalkeuze rechts: EN/NL (44 px). Land staat in de beschikbaarheidssectie (en in de footer), omdat het alleen daar iets verandert.
+- Taalkeuze rechts: EN/NL (44 px). Land staat bij de beschikbaarheidsregel ("Kopen in", en in de footer), omdat het alleen daar iets verandert.
 - Geen hamburgermenu: er is niets om in te verstoppen.
 
-**Footer**: taal, land, "Hoe we werken", bronnen en datum van de laatste data-update, licentie/credits (Inter OFL).
+**Footer**: taal, land, "Hoe we werken" (D25), bronnen en datum van de laatste data-update, licentie/credits (Schibsted Grotesk, OFL).
 
-**Binnen de detailpagina**: sticky sectienavigatie (Overzicht · Winkels · Reviews · Alternatieven · Specs), zie de schermspec.
+**Binnen de detailpagina**: sticky sectienavigatie op mobiel (Overzicht · Reviews · Alternatieven · Nieuw · Specs), zie de schermspec. Er is geen winkelsectie meer (D19): beschikbaarheid staat in het Overzicht.
+
+**Uitgaande links**: naar de merkwebsite (productpagina), naar reviews en video's, en naar AI-assistenten via de AI-prijszoeker. Allemaal zonder affiliate- of trackingparameters, in hetzelfde tabblad, gemarkeerd met ↗.
 
 ## 5. Zoekflow
 
@@ -111,24 +113,24 @@ Vergelijking  ──► "Voeg mijn schoen toe" ──► sheet met zoekveld
 
 **Taal**: volgt de URL. Eerste bezoek aan `/` → `Accept-Language`. De keuze in de header wordt onthouden.
 
-**Land** (bepaalt winkels en adviesprijs): NL, BE of DE (A7.1).
-- Volgorde om het land te bepalen: (1) eerder gekozen land (localStorage); (2) gedetecteerd land, als de hosting dat geeft (bijv. een geo-header van de edge; volgt uit ADR-0006); (3) afgeleid uit de taal: `/nl/` → NL, `/en/` → NL als neutrale standaard.
-- Het gekozen land staat altijd zichtbaar boven de winkellijst ("Land: NL | BE | DE"), dus een verkeerde gok is direct te zien en te herstellen.
+**Land** (bepaalt de beschikbaarheid bij het merk, de adviesprijs en het land in de AI-vraag): NL, BE of DE (A7.1).
+- Volgorde om het land te bepalen: (1) eerder gekozen land (localStorage); (2) gedetecteerd land, als de hosting dat geeft (bijv. een geo-header van de edge; volgt uit ADR-0006); (3) afgeleid uit de taal: `/nl/` → NL, `/en/` → **NL** (besloten, D22).
+- Het gekozen land staat altijd zichtbaar in de beschikbaarheidsregel ("Kopen in NL | BE | DE"), dus een verkeerde gok is direct te zien en te herstellen.
 
 **Suggestiebanner** (brief, MVP-punt 5), bovenaan, eenmalig, sluitbaar:
 | Situatie | Tekst NL | Tekst EN |
 |---|---|---|
 | Op `/en/`, gedetecteerd NL of BE | – (banner is Engels) | "We see you're in the Netherlands. Switch to Dutch? [Nederlands] [Stay in English]" |
-| Op `/nl/`, gedetecteerd DE | "We zien dat je in Duitsland bent. Winkels voor Duitsland tonen? [Ja, DE] [Nee]" | – |
-| Op `/en/`, gedetecteerd DE, land staat op NL | – | "We see you're in Germany. Show German shops? [Yes, DE] [No]" |
+| Op `/nl/`, gedetecteerd DE | "We zien dat je in Duitsland bent. Beschikbaarheid en prijzen voor Duitsland tonen? [Ja, DE] [Nee]" | – |
+| Op `/en/`, gedetecteerd DE, land staat op NL | – | "We see you're in Germany. Show availability and prices for Germany? [Yes, DE] [No]" |
 | Gedetecteerd land buiten NL/BE/DE | Geen banner | Geen banner |
 - In de bannertekst voor taal noemen we het land in de taal van de pagina en de knop in de doeltaal ("Nederlands").
 - Na een keuze of sluiten: niet opnieuw tonen (localStorage).
 - Geen land gedetecteerd: geen banner.
-- Er is geen Duitse UI; Duitsland krijgt Engels of Nederlands met Duitse winkels.
+- Er is geen Duitse UI; Duitsland krijgt Engels of Nederlands met de beschikbaarheid en adviesprijs voor Duitsland.
 
-## 8. Open punten (voor de PO, via de PM)
-1. **Werknaam/woordmerk** van de site: ontbreekt in de brief.
-2. **"Hoe we werken"-pagina** (`/nl/over`): niet in de MVP-scope van de brief, maar helpt de bereiken, bronnen en schattingen uit te leggen (transparantie, A9.3). Voorstel: één statische pagina. Zonder akkoord vervalt hij en blijft de uitleg in de jargon-popovers.
-3. **Landdetectie** hangt af van de hosting (ADR-0006). Zonder geo-header: geen banner, land volgt de taal.
-4. **Standaardland voor `/en/`**: NL als neutrale standaard is een aanname.
+## 8. Besloten
+- **Naam**: Comparun (D24).
+- **"Hoe we werken"-pagina** (`/en/about`, `/nl/over`): in de MVP (D25). Inhoud: herkomst van de data, hoe reviewer-scores tot stand komen (AI + goedkeuring door een mens), toestemming en opt-outs, geen affiliatelinks, de AI-prijszoeker.
+- **Landdetectie**: volgens ADR-0006 zonder serverfuncties en zonder IP: uit de tijdzone en de browsertaal. Geen land gedetecteerd: geen banner, land volgt de taal.
+- Standaardland voor `/en/` is NL (D22).

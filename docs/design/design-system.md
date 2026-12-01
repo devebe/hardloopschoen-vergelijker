@@ -1,6 +1,6 @@
 # Design system
 
-_UX, 1 december 2026. Status: **voorgesteld** (font en accentkleur: [ADR-0007](../decisions/0007-design-system.md)). Tokens: [`tokens.json`](tokens.json). Issue #25._
+_UX, 1 december 2026 (bijgewerkt na D19, D21 en D22). Status: **voorgesteld**. Font: Schibsted Grotesk (keuze PO, D21). Accentkleur: voorstel, nog niet bevestigd ([ADR-0007](../decisions/0007-design-system.md)). Tokens: [`tokens.json`](tokens.json). Issue #25._
 
 Gerelateerd: [informatiearchitectuur](information-architecture.md), [schermspec detailpagina](screens/detail.md), [jargonteksten](jargon.md), [HTML-mock](mockups/detail.html).
 
@@ -36,12 +36,12 @@ Referentie: **Base Web** (Uber). We nemen de grid, de spacing-schaal, de typogra
 | content.tertiary | `#6B6B6B` | `#8F8F8F` | Bronlabels, tijdstempels (min. 12 px) |
 | border.subtle | `#E2E2E2` | `#2E2E2E` | Scheidingslijnen (decoratief) |
 | border.control | `#8F8F8F` | `#757575` | Randen van bedieningselementen |
-| accent.default | `#1E5BD6` | `#6EA1FF` | Links, focus, selectie, bereikbalk |
-| positive | `#0E7A3A` | `#4CC27A` | "Op voorraad" |
+| accent.default | `#255DCF` | `#84A7E9` | Links, focus, selectie, bereikbalk |
+| positive | `#0E7A3A` | `#4CC27A` | "Op voorraad" (beschikbaarheidsregel) |
 | warning | `#8A5300` | `#F0B429` | "Nu niet op voorraad", "onbekend" |
 | negative | `#C1121F` | `#FF7A70` | Fouten |
 
-Accentkleur: **kobaltblauw**, aanbevolen in ADR-0007 (alternatieven daar).
+Accentkleur: **kobaltblauw**, voorgesteld in ADR-0007 (alternatieven daar). **Nog niet bevestigd door de PO**; bij een andere keuze veranderen alleen `color.*.accent` en `color.*.dataviz.fill`.
 
 ### 3.2 Regels
 - **Kleur is nooit de enige drager** (WCAG 1.4.1). Status heeft altijd tekst ("Op voorraad"); de bereikbalk staat altijd naast het cijfer.
@@ -68,11 +68,27 @@ QA meet dit na in de gebouwde pagina (axe of Lighthouse) in beide thema's.
 
 ## 4. Typografie
 
-**Font: Inter** (aanbevolen in ADR-0007), zelf gehost, variabel (gewicht 400–700), WOFF2.
+**Font: Schibsted Grotesk** (Bakken & Bæck voor Schibsted; keuze van de PO, D21, ADR-0007). OFL 1.1, zelf gehost, variabel, WOFF2.
+
+Waarom het werkt voor deze site:
+- **Cijfers**: heeft tabular figures (`tnum`; de bron bevat aparte `.tf`-glyphs), grote x-hoogte en duidelijke, open cijfers. Kolommen staan recht en een waarde springt niet bij de heren/dames-toggle.
+- **Tekens**: latin en latin-ext dekken NL, DE, ES en PL. De bronbestanden bevatten ook **≈ (U+2248)**, **↗ (U+2197)**, ↓ (U+2193) en **− (U+2212)**: we kunnen `≈ 295 g` en de externe-linkpijl in het eigen font zetten (zie §4.1; gecontroleerd in `sources/SchibstedGrotesk.glyphs`: `glyphname = approxequal; unicode = 8776;`).
+- **Gewicht**: latin + latin-ext samen ca. 66 KiB (fontvergelijking), binnen ADR-0006 (≤ 2 bestanden, ≤ 100 KB).
+- **Karakter**: gebaseerd op Noord-Europese krantengrotesken. In 400–500 rustig en neutraal; vanaf 700 krijgen de binnenvormen een wigvorm met veel eigen karakter.
+
+**Gewichten** (bewuste keuze, passend bij Schibsted):
+| Gewicht | Gebruik |
+|---|---|
+| 400 | Lopende tekst, toelichting, captions, eenheden |
+| 500 | Labels, knoppen, kenmerknamen, cijfers in tabellen (`dataM`) |
+| 600 | Sectiekoppen (H2, H3) en kerncijfers (`dataXL`) |
+| 700 | **Alleen de H1** (naam van de schoen, één keer per pagina). Daar mag het karakter van het font zichtbaar zijn |
+
+Geen 800/900. De kerncijfers staan bewust op 600 en niet op 700: in 700 trekt de lettervorm de aandacht in plaats van het getal. Frontend beperkt de `wght`-as tot **400–700** bij het subsetten (scheelt bestandsgrootte).
 
 | Token | Mobiel | Desktop (≥ 1136) | Gewicht | Gebruik |
 |---|---|---|---|---|
-| headingXL | 28/36 | 36/44 | 600 | H1, naam van de schoen |
+| headingXL | 28/36 | 36/44 | 700 | H1, naam van de schoen |
 | headingL | 20/28 | 24/32 | 600 | H2, sectiekop |
 | headingM | 16/24 | 16/24 | 600 | H3 |
 | body | 16/24 | 16/24 | 400 | Lopende tekst. Nooit kleiner op mobiel |
@@ -91,12 +107,29 @@ Regels:
 - Geen hoofdletters als stijl (geen `text-transform: uppercase`); ze lezen slechter en zijn in NL ongebruikelijk.
 
 ### 4.1 Laden van het font
-- Zelf hosten op het eigen domein; **geen** Google Fonts of andere externe CDN (AVG, extra verbinding).
-- Twee subsets via `unicode-range`: **latin** (incl. Latin-1: NL, DE, ES, FR) en **latin-ext** (o.a. Pools: ą ę ł ń ś ź ż). De browser laadt latin-ext alleen op een pagina met zulke tekens (bijv. een citaat van Bieganie.pl).
-- Alleen de latin-subset `preload`en. `font-display: swap`.
-- Een metrisch aangepaste fallback (`@font-face { font-family: "Inter Fallback"; src: local("Arial"); size-adjust / ascent-override … }`) om layoutverschuiving (CLS) te beperken. Frontend berekent de waarden.
-- Subsetten met behoud van de OpenType-features `tnum`, `kern`, `liga`, `calt` en `case`.
-- Doel: **≤ 60 KB** voor de latin-subset (variabel, 400–700). Frontend meet de echte grootte; zit het erboven, dan eerst de `opsz`-as weglaten of terugvallen op twee statische gewichten (400 en 600).
+- Zelf hosten op het eigen domein; **geen** Google Fonts of andere externe CDN (AVG, extra verbinding). Het OFL-licentiebestand (`OFL.txt` uit de repo van Schibsted) komt naast de fontbestanden.
+- **Twee bestanden** (ADR-0006: ≤ 2 bestanden, samen ≤ 100 KB), beide variabel, alleen rechtop, `wght` beperkt tot 400–700:
+  1. **latin (eigen subset)**, altijd geladen en ge-`preload`. Bereik: de standaard Google-latin-subset **plus ≈ en ↗**:
+     ```
+     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+       U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+       U+2191, U+2193, U+2197, U+2212, U+2215, U+2248, U+FEFF, U+FFFD;
+     ```
+     Toegevoegd t.o.v. de standaardsubset: **U+2248 (≈)** voor schattingen en **U+2197 (↗)** voor externe links. − (U+2212) en ↓ (U+2193) zaten er al in.
+  2. **latin-ext**, alleen geladen als een pagina zulke tekens bevat (bijv. een Pools citaat van Bieganie.pl: ą ć ę ł ń ś ź ż):
+     ```
+     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+       U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+       U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+       U+A720-A7FF;
+     ```
+     (Bereik overgenomen uit `@fontsource-variable/schibsted-grotesk@5.3.0/index.css`.)
+- Bron voor het subsetten: het variabele font uit de repo van Schibsted (`fonts/variable/SchibstedGrotesk[wght].ttf`) of de Google Fonts-build. Bijvoorbeeld `fonttools varLib.instancer` (as `wght=400:700`) en daarna `pyftsubset` met `--unicodes=` zoals hierboven, `--flavor=woff2` en `--layout-features=kern,liga,calt,tnum,lnum,case` (wat het font heeft).
+- `font-display: swap`.
+- **Fallback zonder CLS**: `@font-face { font-family: "Schibsted Grotesk Fallback"; src: local("Arial"); size-adjust: …; ascent-override: …; descent-override: …; line-gap-override: …; }`. Frontend berekent de waarden uit het gebouwde fontbestand (bijv. met `fontaine` of `@capsizecss`); UX levert geen geschatte getallen.
+- **Budget**: latin + latin-ext samen ca. **66 KiB** met de volledige `wght`-as (45,7 + 20,4 KiB, fontvergelijking); met 400–700 en twee extra tekens naar verwachting iets minder. Frontend meet de echte grootte; QA bewaakt ≤ 100 KB in Lighthouse CI.
+- **Eenvoudiger alternatief** als het subsetten tegenvalt: het complete variabele WOFF2 uit de repo van Schibsted (`SchibstedGrotesk[wght].woff2`, 70.444 bytes, ca. 69 KiB, gecontroleerd op 1 december 2026). Eén bestand, alle tekens, binnen het budget; nadeel: elke pagina laadt ca. 23 KiB meer dan alleen de latin-subset.
+- **Iconen zijn geen tekens.** ▾ (chevron) en ✕ (sluiten) staan niet in het font; die worden inline SVG (16/20 px, `currentColor`). ↗ en ↓ mogen als teken, omdat ze in het font zitten.
 
 ## 5. Spacing, grid en vormen
 
@@ -148,7 +181,7 @@ Demping  (?)
 - **Balk**: 10 segmenten van gelijke breedte, 4 px hoog, track `dataviz.track`, vulling `dataviz.fill`. Decoratief (`aria-hidden`).
 - **Bronlabel** eronder (§8.2): "3 bronnen" of "gebaseerd op 1 bron".
 - **Geen oordeel**: "–" plus "Nog geen oordeel". Geen lege balk.
-- **Bronnen verschillen**: zie open punt in de schermspec (D10, tegenspraak). Voorstel: de regel "Reviewers verschillen" onder het bronlabel als er een markering `tegenspraak` of `uitschieter` is.
+- **Reviewers verschillen** (besloten, D22): bij een markering `tegenspraak` of `uitschieter` (D10) staat onder het bronlabel de regel "Reviewers verschillen" (EN "Reviewers disagree"), `caption`, content.secondary, met een uitlegknop (jargon). De bronnen zijn altijd te zien via de bronverdeling (§8.3). Geen kleur, geen icoon: de tekst is de markering.
 - Tikken op het bronlabel opent de **bronverdeling** (§8.3).
 
 ### 8.2 Bronlabel (`SourceLabel`)
@@ -238,25 +271,28 @@ Lees review ↗
 - `<blockquote cite="…">` met `<figcaption>`.
 - Video-link alleen als er een video is (`related_video_url`).
 
-### 8.10 Beschikbaarheidslijst (`AvailabilityList`)
-Doel: "Kan ik hem kopen, en waar?" (brief: prioriteit; A8).
+### 8.10 Beschikbaarheidsregel (`AvailabilityStatus`)
+Doel: "Kan ik hem kopen?" in één oogopslag (brief: prioriteit; D19). **Vervangt de winkellijst** (`AvailabilityList`): in de MVP controleren we alleen de merkwebsite.
 ```
-Land   [ NL | BE | DE ]
-Op voorraad bij 4 van 5 winkels · Adviesprijs € 160
-──────────────────────────────────────────────
-Nike (merkwebsite)            Op voorraad   ↗
-Zalando                       Op voorraad   ↗
-Runnersworld                  Op voorraad   ↗
-Intersport                    Op voorraad   ↗
-Sport 2000                    Niet op voorraad
-──────────────────────────────────────────────
-Gecontroleerd: vandaag 06:12 · Heren
+Kopen in   [■ NL | BE | DE ]                    ← segmented, 44 px
+● Op voorraad bij Nike ↗                         ← label 16/24 500, link
+Heren · Adviesprijs € 160                        ← bodyS, content.secondary
+Gecontroleerd op 1 dec. 2026                     ← caption, content.tertiary
 ```
-- Merkwebsite altijd eerst, met "(merkwebsite)". Daarna de aanbieders in vaste volgorde (geen sortering op prijs; we tonen geen winkelprijzen).
-- Elke rij is één link (hele rij tikbaar, ≥ 48 px hoog) naar de productpagina van die winkel, `rel="noopener"`, geen affiliate-parameters (A8.2).
-- Status als tekst: "Op voorraad" (positive), "Niet op voorraad" (content.tertiary). Winkels zonder voorraad blijven zichtbaar maar onderaan, zonder link-accent.
-- De lijst volgt de heren/dames-keuze (A2.6); de regel onderaan noemt welke.
-- Landkeuze: segmented control NL/BE/DE (§8.5). Alle drie landen staan in de HTML.
+- **Land**: segmented control NL/BE/DE (§8.5) met het veldlabel "Kopen in" (EN "Buying in"). Bepaalt de status, de adviesprijs en het land in de AI-vraag (§8.20). Alle 3 × 2 combinaties (land × heren/dames) staan in de HTML; CSS toont de juiste.
+- **Statusregel**: punt van 8 px (`aria-hidden`) + tekst. De tekst is altijd de drager (WCAG 1.4.1).
+  | Status (per land × gender) | NL | EN | Kleur punt |
+  |---|---|---|---|
+  | Op voorraad | Op voorraad bij Nike ↗ | In stock at Nike ↗ | positive |
+  | Nu niet op voorraad (A8.3) | Nu niet op voorraad bij Nike ↗ | Currently out of stock at Nike ↗ | warning |
+  | Merk verkoopt niet in dit land | Niet op de website van Nike voor BE | Not on Nike's website for Belgium | content.tertiary |
+  | Onbekend (laatste controle > 48 uur) | Beschikbaarheid onbekend · laatste controle 3 dagen geleden | Availability unknown · last checked 3 days ago | warning |
+  | Niet meer verkrijgbaar | Geen regel; de `StatusNotice` (§8.11) vervangt het hele blok | idem | – |
+- **Link** "bij Nike ↗" gaat naar de productpagina van het merk voor dat land en die gender (`rel="noopener"`, geen affiliate-parameters, hetzelfde tabblad). Tikvlak ≥ 44 px hoog. Toegankelijke naam: "Op voorraad bij Nike in Nederland, heren (opent externe site)".
+- **Tweede regel**: de gekozen gender en de adviesprijs (volgt de toggle als de prijs per gender verschilt, D22). Geen prijs bekend: alleen de gender.
+- **Gecontroleerd op {datum}** (EN "Checked on {date}"): datum van de laatste geslaagde controle van de merkwebsite, in de paginataal. Vandaag of gisteren mag als woord ("vandaag", "gisteren").
+- Bij "Nu niet op voorraad" een extra zin in `bodyS`: "Andere winkels kunnen hem nog hebben." (EN "Other shops may still have it."), direct boven de AI-knop.
+- Direct onder het blok: de AI-knop (§8.20), behalve bij "niet meer verkrijgbaar".
 
 ### 8.11 Statusbanner (`StatusNotice`)
 Voor "niet meer verkrijgbaar" en de taal- en landsuggestie.
@@ -291,7 +327,7 @@ Voor "niet meer verkrijgbaar" en de taal- en landsuggestie.
 - Suggestierij: thumb 40 px, naam, merk; gearchiveerd met "Niet meer verkrijgbaar" in caption.
 
 ### 8.16 Sectienavigatie (`SectionNav`)
-- Sticky onder de header, 44 px, horizontaal scrollend: Overzicht · Winkels · Reviews · Alternatieven · Specs. Ankers, geen JavaScript.
+- Sticky onder de header, 44 px, horizontaal scrollend: Overzicht · Reviews · Alternatieven · Nieuw (alleen met voorganger) · Specs. Ankers, geen JavaScript. (Geen "Winkels" meer: beschikbaarheid staat in het Overzicht, D19.)
 - Geselecteerd item (optioneel, met JS) onderstreept 2 px in content.primary.
 
 ### 8.17 Uitklapper (`Disclosure`)
@@ -305,8 +341,46 @@ Voor "niet meer verkrijgbaar" en de taal- en landsuggestie.
 | Variant | Stijl | Gebruik |
 |---|---|---|
 | Primair | `background.inverse`, `content.inverse`, radius 8, hoogte 48 | Hooguit één per scherm (bijv. "Zoek") |
-| Secundair | `background.secondary`, content.primary | "Vergelijk in tabel" |
+| Secundair | `background.secondary`, content.primary | "Vergelijk in tabel", "Vind de beste prijs met je AI-assistent" |
 | Tertiair / link | accentkleur, onderstreept | Links in tekst, "Lees review" |
+
+### 8.20 AI-prijszoeker (`AiPriceSearch`)
+Doel: "Waar koop ik hem het voordeligst?" zonder dat wij winkels scrapen (D19). De bezoeker krijgt een kant-en-klare vraag voor de AI-assistent van zijn keuze.
+
+Gesloten:
+```
+[ Vind de beste prijs met je AI-assistent   ⌄ ]      ← secundaire knop, 48 px, volle breedte
+```
+Open (`<details>` klapt in de pagina open; geen overlay):
+```
+Je vraagt naar: Vomero 18 · Heren · EU 42 ⌄ · NL      ← bodyS; maat is een knop (maatkiezer)
+──────────────────────────────────────────────
+ChatGPT                         Openen met vraag ↗    ← rij 48 px, hele rij is link
+Claude                          Openen met vraag ↗
+Perplexity                      Openen met vraag ↗
+──────────────────────────────────────────────
+Andere assistent?  [ Vraag kopiëren ]                 ← knop (JS); zonder JS: zie hieronder
+▸ Vraag bekijken                                      ← <details>: textarea readonly met de prompt
+──────────────────────────────────────────────
+Je verlaat deze site. De vraag gaat alleen naar de
+assistent die je kiest; wij sturen niets door en
+verdienen er niets aan. Controleer prijs en voorraad
+altijd zelf bij de winkel: een AI-assistent kan zich
+vergissen.                                            ← caption, content.secondary
+```
+- **Knoptekst**: NL "Vind de beste prijs met je AI-assistent", EN "Find the best price with your AI assistant". `<summary>` gestyled als secundaire knop met chevron (SVG), min. 48 px hoog.
+- **Velden in de vraag** (zichtbaar in de kopregel van het paneel, zodat de bezoeker weet wat hij deelt): schoen + versie, heren/dames, maat (EU), land. De maat komt uit de maatkiezer (§8.12); zonder keuze de standaardmaat (heren EU 42, dames EU 39, D22). Het land volgt "Kopen in" (§8.10), heren/dames de toggle.
+- **Assistenten**: alfabetisch, alleen de naam als tekst (geen logo's: neutraal, geen merkgebruik, geen extra bestanden). Per assistent een link met de vraag vooraf ingevuld:
+  | Assistent | URL-patroon | Status |
+  |---|---|---|
+  | ChatGPT | `https://chatgpt.com/?q={vraag}` | Wordt breed gebruikt; **te verifiëren door frontend** (vult in, verstuurt mogelijk direct) |
+  | Claude | `https://claude.ai/new?q={vraag}` | **Te verifiëren door frontend**: er zijn meldingen dat `?q=` sinds eind 2025 niet meer werkt. Werkt het niet, dan wordt de rij "Claude · Vraag kopiëren en openen ↗": kopieert de vraag (JS) en opent `https://claude.ai/new` |
+  | Perplexity | `https://www.perplexity.ai/search?q={vraag}` | **Te verifiëren door frontend** (start direct een zoekopdracht) |
+  `{vraag}` is de prompt met `encodeURIComponent`. Houd de volledige URL onder 2.000 tekens. Elke link: `rel="noopener noreferrer"` (de assistent ziet niet van welke pagina je komt), hetzelfde tabblad, ↗ met verborgen tekst "(opent externe site met ingevulde vraag)".
+- **Vraag kopiëren**: met JS een knop (`navigator.clipboard.writeText`), daarna 2 s de tekst "Gekopieerd" in een `aria-live="polite"`-regio. Zonder JS: de vraag staat in een `<textarea readonly>` (in "Vraag bekijken"), selecteerbaar en kopieerbaar; de knop wordt niet getoond.
+- **Zonder JavaScript**: de server rendert de links voor alle 6 combinaties (3 landen × heren/dames) met de standaardmaat; CSS toont de juiste combinatie (zelfde patroon als de toggles). Met JS werkt één set links mee met maat, land en gender.
+- **Privacy** (constitution, AVG): de vraag bevat geen persoonsgegevens, alleen schoen, gender, maat en land. Wij loggen niet welke assistent iemand kiest. Geen tracking-parameters in de URL's.
+- **Prompttekst**: zie [`screens/detail.md` §3.1.1](screens/detail.md#311-prompttekst-ai-prijszoeker) (EN + NL, sjabloon met velden).
 
 ## 9. Teksttoon
 - Kort, feitelijk, tweede persoon ("je"/"you"). Geen uitroeptekens, geen superlatieven van ons.
@@ -319,6 +393,7 @@ Geschat, framework-onafhankelijk (de stack volgt uit ADR-0006):
 |---|---|
 | Thema licht/donker | Nee (CSS) |
 | Heren/dames, land, uitklappers, jargon-popovers | Nee (HTML + CSS); JS alleen om de keuze te onthouden |
+| AI-prijszoeker | Nee voor openen en links; klein voor "Vraag kopiëren" en het bijwerken van de maat in de vraag |
 | Maatkiezer en gewicht per maat | Klein: kiezen en onthouden; de gewichten per maat staan in de HTML |
 | Zoeksuggesties | Ja: debounce, fetch, combobox |
 | Taal- en landsuggestie | Klein |
