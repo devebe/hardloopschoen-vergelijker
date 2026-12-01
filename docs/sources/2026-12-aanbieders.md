@@ -4,6 +4,8 @@ _Uitgevoerd door backend op 1 december 2026, voor issue #16 (besluit A8.2). Basi
 
 **Dit document is een kandidatenlijst.** De PO kiest 3–4 aanbieders per land. De merkwebsite is altijd aanbieder #1 en staat hier niet in. Er is niets gebouwd.
 
+> **Bijgewerkt op 1 december 2026 (middag), issue #22.** De PO heeft gekozen (D16–D18). De gekozen aanbieders zijn daarna gecontroleerd op voorwaarden, levering naar BE, Run2Day en Puma. Zie [Controle na keuze (D16–D18)](#controle-na-keuze-d16d18). Belangrijkste uitkomsten: **Zalando (NL, BE, DE) en Intersport NL gaven 's middags een bot-blokkade** (403), terwijl ze 's ochtends bereikbaar waren. **Sport 2000 NL levert naar BE** (Runnersworld noemt BE nergens). Engelhorn verkoopt **geen Puma-wegschoenen**. Run2Day geeft nog steeds 503.
+
 ## Samenvatting
 - **20 aanbieders onderzocht** over NL, BE en DE (sommige in meer landen): 9 voor NL, 10 voor BE, 8 voor DE.
 - **Voldoen**: Zalando (NL, BE, DE), Runnersworld (NL), Intersport NL, Sport 2000 NL, Runners' lab (BE), SportScheck (DE), Intersport DE, engelhorn (DE).
@@ -79,7 +81,87 @@ Voor A8.1 ("op voorraad = minstens één maat of kleur, ≤ 48 uur") is availabi
 
 ---
 
+## Controle na keuze (D16–D18)
+
+_Issue #22, uitgevoerd op 1 december 2026 tussen 16:41 en 16:46. Zelfde werkwijze als hierboven: alleen `curl`, dezelfde vaste user agent, geen cookies, geen headless browser. Per aanbieder alleen robots.txt, de homepage (om de juridische links te vinden) en de benodigde voorwaarden-, verzend- en productpagina's. Verzoeken aan dezelfde host lagen minstens 10 seconden uit elkaar; bij Runners' lab minstens 20 seconden (`Crawl-delay: 20`)._
+
+**Dit is geen juridisch advies.** Het is een inschatting op basis van letterlijke citaten.
+
+### Toetsingskader voor de voorwaarden
+- **Wettelijke basis.** Tekst- en datamining (TDM) is toegestaan voor rechtmatig toegankelijke content, tenzij de rechthebbende dat "uitdrukkelijk" en "op passende wijze" heeft voorbehouden, bij online content bijvoorbeeld met machineleesbare middelen. Dat is art. 4 van de DSM-richtlijn (EU) 2019/790, omgezet in **art. 15o Auteurswet** (NL), **§ 44b UrhG** (DE) en **boek XI van het Wetboek van economisch recht** (BE). Dezelfde uitzondering geldt voor het databankenrecht.
+- **Wat wij ophalen** zijn vooral feiten: beschikbaarheid, prijs, EAN/GTIN, maat. Geen teksten, foto's of reviews van de winkel. Feiten zijn op zich niet auteursrechtelijk beschermd; het databankenrecht kan wel gelden bij een substantieel deel van een databank. Ons volume is klein (enkele honderden productpagina's per dag over alle aanbieders).
+- **Oordelen:**
+  - **Geen voorbehoud**: robots.txt staat ons toe en de voorwaarden zeggen niets over gebruik van de inhoud. Of ze stellen alleen vast dat de inhoud beschermd is, zonder een verbod.
+  - **Onduidelijk**: een algemeen verbod op kopiëren, downloaden of gebruik zonder toestemming, zonder TDM, scraping, bots of geautomatiseerde toegang te noemen. Of zo'n algemene clausule een "uitdrukkelijk" TDM-voorbehoud is, staat niet vast. Een clausule die geautomatiseerde toegang wél uitdrukkelijk noemt, telt naar ons beeld wel als voorbehoud, ook in gewone taal.
+  - **Voorbehoud (valt af)**: de voorwaarden of robots.txt sluiten TDM, scraping of geautomatiseerde toegang uitdrukkelijk uit.
+  - **Niet te lezen**: de pagina gaf een blokkade.
+
+### 1. Voorwaarden per aanbieder
+| Land | Aanbieder | Gelezen pagina's | Relevante passage (letterlijk) | Oordeel |
+|---|---|---|---|---|
+| NL | **Zalando NL** | Geen: `robots.txt` gaf **403** (Akamai, header `x-edge-error: halt`, pagina "Site is momenteel niet bereikbaar") | – | **Niet te lezen (blokkade)** |
+| BE | **Zalando BE** | Geen: `robots.txt` gaf **403** (zelfde Akamai-pagina) | – | **Niet te lezen (blokkade)** |
+| DE | **Zalando DE** | Geen: `robots.txt` gaf een time-out (30 s) en daarna **403** (`x-edge-error: halt`) | – | **Niet te lezen (blokkade)** |
+| NL | **Runnersworld** | [Algemene voorwaarden](https://www.runnersworld.nl/nl/pages/algemene-voorwaarden/), [Disclaimer](https://www.runnersworld.nl/nl/pages/disclaimer/) | AV, art. 3 Gebruikersrechten: "Runnersworld.nl verleent een licentie op het gebruik van de website resp. de dienstverlening daarvan. Deze licentie heeft een beperkt, persoonlijk, herroepelijk, niet-exclusief, niet-overdraagbaar karakter en geeft geen recht op verlening van sublicenties. De licentie omvat het recht om de beschikbaar gestelde bestanden via Runnersworld.nl te bekijken en/of te beluisteren zoals deze in het format zoals op de website van Runnersworld.nl of de Runnersworld domeinen ter beschikking worden gesteld. Andere rechten worden niet verleend, in het bijzonder niet het recht om bestanden, gegevens en/of materialen te downloaden." Disclaimer, "Informatie gebruiken": "Runnersworld behoudt zich alle intellectuele eigendomsrechten en andere rechten voor met betrekking tot alle op of via deze website aangeboden informatie (waaronder alle teksten, grafisch materiaal en logo's). Het is niet toegestaan informatie op deze website over te kopiëren, te downloaden of op enigerlei wijze openbaar te maken, te verspreiden of te verveelvoudigen zonder voorafgaande schriftelijke toestemming van Runnersworld of de rechtmatige toestemming van de rechthebbende. U mag informatie op deze website wel afdrukken en/of downloaden voor eigen persoonlijk gebruik." | **Onduidelijk.** Algemeen verbod op downloaden en kopiëren van "gegevens" en "informatie", zonder TDM, bots of scraping te noemen. robots.txt blokkeert alleen SEO-bots |
+| NL | **Intersport NL** | Geen: `robots.txt` en [`/policies/terms-of-service`](https://intersport.nl/policies/terms-of-service) gaven **403** met "Verifying your connection... Enable JavaScript and cookies to continue" | – | **Niet te lezen (blokkade)** |
+| NL (en BE) | **Sport 2000 NL** | [Algemene voorwaarden](https://www.sport2000.nl/nl/pages/algemene-voorwaarden/) (verwijst voor de koop naar de Thuiswinkel-voorwaarden) | "Zonder toestemming van SPORT 2000 mag niets van deze site door derden worden gebruikt. Alle rechten worden voorbehouden aan: Benesita Trading B.V." | **Onduidelijk.** Algemeen "alle rechten voorbehouden", geen TDM, bots of scraping genoemd. Er is geen aparte disclaimer- of gebruiksvoorwaardenpagina gevonden. robots.txt is gelijk aan die van Runnersworld |
+| BE | **Runners' lab** | [Algemene voorwaarden](https://shop.runnerslab.be/nl/content/terms), [Disclaimer](https://shop.runnerslab.be/nl/content/disclaimer). (`/terms.html` en `/policy.html` staan op `Disallow` en zijn niet opgehaald) | AV, "Intellectuele eigendom": "Onze website, logo's, teksten, foto's, namen en in het algemeen al onze communicatie zijn beschermd door intellectuele eigendomsrechten die hetzij bij ons, hetzij bij onze toeleveranciers of andere rechthebbenden liggen. Het is verboden gebruik te maken van en/of wijzigingen aan te brengen in de intellectuele eigendomsrechten zoals beschreven in dit artikel. Zo mag je bijvoorbeeld tekeningen, foto's namen, teksten, logo's kleurencombinatie, etc … niet kopiëren of reproduceren zonder onze voorafgaande en uitdrukkelijke schriftelijke toestemming." Disclaimer, art. 3: "De inhoud van de website, met inbegrip van de merken, logo's, tekens, foto's, tekeningen, data, product- of bedrijfsnamen, teksten, beelden e.d., zijn beschermd door intellectuele rechten en behoren toe aan Runners' lab Webshop of rechthoudende derden. Ze mogen dan ook niet gekopieerd worden zonder voorafgaande schriftelijke toestemming van Runners' lab Webshop" | **Onduidelijk.** Algemeen kopieerverbod dat ook "data" noemt, maar geen TDM, bots of scraping. robots.txt geeft AI-bots dezelfde regels als andere bots (geen `Disallow: /`) en vraagt een crawl-delay |
+| DE | **SportScheck** | [AGB](https://www.sportscheck.com/agb.html), [Impressum](https://www.sportscheck.com/impressum.html) | Niets gevonden. De AGB gaan alleen over koop, levering en herroeping; het Impressum bevat alleen bedrijfsgegevens | **Geen voorbehoud** |
+| DE | **Intersport DE** | [AGB](https://www.intersport.de/b/agb), [Impressum](https://www.intersport.de/b/impressum) | Niets gevonden. De AGB gaan over koop en levering; het Impressum over verantwoordelijkheid en geschillenbeslechting | **Geen voorbehoud** |
+| DE | **engelhorn** | [AGB](https://www.engelhorn.de/de-de/AGB.html), [Impressum](https://www.engelhorn.de/de-de/Impressum.html) | Impressum, "Copyright": "Das Layout der Homepage, die verwendeten Grafiken und Bilder, die Sammlung sowie die einzelnen Beiträge sind urheberrechtlich geschützt." AGB: niets gevonden | **Geen voorbehoud.** Een vaststelling van bescherming, geen verbod of voorbehoud van gebruik. Wij nemen geen layout, grafieken, beelden of beiträge over |
+
+Gezocht is op (in de zichtbare tekst): mining, TDM, 15o, 44b, scraping, crawl, robot, bot, spider, geautomatiseerd/automatisiert, downloaden, kopiëren, verveelvoudigen/Vervielfältigung, Urheber, vorbehalten, intellectuele eigendom, databank.
+
+### 2. Levering naar België
+| Winkel | Bron | Uitkomst |
+|---|---|---|
+| **Runnersworld** | [Bezorgen & ophalen](https://www.runnersworld.nl/nl/pages/bezorgen-en-ophalen/), [Bestellen](https://www.runnersworld.nl/nl/pages/bestellen/), [Veelgestelde vragen](https://www.runnersworld.nl/nl/veelgestelde-vragen/), AV | **Niet bevestigd.** België en "buitenland" komen op geen van deze pagina's voor. Wel: "Bestellingen worden geleverd vanuit onze winkels" en "Het is niet mogelijk om je bestelling op te halen bij een extern afhaalpunt." |
+| **Sport 2000 NL** | [Bezorgen & afhalen](https://www.sport2000.nl/nl/pages/bezorgen-en-afhalen/) | **Bevestigd.** "Levering in buitenland SPORT2000.nl levert ook in het buitenland. Verzendkosten verschillen per Europees land. In onderstaand schema is weergegeven aan welke landen SPORT2000.nl levert en wat de verzendkosten per land zijn. Verzendkosten per land België € 8,00 […] Duitsland € 8,00" |
+| **Intersport NL** | Niet te lezen (403) | Niet onderzocht |
+
+**Gevolg voor BE:** volgens D16 wordt **Sport 2000 NL** de derde aanbieder voor BE. Er komt geen extra parser bij (zelfde NextChapter-platform als Runnersworld). Let op: de prijs op sport2000.nl is een Nederlandse prijs en de verzendkosten naar BE zijn € 8,00. Beschikbaarheid weegt zwaarder dan prijs, dus voor de MVP is dat geen probleem. Wel moet de UI bij een BE-bezoeker niet suggereren dat dit een Belgische winkel is.
+
+### 3. Run2Day
+| Verzoek | Tijd | Uitkomst |
+|---|---|---|
+| `https://www.run2day.nl/robots.txt` | 16:41 | **503**, pagina "Error 503: Service Unavailable" (82 KB, `<base href=".../errors/custom/">`, New Relic-script) |
+| `https://www.run2day.nl/` | 16:42 | **503**, dezelfde pagina |
+
+De foutpagina is een vaste foutsjabloon van de winkelsoftware (pad `errors/custom`). Run2Day gaf ook 's ochtends op elk verzoek 503. Twee keer op één dag, met uren ertussen, een 503 op robots.txt en de homepage: dat kan een filter op user agent of verkeer zijn, of een langdurige storing. Vaststellen kunnen we het niet. **Oordeel: valt af.** Niet verder geprobeerd. Run2Day stond ook niet in de keuze van de PO (D16).
+
+### 4. Puma
+| Aanbieder | Wat gedaan | Uitkomst |
+|---|---|---|
+| **Zalando (NL, DE)** | Niets: Zalando gaf op alle drie de domeinen al op robots.txt een 403 | **Niet te controleren (blokkade)** |
+| **engelhorn** | [Laufschuhe Herren](https://www.engelhorn.de/de-de/herren/sport/sportschuhe/laufschuhe/) (geen enkel Puma-product in de server-HTML; wel Nike, Asics e.d.), [Puma Herren](https://www.engelhorn.de/de-de/herren/marken/p/puma/) (24 producten: voetbal, teamwear) en [Puma Herren Sportschuhe](https://www.engelhorn.de/de-de/herren/marken/p/puma/sport/sportschuhe/) (alleen 4 voetbalschoenen) | **Geen Puma-wegschoenen.** Samen met de ochtendsteekproef (geen Puma in het dames-laufschuhoverzicht): engelhorn verkoopt nu geen Puma-hardloopschoenen. Er was dus geen productpagina om op beschikbaarheid te controleren |
+
+In DE blijft Puma gedekt via SportScheck en Intersport DE (Puma in hun laufschuhfilter). Engelhorn blijft bruikbaar voor Nike en Saucony. De alternatieve vierde, 21RUN, heeft ook geen Puma. Een wissel levert dus niets op.
+
+### 5. Zalando en Intersport NL: blokkade sinds de middag
+- **'s Ochtends** (eerste steekproef) waren zalando.nl, zalando.be, zalando.de en intersport.nl gewoon bereikbaar met dezelfde user agent, inclusief productpagina's met JSON-LD.
+- **'s Middags** gaven ze een blokkade: Zalando een 403 van Akamai (`x-edge-error: halt`) al op `robots.txt`, Intersport NL een JavaScript-/cookiechallenge (403) op `robots.txt` en de voorwaarden.
+- De oorzaak is niet vast te stellen. Mogelijk telt het eerdere onderzoeksverkeer vanaf hetzelfde IP mee (vandaag is vanaf dit IP ook ander onderzoek voor dit project gedaan), of beide sites hebben hun botfilter aangescherpt.
+- **Volgens de regels is dit een blokkade.** Niet omzeild en niet herhaald (per domein 1–2 verzoeken).
+- **Gevolg als het blijft:** Zalando valt af in alle drie de landen, en daarmee de enige parser die per maat en met GTIN werkt in elk land. Intersport NL valt af in NL. Ook voor Zalando en Intersport NL zijn de voorwaarden dan nog niet gelezen.
+
+### Bijgewerkt advies
+| Land | Aanbieders (na controle) | Status |
+|---|---|---|
+| **NL** | Runnersworld, Sport 2000 NL | Bereikbaar; voorwaarden **onduidelijk** (algemene kopieerclausule) |
+| | Zalando NL, Intersport NL | **Blokkade** op 1 december 's middags; opnieuw te testen (zie besluit hieronder) |
+| **BE** | Runners' lab, **Sport 2000 NL** (levert naar BE, € 8,00) | Bereikbaar; voorwaarden **onduidelijk** |
+| | Zalando BE | **Blokkade**; opnieuw te testen |
+| **DE** | SportScheck, Intersport DE, engelhorn (geen Puma) | Bereikbaar; **geen voorbehoud** |
+| | Zalando DE | **Blokkade**; opnieuw te testen |
+
+**Voor de PO om te beslissen:**
+1. **Algemene kopieerclausules** (Runnersworld, Sport 2000 NL, Runners' lab). Ze noemen geen TDM, bots of scraping, en robots.txt laat ons toe. Wij nemen alleen feiten over (beschikbaarheid, prijs, EAN), geen teksten of beelden, op kleine schaal. **Voorstel:** behandelen als "geen uitdrukkelijk voorbehoud" en doorgaan, met deze beperking vastgelegd in de parser (alleen feitenvelden, geen teksten of foto's opslaan behalve de ruwe pagina voor de normalisatiestap). Alternatief: de PO vraagt de drie winkels per e-mail om toestemming. Dan wacht NL en BE daarop.
+2. **Zalando en Intersport NL** (blokkade). **Voorstel:** één hertest na minstens een dag rust, alleen `robots.txt`, met dezelfde user agent, en bij voorkeur vanaf de omgeving waar de scraper gaat draaien (GitHub Actions). Is het dan nog 403: beide vallen af. Dan houdt NL er 2 over (Runnersworld en Sport 2000 NL, één platform) plus de merkwebsite. Kandidaten om aan te vullen: bol.com (marktplaats, D17) en 21RUN (EU-shop, levering naar NL nog te bevestigen). Bij een geslaagde hertest: eerst de voorwaarden van Zalando en Intersport NL lezen (deze controle) voordat er een parser komt.
+3. **Runnersworld in BE**: niet bevestigd, dus volgens D16 niet voor BE. Geen actie nodig, tenzij de PO Runnersworld zelf wil vragen.
+
 ## Advies: 3–4 per land
+
+> _Dit is het advies van vóór de keuze van de PO. Zie [Bijgewerkt advies](#bijgewerkt-advies) voor de stand na de controle van issue #22._
 
 ### NL: Zalando NL, Runnersworld, Intersport NL (+ Sport 2000 NL als vierde)
 | # | Aanbieder | Merken | Beschikbaarheid lezen | Waarom |
@@ -122,6 +204,8 @@ Voor A8.1 ("op voorraad = minstens één maat of kleur, ≤ 48 uur") is availabi
 | Decathlon, Plutosport | NL, BE, DE / NL, BE | Overal geblokkeerd |
 
 ## Twijfelgevallen voor de PO
+
+> _Beantwoord door D16–D18. Stand na issue #22: (1) BE krijgt Sport 2000 NL als derde; (2) Run2Day valt af; (3) ja, zie D17; (4) engelhorn blijft, geen Puma; (5) engelhorn heeft geen Puma-wegschoenen, Zalando niet te controleren. Zie [Controle na keuze](#controle-na-keuze-d16d18)._
 1. **BE heeft maar twee aanbieders zonder voorbehoud.** Opties voor de derde (en vierde):
    - a) **bol.com BE**: technisch goed (per maat, GTIN), maar een marktplaats. Wegschoenen van de 3 merken komen van externe verkopers; niet zeker dat ze er structureel zijn.
    - b) **21RUN EU-shop**: technisch goed, maar levering naar BE is niet bevestigd en Puma ontbreekt.
@@ -133,7 +217,8 @@ Voor A8.1 ("op voorraad = minstens één maat of kleur, ≤ 48 uur") is availabi
 5. **Puma** is bij Zalando en engelhorn niet met een productpagina gecontroleerd. Bij Runnersworld, Sport 2000 NL, Runners' lab, SportScheck en Intersport DE staat Puma in het merk- of hardloopfilter. Puma's wegschoenen (Deviate, Velocity, Magnify) zijn bij veel winkels kleiner in aantal.
 
 ## Open punten
-- **Voorwaarden niet gelezen.** Voor het reviewersonderzoek (`2026-12-reviewers-geschreven.md`) zijn ook de voorwaarden en het impressum gelezen op een TDM-voorbehoud (bijv. § 44b UrhG in DE). Dat is hier niet gedaan. Voorstel: dat doen voor de 3–4 gekozen aanbieders per land, voordat de parser wordt gebouwd.
+- **Voorwaarden** (issue #22): gelezen voor de gekozen aanbieders, behalve Zalando en Intersport NL (blokkade). Zie [Controle na keuze](#controle-na-keuze-d16d18).
+- **Blokkades kunnen per dagdeel verschillen.** Zalando en Intersport NL waren 's ochtends bereikbaar en 's middags niet. De scraper moet een 403 of challenge per aanbieder duidelijk loggen en die aanbieder dan overslaan, zonder opnieuw te proberen in dezelfde run.
 - **Per-product availability** (Runnersworld, Sport 2000 NL, Runners' lab, SportScheck, Intersport DE, 21RUN) is grover dan per maat. Voor A8.1 volstaat het als de winkel `InStock` zet zolang er minstens één maat is. Te controleren met een uitverkocht product (fixture) zodra de parser er is.
 - **Notatie van `availability` verschilt**: `https://schema.org/InStock`, `http://schema.org/InStock` en `InStock`. De normalisatiestap moet alle drie aankunnen.
 - **Steekproef van 1 dag, 1 IP.** Blokkades kunnen per dag, IP of volume verschillen. Een dagelijkse scraper vanuit een cloud-IP (GitHub Actions) kan anders behandeld worden dan een thuis-IP. Eerste run goed loggen per aanbieder (zie werkafspraak "faal duidelijk").
@@ -145,4 +230,5 @@ Voor A8.1 ("op voorraad = minstens één maat of kleur, ≤ 48 uur") is availabi
 - Geen sitemaps doorlopen, niets geïnstalleerd, geen affiliateprogramma's bekeken.
 - **Afwijkingen (klein):**
   - Bij **Runners' lab** zat tussen het ophalen van `robots.txt` van `shop.runnerslab.be` en de eerste productpagina ~3 seconden, terwijl de robots.txt `Crawl-delay: 20` vraagt. Latere verzoeken aan die host hielden 20 seconden of meer aan.
+  - **Controle na keuze (issue #22):** de robots.txt-verzoeken aan de verschillende hosts gingen kort na elkaar (verschillende hosts, per host één verzoek). Bij Zalando DE ging naast de GET (time-out) één `HEAD`-verzoek op robots.txt om de statuscode te zien; bij zalando.nl twee GET-verzoeken op robots.txt, waarvan de eerste lokaal niet werd opgeslagen. Bij engelhorn waren drie overzichtspagina's nodig om vast te stellen dat er geen Puma-wegschoen is (in plaats van één productpagina).
   - Een paar aanbieders kregen één verzoek meer dan het plafond (robots.txt + homepage + 1 overzicht + 1–2 producten): bij **Zalando DE** een geraden product-URL die een 404 gaf; bij **21RUN** de EU-homepage en de leverpagina om levering naar NL/BE te controleren; bij **Runners' lab** de merkenpagina om Saucony en Puma te bevestigen.
