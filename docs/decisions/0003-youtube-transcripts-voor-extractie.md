@@ -21,7 +21,7 @@ Wat speelt er juridisch en praktisch? Dit is een inschatting, geen juridisch adv
 3. **Transcripts automatisch in de dagelijkse scraper of de latere job.** Schaalt, maar het volume valt op, het draait vanaf datacenter-IP's (meer kans op blokkering) en het juridische risico is groter.
 4. **Reviewers om toestemming vragen.** Juridisch het schoonst en goed voor de relatie, maar het kost tijd en de uitkomst is onzeker. Dit kan náást optie 2.
 
-## Beslissing (voorstel)
+## Beslissing
 We kiezen **optie 2**. Optie 4 doen we waar het makkelijk kan, bijvoorbeeld bij reviewers met wie we later willen samenwerken. Hiervoor gelden deze regels:
 - **Alleen voor extractie.** Een transcript gebruiken we alleen om scores (een bereik per kenmerk) en pros & cons te extraheren volgens de rubric. Het volledige transcript wordt **niet** in de repo of de database opgeslagen en **niet** gepubliceerd. Het staat alleen tijdelijk lokaal en wordt na de extractie verwijderd.
 - **Bewijs**: per score een **tijdstempel** en hooguit een kort citaat (één zin). Dat bewaren we als bewijs voor de PO (ADR-0001) en tonen we eventueel als bronvermelding.
