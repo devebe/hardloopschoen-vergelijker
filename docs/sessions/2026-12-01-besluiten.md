@@ -29,9 +29,10 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | A2.6 | Heren/dames (O6) | **Eén pagina per versie, met een toggle heren/dames** op de detailpagina voor de waarden die per gender verschillen (gewicht, maatbereik, foto). Een damesmodel dat echt anders is (andere leest of foam) wordt een eigen schoen. Uitwerking PM: beschikbaarheid wordt met gender opgeslagen (Nike heeft aparte pagina's per gender), zodat de toggle die ook kan tonen; het ontwerp van de toggle is aan UX | dit log; datamodel-ADR; UX-spec detailpagina |
 | A2.7 | Voorganger en top 3 | **De voorganger valt uit de 3 meest gelijkende schoenen.** Hij krijgt alleen de aparte vergelijking (A2.2) | dit log; datamodel-ADR |
 | A2.8 | Brief: beschikbaarheid | Brief aangepast: "per model per land" → **"per versie per land"** (akkoord PO) | `docs/PRODUCT_BRIEF.md` |
+| A2.9 | Voorganger-tabel in de MVP | **Optie B**: een tabel "wat is nieuw" met alleen objectieve specs (stack, drop, gewicht, foam, plaat), alleen als de voorganger in de database staat. Reviewer-scores van de voorganger volgen na de MVP. Brief aangepast (detailpagina) | `docs/PRODUCT_BRIEF.md`; datamodel-ADR; UX-spec detailpagina |
 
 ## Open agendapunten
 - **Nieuw: toegang tot reviewers.** Toestemming vragen aan reviewers (welke, wie stuurt het bericht)? Voorstel: bespreken bij A4.
 
-- A2: alleen nog A2.2: hoort de voorganger-tabel in de MVP (optie B: alleen specs)?
+- A2: **afgerond**.
 - A3 t/m A10: open.

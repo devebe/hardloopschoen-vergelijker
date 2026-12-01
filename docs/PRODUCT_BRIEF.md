@@ -39,6 +39,7 @@ Optioneel in MVP: een eigen (oudere) schoen van de gebruiker kunnen toevoegen aa
 - Prijs (secundair): de adviesprijs van het merk, opgeslagen per land
 - Reviews van reviewers naast elkaar getoond, met links naar hun video's
 - Alternatieven met een likeness score en uitleg
+- "Wat is nieuw": een vergelijking met de vorige versie (alleen objectieve specs, zoals stack, drop, gewicht, foam en plaat), los van de alternatieven. Alleen getoond als de vorige versie in de database staat
 
 ## Databeleid
 - **Objectieve specs** (stack height, drop e.d.): de fabrikant is de bron van waarheid
