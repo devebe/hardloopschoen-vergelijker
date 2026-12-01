@@ -42,6 +42,9 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | A4.1 | Startlijst reviewers (O12) | **Backend onderzoekt 10–15 sites met geschreven reviews** (EN, NL, DE) tegen de criteria: geschreven review, ≥ 5.000 bereik, schoenreviews als hoofdactiviteit, geen AI-opt-out, geen bot-blokkade. De PO kiest daaruit de startlijst. Voor sites zonder abonnees telt het **grootste kanaal** (YouTube, Instagram, nieuwsbrief), vastgelegd met datum. Basis uit de pilot: Believe in the Run (voldoet), WearTesters (abonnees nog controleren) | dit log; ADR-0004; datamodel-ADR |
 | A4.2 | Minimum aantal bronnen (O10) | **1 bron**: de waarde tonen met "gebaseerd op 1 bron". **Vanaf 2 bronnen**: een bereik. Fabrikant, lab en reviewers zijn elk één groep; de groepen wegen even zwaar. Binnen de reviewers telt elke reviewer één keer, ook bij meerdere testers in één artikel | dit log; datamodel-ADR |
 | A4.3 | Labdata (O11) | **Geen labdata in de MVP.** Ontbrekende fabrikantwaarden worden handmatig ingevoerd vanaf de fabrikantpagina (A3.4); de labstap uit A3.4 vervalt voor de MVP | dit log; datamodel-ADR |
+| A5.1 | Gebruik (waarden) | Vijf waarden, een schoen kan er meerdere hebben: **rustig/dagelijks, lange duurloop, herstel, tempo, wedstrijd**. De likeness rekent met de **overlap** van de sets; geen harde filter | dit log; datamodel-ADR |
+| A5.2 | Trail | **De MVP kent geen trailschoenen.** Uitwerking PM: het veld ondergrond blijft in het datamodel (voor later); de startdata bevat alleen wegschoenen. Trail-varianten (A2.4) komen na de MVP. Open: hybride (road-to-trail) en de vermelding in de brief | dit log; datamodel-ADR |
+| A5.3 | Stabiliteit | **Geen filter**, maar een kenmerk (steuntype + stabiliteitsscore). Een stabiliteitsschoen scoort lager als alternatief voor een neutrale schoen, maar wordt niet uitgesloten | dit log; datamodel-ADR |
 
 ## Open agendapunten
 - **Toegang tot reviewers**: beslist in V9 (alleen geschreven reviews).
@@ -49,4 +52,5 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 - A2: **afgerond**.
 - A3: **afgerond**.
 - A4: **afgerond**, behalve de startlijst (wacht op het bronnenonderzoek van backend) en het goedkeuren van de pilotscores (PR #13).
-- A5 t/m A10: open.
+- A5: open: hybride schoenen en de vermelding "alleen wegschoenen" in de brief.
+- A6 t/m A10: open.
