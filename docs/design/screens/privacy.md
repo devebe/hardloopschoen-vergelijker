@@ -100,6 +100,8 @@ Ankers in beide talen gelijk (Engels).
 >
 > Het lettertype staat op onze eigen site. We gebruiken geen Google Fonts of andere diensten die meekijken.
 >
+> **Productfoto's** komen rechtstreeks van de website van het merk (bijv. Nike, Puma, Saucony). Je browser laadt ze daar, dus het merk ziet je IP-adres, zoals bij elke website die je bezoekt. We sturen daarbij niet mee van welke pagina je komt.
+>
 > ---
 >
 > **Links naar andere websites**
@@ -175,6 +177,8 @@ Ankers in beide talen gelijk (Engels).
 > The shoe data is in a Supabase database in Frankfurt (Germany). When you search, your search term goes to that database to find results. We don't store search terms or link them to you. The database holds nothing about visitors.
 >
 > The font is hosted on our own site. We don't use Google Fonts or other services that watch along.
+>
+> **Product photos** come straight from the brand's website (e.g. Nike, Puma, Saucony). Your browser loads them from there, so the brand sees your IP address, as with any website you visit. We don't tell them which page you came from.
 >
 > ---
 >
