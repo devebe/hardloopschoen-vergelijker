@@ -58,6 +58,9 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | A6.5 | Kalibratiebron | **Bevestigd**: kalibratie op de vergelijkingen die reviewers zelf maken. Bij de extractie (ADR-0001) worden ze vastgelegd als eigen item: schoen A, schoen B, relatie (lijkt op / zachter / lichter / …), citaat en URL, met goedkeuring door de PO. De gewichten worden bijgesteld tot de top 3 aansluit bij wat reviewers zeggen | dit log; datamodel-ADR |
 | A7.1 | Landen (O16) | **MVP: NL, BE, DE.** Later: FR en ES erbij (optie c). Valt binnen "markt: Europa" uit de brief; geen briefwijziging | dit log; datamodel-ADR |
 | A7.2 | Maten (O17) | **Intern voetlengte in mm**; op de site standaard **EU-maat**, US/UK als optie. Gewicht vergelijken op **heren-EU 42**, geïnterpoleerd en gelabeld als schatting ("≈") | dit log; datamodel-ADR |
+| A8.1 | "Zeker te koop" (O18) | Een aanbieder toont **op voorraad voor minstens één maat of kleur**, **gecontroleerd ≤ 48 uur geleden**, uitgelezen via gestructureerde data (schema.org). Opgeslagen per heren/dames (A2.6) | dit log; datamodel-ADR |
+| A8.2 | Aanbieders | **Backend onderzoekt aanbieders** per land (NL, BE, DE) tegen de criteria: verkoopt Puma/Nike/Saucony-hardloopschoenen, gestructureerde beschikbaarheidsdata, staat bots toe en blokkeert niet, levert in het land. De PO kiest 3–4 per land. Geen affiliatelinks | dit log; datamodel-ADR |
+| A8.3 | "Niet meer verkrijgbaar" (O19) | **Alleen als de productpagina van het merk verdwijnt.** Geen regel op basis van voorraad. Uitwerking PM: pas als de pagina in **alle actieve landen** weg is (404 of doorverwijzing naar een overzicht), **3 dagelijkse runs achter elkaar**, om tijdelijke storingen en verhuisde URL's niet mee te tellen. Handmatige override blijft mogelijk. Staat de pagina er nog maar is er nergens voorraad, dan blijft de status "verkrijgbaar" en toont de pagina per land "nu niet op voorraad" | dit log; datamodel-ADR |
 | A4.9 | Toestemming vragen | **Nu al, niet pas na de MVP.** Aan Doctors of Running, Road Trail Run en The Run Testers. De PM schrijft het bericht (Engels, hobbyproject, eerlijk over het gebruik van AI); **de PO verstuurt het zelf vanaf zijn eigen e-mailadres**. Per bron wordt vastgelegd: toestemming ja/nee, datum en reikwijdte; niet de e-mail zelf (openbare repo). Bij toestemming vervalt de opt-out voor ons en schuift de bron naar de startlijst | dit log; datamodel-ADR |
 | A4.10 | Toestemming: verstuurd | **Verzonden op 1 december 2026** door de PO aan Doctors of Running, Road Trail Run en The Run Testers (Engels). De PM maakte concepten in Apple Mail; de PO las ze en verstuurde ze zelf. Antwoorden: nog geen | dit log |
 
@@ -71,4 +74,5 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 - A6: **afgerond**.
 - Toestemming vragen: verstuurd op 1 december (A4.10); wacht op antwoorden.
 - A7: **afgerond**.
-- A8 t/m A10: open.
+- A8: **afgerond**, behalve de keuze van aanbieders (wacht op onderzoek backend).
+- A9 en A10: open.
