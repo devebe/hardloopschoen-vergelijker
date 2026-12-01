@@ -26,9 +26,12 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | A2.3 | Colorways (O6, deels) | **Colorways niet in de MVP.** Eén productfoto per versie (van de merkwebsite). Uitwerking PM: geen `colorway`-entiteit in de MVP; de fabrikantcodes en GTIN's van een versie komen als lijst op `shoe_version` (nodig om aanbiederpagina's te matchen). Beschikbaarheid wordt per versie geaggregeerd ("minstens één colorway op voorraad"). Colorways met eigen foto's volgen na de MVP | dit log; datamodel-ADR |
 | A2.4 | Varianten en verwante modellen (O7) | **GTX en Trail zijn eigen schoenen** (eigen pagina, specs en reviews), gekoppeld aan de basisversie via `variant_of`. **Vomero Plus en Vomero Premium zijn eigen schoenen** met andere eigenschappen dan de Vomero 18: een apart `shoe_model`, geen variant. Uitwerking PM (voorstel): Wide is geen eigen schoen maar een breedte-optie van de versie | dit log; datamodel-ADR |
 | A2.5 | Varianten in de likeness | **GTX-versies doen mee** in de 3 meest gelijkende schoenen. **Trail blijft apart**: geen alternatief voor een wegschoen (ondergrond als filter, zie O14 bij A5). Uitwerking PM: de uitlegzin benoemt een GTX-variant expliciet (bijv. "zelfde schoen met waterdichte upper") | dit log; datamodel-ADR |
+| A2.6 | Heren/dames (O6) | **Eén pagina per versie, met een toggle heren/dames** op de detailpagina voor de waarden die per gender verschillen (gewicht, maatbereik, foto). Een damesmodel dat echt anders is (andere leest of foam) wordt een eigen schoen. Uitwerking PM: beschikbaarheid wordt met gender opgeslagen (Nike heeft aparte pagina's per gender), zodat de toggle die ook kan tonen; het ontwerp van de toggle is aan UX | dit log; datamodel-ADR; UX-spec detailpagina |
+| A2.7 | Voorganger en top 3 | **De voorganger valt uit de 3 meest gelijkende schoenen.** Hij krijgt alleen de aparte vergelijking (A2.2) | dit log; datamodel-ADR |
+| A2.8 | Brief: beschikbaarheid | Brief aangepast: "per model per land" → **"per versie per land"** (akkoord PO) | `docs/PRODUCT_BRIEF.md` |
 
 ## Open agendapunten
 - **Nieuw: toegang tot reviewers.** Toestemming vragen aan reviewers (welke, wie stuurt het bericht)? Voorstel: bespreken bij A4.
 
-- A2: vraag 2b (heren/dames), A2.2 (voorganger: optie B en uitsluiten uit top 3?) en 4 (brief "per model" → "per versie") open.
+- A2: alleen nog A2.2: hoort de voorganger-tabel in de MVP (optie B: alleen specs)?
 - A3 t/m A10: open.

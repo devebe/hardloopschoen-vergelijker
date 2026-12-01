@@ -1,6 +1,6 @@
 # Product brief — Hardloopschoen vergelijker
 
-_Laatst bijgewerkt: 30 november 2026_
+_Laatst bijgewerkt: 1 december 2026_
 
 ## Visie
 Eén plek waar alle informatie over hardloopschoenen samenkomt, zodat je schoenen echt eerlijk naast elkaar kunt leggen, met een mobile-first UI die complexiteit begrijpelijk maakt.
@@ -47,7 +47,7 @@ Optioneel in MVP: een eigen (oudere) schoen van de gebruiker kunnen toevoegen aa
 - **Productfoto's**: zoveel mogelijk van de merkwebsite
 - **Reviewers**: minimaal 5.000 abonnees, met het reviewen van (hardloop)schoenen als hoofdactiviteit
 - **Archief**: schoenen die niet meer verkocht worden blijven in de database (status "niet meer verkrijgbaar"), zodat ze vergeleken kunnen worden
-- **Beschikbaarheid boven prijs**: valideren dat een schoen verkrijgbaar is weegt zwaarder dan precieze prijzen; geen focus op affiliate-attributie. Voor de MVP: beschikbaarheid per model per land (niet per maat). Bij voorkeur uitlezen via gestructureerde data (schema.org `availability`)
+- **Beschikbaarheid boven prijs**: valideren dat een schoen verkrijgbaar is weegt zwaarder dan precieze prijzen; geen focus op affiliate-attributie. Voor de MVP: beschikbaarheid per versie per land (bijv. Pegasus 42 in NL; niet per maat). Bij voorkeur uitlezen via gestructureerde data (schema.org `availability`)
 
 ## Bouwen
 - Multi-agent team via Claude CLI: PM, UX designer, frontend, backend, DevOps, QA
