@@ -66,17 +66,12 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | A9.3 | Citaten | **Citaten worden op de site getoond**, ook in een vreemde taal (ES, PL), met een **vertaling** (EN/NL), duidelijk gelabeld als vertaling, met naam van de reviewer en link naar de review. Reden: transparantie, en het helpt reviewers welwillend te maken. Uitwerking PM: maximaal één zin per citaat (zoals beloofd in de toestemmingsverzoeken, A4.10); de vertaling wordt bij de extractie voorgesteld en samen met de score goedgekeurd | dit log; datamodel-ADR; UX-spec detailpagina |
 | A4.9 | Toestemming vragen | **Nu al, niet pas na de MVP.** Aan Doctors of Running, Road Trail Run en The Run Testers. De PM schrijft het bericht (Engels, hobbyproject, eerlijk over het gebruik van AI); **de PO verstuurt het zelf vanaf zijn eigen e-mailadres**. Per bron wordt vastgelegd: toestemming ja/nee, datum en reikwijdte; niet de e-mail zelf (openbare repo). Bij toestemming vervalt de opt-out voor ons en schuift de bron naar de startlijst | dit log; datamodel-ADR |
 | A4.10 | Toestemming: verstuurd | **Verzonden op 1 december 2026** door de PO aan Doctors of Running, Road Trail Run en The Run Testers (Engels). De PM maakte concepten in Apple Mail; de PO las ze en verstuurde ze zelf. Antwoorden: nog geen | dit log |
+| A10 | Eigen schoen (O21) | **Optie b**: de gebruiker kiest "mijn schoen" uit onze database (ook het archief) en ziet hem in de vergelijkingstabel naast de huidige schoen. Onthouden in de browser, geen login. Het datamodel ondersteunt door gebruikers ingevoerde schoenen al (voor later, optie c). Uitwerking PM: blijft zoals in de brief een **optioneel** MVP-onderdeel; het wordt gebouwd na zoeken, detailpagina en vergelijking, en mag schuiven als het de MVP vertraagt | dit log; datamodel-ADR |
 
-## Open agendapunten
-- **Toegang tot reviewers**: beslist in V9 (alleen geschreven reviews).
+## Stand na de sessie
+**Alle agendapunten A1–A10 zijn besproken.** Nog open:
+- Goedkeuren van de pilotscores Vomero 18 (PR #13).
+- Keuze van 3–4 aanbieders per land (wacht op het onderzoek van backend, issue #16).
+- Antwoorden op de toestemmingsverzoeken (A4.10).
 
-- A2: **afgerond**.
-- A3: **afgerond**.
-- A4: **afgerond**, behalve het goedkeuren van de pilotscores (PR #13).
-- A5: **afgerond**.
-- A6: **afgerond**.
-- Toestemming vragen: verstuurd op 1 december (A4.10); wacht op antwoorden.
-- A7: **afgerond**.
-- A8: **afgerond**, behalve de keuze van aanbieders (wacht op onderzoek backend).
-- A9: **afgerond**; brief aangepast (detailpagina: eigen samenvatting, citaten met vertaling, links naar artikel en video), akkoord PO.
-- A10: open.
+Volgende stap: backend werkt de besluiten uit in `docs/data-model.md` en de **datamodel-ADR** (status "voorgesteld", ter goedkeuring aan de PO), plus rubric v1. Daarna een Spec Kit-spec voor de startdata-feature.
