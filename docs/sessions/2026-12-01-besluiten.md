@@ -56,6 +56,7 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | A6.3 | Kalibratie | **Geen subjectieve beoordeling door de PO.** De gewichten worden gekalibreerd op geaggregeerde data. Uitwerking (voorstel PM, ter bevestiging): de vergelijkingen die reviewers zelf maken ("lijkt sterk op", "zachter dan") | dit log; datamodel-ADR |
 | A6.4 | Energieteruggave | Geen apart kenmerk (zou labdata vragen, A4.3). **Op de site heet responsiviteit "Responsiviteit (energieteruggave)" / "Responsiveness (energy return)"**; UX legt het jargon uit | dit log; UX-spec; datamodel-ADR |
 | A6.5 | Kalibratiebron | **Bevestigd**: kalibratie op de vergelijkingen die reviewers zelf maken. Bij de extractie (ADR-0001) worden ze vastgelegd als eigen item: schoen A, schoen B, relatie (lijkt op / zachter / lichter / …), citaat en URL, met goedkeuring door de PO. De gewichten worden bijgesteld tot de top 3 aansluit bij wat reviewers zeggen | dit log; datamodel-ADR |
+| A7.1 | Landen (O16) | **MVP: NL, BE, DE.** Later: FR en ES erbij (optie c). Valt binnen "markt: Europa" uit de brief; geen briefwijziging | dit log; datamodel-ADR |
 
 ## Open agendapunten
 - **Toegang tot reviewers**: beslist in V9 (alleen geschreven reviews).
@@ -65,5 +66,6 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 - A4: **afgerond**, behalve het goedkeuren van de pilotscores (PR #13).
 - A5: **afgerond**.
 - A6: **afgerond**.
-- Toestemming vragen aan sites met een AI-opt-out: de PO wil dit eerder dan na de MVP; voorstel volgt.
-- A7 t/m A10: open.
+- Toestemming vragen aan sites met een AI-opt-out: de PO wil dit eerder dan na de MVP; voorstel gedaan (PM schrijft het bericht, de PO verstuurt). Wacht op: concept ja/nee en afzenderadres.
+- A7: open: maten (O17).
+- A8 t/m A10: open.
