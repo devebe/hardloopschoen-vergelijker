@@ -1,6 +1,8 @@
 # Schermspec: detailpagina
 
-_UX, 1 december 2026 (bijgewerkt na de PO-review en D27–D32). Status: **voorgesteld**. Issues #25, #30. URL: `/nl/schoenen/{slug}`, `/en/shoes/{slug}` ([IA](../information-architecture.md))._
+_UX, 1 december 2026 (bijgewerkt na de PO-review en D27–D34). Status: **voorgesteld**. Issues #25, #30. URL: `/nl/schoenen/{slug}`, `/en/shoes/{slug}` ([IA](../information-architecture.md))._
+
+**Bijgewerkt na D34**: de AI-regel staat **direct onder de tabbalk** (één regel, scrolt mee, niet sticky; §3.1a). De AI-labels en de regel krijgen het **basisicoon van de EU** voor AI-inhoud (design system §8.31). "Over deze gegevens" onderaan noemt alleen nog bronnen en update.
 
 Componenten: [design system §8](../design-system.md#8-componenten). Teksten: [jargon](../jargon.md). Mock: [`mockups/detail.html`](../mockups/detail.html) (statisch, illustratieve data, met een thema-schakelaar in de mockbalk). Data: `ShoeDetail` (data-model §11).
 
@@ -10,7 +12,7 @@ Componenten: [design system §8](../design-system.md#8-componenten). Teksten: [j
 3. **Geen landkeuze-tabs** (D27). De pagina zegt in welk land ze de beschikbaarheid toont en waarom ("op basis van je locatie"), met een kleine knop "wijzig" (§3.2).
 4. **AI-prijsknop is een primaire knop** en opent een **drawer (mobiel) of modal (vanaf 600 px)** (§3.2.1).
 5. **Kerncijfers als lijst** onder elkaar, niet als 2 × 2-raster (§3.4).
-6. **AI-labels** bij samenvatting, pros & cons, vertaalde citaten en reviewer-scores, plus één AI-regel per pagina (D28, §3.10).
+6. **AI-labels** bij samenvatting, pros & cons, vertaalde citaten en reviewer-scores, plus één AI-regel per pagina direct onder de tabbalk (D28, D34, §3.1a).
 7. **Header met hamburgermenu, footer, taalbanner** (D31, D32): zie [design system §8.27–8.30](../design-system.md) en [IA §4](../information-architecture.md).
 8. **Iconen van Base Web** (D29).
 
@@ -31,7 +33,8 @@ Wie dieper wil: wat is nieuw en alle kenmerken met bronverdeling ("stats for ner
 | # | Sectie (anker) | Inhoud | Bron (besluit) |
 |---|---|---|---|
 | 1 | **Kop** | Merk (label), naam (H1), status-banner indien nodig, productfoto met **heren/dames-switch rechtsboven in de foto**, daaronder de **tabbalk** | PO-review, A2.6, D13 |
-| 2 | **Beschikbaarheid** (`#overzicht`) | "Beschikbaarheid in {land}, op basis van je locatie. wijzig" · status bij de merkwebsite · gender, adviesprijs, gecontroleerd op · **primaire knop "Vind de beste prijs met je AI-assistent"** | D19, D22, D27 |
+| 1a | **AI-regel** (begin van `#overzicht`) | Eén regel direct onder de tabbalk: EU-icoon + "Deels met AI gemaakt, gecontroleerd door een mens", link naar `/nl/over#ai` | D28, D34 |
+| 2 | **Beschikbaarheid** | "Beschikbaarheid in {land}, op basis van je locatie. wijzig" · status bij de merkwebsite · gender, adviesprijs, gecontroleerd op · **primaire knop "Vind de beste prijs met je AI-assistent"** | D19, D22, D27 |
 | 3 | **Samenvatting** | Eigen tekst van 4 regels + AI-label | A9.2, D28 |
 | 4 | **Kerncijfers** | Lijst: Demping, Responsiviteit (energieteruggave), Drop, Gewicht (≈ in jouw maat). Daaronder het label Gebruik en het AI-label voor de scores | A3.5, A6.4, D26, D28 |
 | 5 | **Pluspunten en minpunten** | Max. 3 + 3, met bronnen per punt + AI-label | D6, D28 |
@@ -39,15 +42,15 @@ Wie dieper wil: wat is nieuw en alle kenmerken met bronverdeling ("stats for ner
 | 7 | **Wat reviewers zeggen** (`#reviews`) | Per reviewer: naam, uitgelicht citaat (+ vertaling met AI-label), links. Daaronder "Ook op video" | A9.3, D14, ADR-0004, D28 |
 | 8 | **Wat is nieuw** (`#nieuw`) | Tabel t.o.v. de voorganger. Alleen als de voorganger bestaat | A2.9 |
 | 9 | **Alle kenmerken** (`#specs`) | Gevoel (7 kenmerken met bereik en bronverdeling, AI-label), Specs, Pasvorm | A3.1, A3.2, D3 |
-| – | **Over deze gegevens** | Laatste update, bronnen, en **de AI-regel van deze pagina** (D28) + link "Hoe we werken" | brief, D25, D28 |
+| – | **Over deze gegevens** | Laatste update en bronnen + link "Hoe we werken". De AI-regel staat hier niet meer (D34) | brief, D25 |
 
-**Bij "niet meer verkrijgbaar"** (archief, D22): Kop (met status-banner) → tabbalk → **Lijkt op** met de kop "Verkrijgbare alternatieven" (direct onder de tabbalk, op de plek van de beschikbaarheid) → Samenvatting → Kerncijfers → Pros & cons → Reviews → Wat is nieuw → Alle kenmerken. De beschikbaarheid en de AI-knop vervallen. Tabvolgorde: Overzicht · Lijkt op · Reviews · Nieuw · Specs blijft gelijk, alleen het anker "Lijkt op" springt nu naar boven.
+**Bij "niet meer verkrijgbaar"** (archief, D22): Kop (met status-banner) → tabbalk → AI-regel → **Lijkt op** met de kop "Verkrijgbare alternatieven" (direct onder de tabbalk, op de plek van de beschikbaarheid) → Samenvatting → Kerncijfers → Pros & cons → Reviews → Wat is nieuw → Alle kenmerken. De beschikbaarheid en de AI-knop vervallen. Tabvolgorde: Overzicht · Lijkt op · Reviews · Nieuw · Specs blijft gelijk, alleen het anker "Lijkt op" springt nu naar boven.
 
 Waarom deze volgorde (PO-review, toegelicht):
 - **Beschikbaarheid direct na de kop**: de brief noemt beschikbaarheid de prioriteit. Met alleen de merkwebsite past het in drie regels plus één knop.
 - **Samenvatting vóór de cijfers**: vier regels gewone taal geven context; de cijfers eronder bevestigen het. Voor wie alleen de cijfers wil: ze staan binnen één scroll.
 - **Alternatieven vóór reviews**: wie twijfelt, vergelijkt eerst; de reviews zijn de onderbouwing.
-- **Hoogte op 375 × 812**: header 56 + kop ca. 76 + foto 240 + tabbalk 44 + beschikbaarheid ca. 150 = ca. 570 px. De knop "Vind de beste prijs" staat op een iPhone 13 mini en groter in het eerste scherm; op 375 × 667 (iPhone SE) net eronder. De samenvatting begint na één korte scroll.
+- **Hoogte op 375 × 812**: header 56 + kop ca. 76 + foto 240 + tabbalk 44 + AI-regel 48 + beschikbaarheid ca. 142 = ca. 606 px. De knop "Vind de beste prijs" staat op een iPhone 13 mini en groter in het eerste scherm, al wordt het met de AI-regel (D34) krapper als de browserbalken zichtbaar zijn; op 375 × 667 (iPhone SE) eronder. De samenvatting begint na één korte scroll.
 
 ## 3. Sectie per sectie
 
@@ -66,6 +69,26 @@ Waarom deze volgorde (PO-review, toegelicht):
   - "Lijkt op" in plaats van "Alternatieven": korter (de vijf tabs passen zo op 375 px), en het is de sectiekop.
   - Met JS: het actieve item volgt de scrollpositie (`aria-current="location"`). Zonder JS: geen actief item.
 - Geen deelknop, favoriet of sterren.
+
+### 3.1a AI-regel onder de tabbalk (D28, D34)
+Doel: de loper ziet bij de eerste blik dat een deel van de pagina met AI is gemaakt, zonder dat het de schoen verdringt.
+```
+├─────────────────────────────────────────┤
+│ Overzicht  Lijkt op  Reviews  Nieuw  Specs│ tabbalk 44, sticky
+├─────────────────────────────────────────┤
+│ [AI] Deels met AI gemaakt, gecontroleerd│ AiLabel (§8.31), caption 12/16, c2,
+│      door een mens                      │ stippellijn; tikvlak 44 hoog
+│ Beschikbaarheid in Nederland, op basis  │ 12 px eronder
+```
+- **Eén `AiLabel`** (design system §8.31), dezelfde stijl als de labels bij de onderdelen: EU-icoon (16 px hoog, 50%-variant) + tekst in `caption`, content.secondary, stippellijn. Geen kader, geen achtergrond, geen sluitknop.
+- **Tekst**: NL "Deels met AI gemaakt, gecontroleerd door een mens" · EN "Partly made with AI, checked by a person". Past op 375 px in één regel (ca. 49 tekens + icoon); bij groter lettertype of zoom breekt hij netjes af.
+- **Link**: de hele regel, naar `/nl/over#ai` / `/en/about#ai`. Toegankelijke naam: zichtbare tekst + verborgen ". Lees welke onderdelen en hoe we werken." / ". See which parts, and how we work."
+- **Welke onderdelen**: die noemt de regel niet meer (te lang voor één regel). Elk AI-onderdeel heeft zijn eigen label op de plek zelf; de volledige lijst "met AI / zonder AI" staat op "Hoe we werken" (`#ai`).
+- **Positie**: in de normale flow, direct na de tabbalk, 4 px eronder. **Niet sticky**: hij scrolt mee met de inhoud en schuift onder de sticky tabbalk weg. Alleen header en tabbalk plakken (§5.1).
+- **Anker**: `#overzicht` begint bij de AI-regel (wrapper om regel + beschikbaarheid/samenvatting/kerncijfers). Een tik op "Overzicht" laat de regel dus direct onder de tabbalk zien, in plaats van hem eronder te verstoppen.
+- **Geen AI op de pagina** (alleen fabrikant, geen reviews): regel "Op deze pagina is geen AI gebruikt" / "No AI was used on this page", **zonder icoon** (het icoon betekent "AI gebruikt"), zelfde link.
+- **Archief**: zelfde plek, tussen tabbalk en "Verkrijgbare alternatieven".
+- Desktop: zelfde regel over de volle contentbreedte, links uitgelijnd met de kolommen eronder.
 
 ### 3.2 Beschikbaarheid (`AvailabilityStatus`, design system §8.10)
 ```
@@ -231,15 +254,14 @@ Scores met AI uit reviews gehaald, gecontroleerd door een mens   ← AI-label
 - Groepen zijn open (geen uitklapper om de groep), alleen de bronverdeling klapt uit.
 - Bij "Reviewers verschillen": "wijkt af" bij de uitschieter, alle bronnen met link.
 
-### 3.10 Over deze gegevens en de AI-regel (D28)
-`caption`, twee alinea's:
-- NL: "Specs: Nike (bijgewerkt 1 dec. 2026). Reviews: 3 geschreven reviews. Beschikbaarheid: dagelijks gecontroleerd op de website van Nike."
-- NL: "**AI op deze pagina**: de samenvatting, de plus- en minpunten, de vertalingen van citaten en de scores uit reviews zijn voorgesteld door een AI-model (Claude) en door een mens gecontroleerd. Specs, beschikbaarheid en de vergelijkbare schoenen komen niet van AI. Hoe we werken"
-- EN: "**AI on this page**: the summary, the pros and cons, the translations of quotes and the scores from reviews were suggested by an AI model (Claude) and checked by a person. Specs, availability and the similar shoes don't come from AI. How we work"
-- "Hoe we werken" linkt naar `/nl/over#ai`.
-- Waarom onderaan en niet bovenaan: de labels staan al bij elk onderdeel; een regel bovenaan zou de eerste blik op de schoen vullen met uitleg. De PO vroeg om een rustige oplossing. Zie open punt 2.
+### 3.10 Over deze gegevens
+`caption`, één alinea:
+- NL: "Specs: Nike (bijgewerkt 1 dec. 2026). Reviews: 3 geschreven reviews. Beschikbaarheid: dagelijks gecontroleerd op de website van Nike. Hoe we werken"
+- EN: "Specs: Nike (updated 1 Dec 2026). Reviews: 3 written reviews. Availability: checked daily on Nike's website. How we work"
+- "Hoe we werken" linkt naar `/nl/over` / `/en/about`.
+- De AI-regel staat sinds D34 **direct onder de tabbalk** (§3.1a), niet meer hier.
 
-**Wanneer valt een AI-label weg?** Als het onderdeel er niet is (geen samenvatting, geen pros & cons, geen vertaling, geen reviewer-scores). Het label in "Kerncijfers" valt weg als demping en responsiviteit alleen van de fabrikant komen. De AI-regel onderaan noemt alleen de onderdelen die op de pagina staan; staat er niets van AI, dan: "Op deze pagina is geen AI gebruikt." / "No AI was used on this page."
+**Wanneer valt een AI-label weg?** Als het onderdeel er niet is (geen samenvatting, geen pros & cons, geen vertaling, geen reviewer-scores). Het label in "Kerncijfers" valt weg als demping en responsiviteit alleen van de fabrikant komen. Staat er niets van AI op de pagina, dan wordt de AI-regel onder de tabbalk "Op deze pagina is geen AI gebruikt" / "No AI was used on this page", zonder icoon (§3.1a).
 
 ## 4. States
 
@@ -250,7 +272,8 @@ Scores met AI uit reviews gehaald, gecontroleerd door een mens   ← AI-label
 | **Weinig data** | Subjectief kenmerk zonder bronnen | Rij in de kerncijfers: "–" + "Nog geen oordeel". De rij blijft staan |
 | **1 bron** | `source_count = 1` | "gebaseerd op 1 bron" (D2) |
 | **Reviewers verschillen** | D10 | Regel "Reviewers verschillen" in de lijst en in Alle kenmerken; "wijkt af" in de bronverdeling |
-| **Alleen fabrikant, geen reviewers** | – | Bronlabel "gebaseerd op 1 bron (Nike)". Reviews: "Nog geen geschreven reviews van onze reviewers." Samenvatting en pros & cons kunnen ontbreken: secties en hun AI-labels weglaten |
+| **Alleen fabrikant, geen reviewers** | – | Bronlabel "gebaseerd op 1 bron (Nike)". Reviews: "Nog geen geschreven reviews van onze reviewers." Samenvatting en pros & cons kunnen ontbreken: secties en hun AI-labels weglaten. Is er nergens AI gebruikt: AI-regel "Op deze pagina is geen AI gebruikt", zonder icoon (§3.1a) |
+| **AI-regel** | Altijd, direct onder de tabbalk | "[EU-icoon] Deels met AI gemaakt, gecontroleerd door een mens" (link `#ai`). Scrolt mee, niet sticky. Ook in het archief en zonder JS (gewone link) |
 | **Geen reviewers, geen video's** | – | Reviews: "Nog geen reviews. We voegen ze toe zodra reviewers deze schoen getest hebben." |
 | **Gemeten door reviewer** | D3 | "gemeten door {reviewer}" (link), overal zichtbaar |
 | **Schatting** | Gewicht niet in referentiemaat, berekende drop | `≈` + "schatting" |
@@ -260,7 +283,7 @@ Scores met AI uit reviews gehaald, gecontroleerd door een mens   ← AI-label
 | **Beschikbaarheid onbekend** | > 48 uur | "● Beschikbaarheid onbekend · laatste controle 3 dagen geleden" (warning); link naar de merkpagina; AI-knop blijft |
 | **Land niet afgeleid** | Geen JS, of tijdzone/taal geeft geen NL/BE/DE | Regel zonder "op basis van je locatie" (tabel §3.2); NL |
 | **Geen adviesprijs** | – | Tweede regel zonder prijs; in de AI-vraag vervalt het deel tussen haakjes |
-| **Niet meer verkrijgbaar** | Archief | Status-banner onder de H1: "**Niet meer verkrijgbaar.** Nike verkoopt deze schoen niet meer. De gegevens blijven staan om te vergelijken." Beschikbaarheid en AI-knop vervallen. "Verkrijgbare alternatieven" direct onder de tabbalk (D22) |
+| **Niet meer verkrijgbaar** | Archief | Status-banner onder de H1: "**Niet meer verkrijgbaar.** Nike verkoopt deze schoen niet meer. De gegevens blijven staan om te vergelijken." Beschikbaarheid en AI-knop vervallen. Na de tabbalk: eerst de AI-regel, dan "Verkrijgbare alternatieven" (D22, D34) |
 | **Geen voorganger** | – | "Wat is nieuw" en de tab "Nieuw" vervallen |
 | **Minder dan 3 alternatieven** | A6.1 | Toon wat er is. Nul: "Nog te weinig gegevens om vergelijkbare schoenen te kiezen."; "Vergelijk in tabel" vervalt |
 | **Eén gender** | – | Statisch label in de hoek van de foto |
@@ -287,6 +310,8 @@ Scores met AI uit reviews gehaald, gecontroleerd door een mens   ← AI-label
 ├─────────────────────────────────────────┤
 │ Overzicht  Lijkt op  Reviews  Nieuw  Specs│ tabbalk 44, sticky
 ├─────────────────────────────────────────┤
+│ [AI] Deels met AI gemaakt, gecontroleerd│ AI-regel (§3.1a): caption c2, stippellijn,
+│      door een mens                      │ EU-icoon; scrolt mee, NIET sticky
 │ Beschikbaarheid in Nederland, op basis  │ bodyS c2
 │ van je locatie. wijzig                  │
 │ ● Op voorraad bij Nike ↗                │ label 16/24
@@ -298,8 +323,8 @@ Scores met AI uit reviews gehaald, gecontroleerd door een mens   ← AI-label
 │                                         │
 │ Samenvatting                            │ H2
 │ Een zwaar gedempte trainer voor …       │ body, 4 regels
-│ Samengevat met AI uit 3 reviews en de   │ AI-label (caption, stippellijn)
-│ specs van Nike, gecontroleerd door een… │
+│ [AI] Samengevat met AI uit 3 reviews en │ AI-label (EU-icoon, caption, stippellijn)
+│ de specs van Nike, gecontroleerd door … │
 │                                         │
 │ Kerncijfers                             │ H2
 │ ─────────────────────────────────────── │
@@ -317,13 +342,13 @@ Scores met AI uit reviews gehaald, gecontroleerd door een mens   ← AI-label
 │               schatting · heren EU 42 ⌄ │
 │ ─────────────────────────────────────── │
 │ Gebruik [Rustig/dagelijks] [Lange duur…]│
-│ Scores met AI uit reviews gehaald, …    │ AI-label
+│ [AI] Scores met AI uit reviews gehaald… │ AI-label
 │ Pluspunten / Minpunten + AI-label       │
 │ Lijkt op (3)                            │ H2
 │ Wat reviewers zeggen                    │ H2
 │ Wat is nieuw t.o.v. Vomero 17           │
 │ Alle kenmerken                          │
-│ Over deze gegevens + AI-regel           │
+│ Over deze gegevens (bronnen, update)    │ caption
 ├─────────────────────────────────────────┤
 │ footer (§8.29)                          │
 └─────────────────────────────────────────┘
@@ -342,6 +367,7 @@ Begin van de pagina      Omlaag gescrold, voorbij de foto   Daarna weer iets omh
 - Eén regel: **de tabbalk plakt altijd direct onder wat er van de header zichtbaar is.** Header en tabbalk bewegen tegelijk, met dezelfde duur en curve (200 ms, `motion.easing.standard`), zodat ze als één blok lijken. Uitwerking in design system §8.27.
 - Zichtbare hoogte bovenin: 100 px (header + tabbalk) of 44 px (alleen de tabbalk). `scroll-padding-top` volgt: 108 px of 52 px.
 - Een tik op een tab scrollt omlaag; de header verbergt dan meteen, zodat de sectiekop direct onder de tabbalk komt.
+- **De AI-regel plakt niet.** Hij hoort bij de inhoud en schuift bij omlaag scrollen onder de tabbalk weg. Een derde plakkende laag zou op 375 px te veel hoogte kosten en de rust breken. Wie terug wil: de tab "Overzicht" springt naar het begin van `#overzicht`, en dat begint bij de AI-regel.
 
 ### 5.2 Desktop (≥ 1136 px)
 ```
@@ -358,6 +384,7 @@ Begin van de pagina      Omlaag gescrold, voorbij de foto   Daarna weer iets omh
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ Overzicht   Lijkt op   Reviews   Nieuw   Specs                               │ tabbalk, sticky top 56
 ├──────────────────────────────────────────────────────────────────────────────┤
+│ [AI] Deels met AI gemaakt, gecontroleerd door een mens                       │ AI-regel, volle breedte, scrolt mee
 │ Beschikbaarheid in Nederland,…  │ Samenvatting                               │
 │ ● Op voorraad bij Nike ↗        │ Een zwaar gedempte trainer …               │
 │ Heren · € 160 · gecontr. 1 dec. │ Samengevat met AI …                        │
@@ -380,24 +407,24 @@ Begin van de pagina      Omlaag gescrold, voorbij de foto   Daarna weer iets omh
 - De switch staat visueel in de foto, maar in de HTML direct na de foto (`<figure>` met de afbeelding, daarna de fieldset), zodat schermlezers eerst de foto en dan de keuze horen.
 - Tabbalk: `<nav aria-label="Op deze pagina">` met links; geen `role="tablist"` (het zijn geen panelen).
 - Lagen (Drawer/Modal): titel als `aria-labelledby`, focus naar de titel of het eerste element bij openen, Esc en ✕ sluiten, focus terug naar de knop. Met JS modaal (achtergrond inert); zonder JS via `popover` (niet modaal, wel Esc en tikken ernaast).
-- AI-labels zijn links met een volledige naam ("Samengevat met AI uit 3 reviews en de specs van Nike, gecontroleerd door een mens. Lees hoe we AI gebruiken").
+- AI-labels zijn links met een volledige naam ("Samengevat met AI uit 3 reviews en de specs van Nike, gecontroleerd door een mens. Lees hoe we AI gebruiken"). Het EU-icoon is `aria-hidden`: de naam van de link zegt al "met AI", zodat een schermlezer het niet dubbel hoort (design system §8.31).
 - Header die verbergt: komt altijd terug als de toetsenbordfocus erin komt (WCAG 2.4.11: focus niet bedekt); `scroll-padding-top` volgt de zichtbare hoogte.
 - Externe links: `↗` (in het font) met verborgen tekst "(opent externe site)"; hetzelfde tabblad.
 - Citaten in een andere taal: `lang` op het origineel.
 
 ## 7. Open punten
 1. **Prefill-links AI-assistenten**: te verifiëren door frontend (§3.2.2). Geen PO-beslissing nodig.
-2. **De ene AI-regel per pagina staat onderaan** (bij "Over deze gegevens"), niet bovenaan. Reden: elk AI-onderdeel heeft al een label op de plek zelf; bovenaan zou het de eerste blik vullen. **Akkoord PO?** Alternatief: dezelfde regel direct onder de tabbalk.
+2. ~~Plek van de AI-regel~~: besloten in D34, direct onder de tabbalk (§3.1a). Gevolg ter info: de regel noemt niet meer welke onderdelen (dat past niet in één regel); dat doen de labels per onderdeel en "Hoe we werken".
 3. **"Wat is nieuw" volgt de switch** (§3.8), naar analogie van D30. Ter info.
 4. **Formulering AI-labels**: "gecontroleerd door een mens" (EN "checked by a person"). Het is nu één persoon (de PO). "Gecontroleerd door de redactie" klinkt groter dan het is. Ter info.
 
-Afgehandeld: accentkleur, naam, "Hoe we werken", "Ondergrond" verborgen (D23–D26); land automatisch (D27); AI-transparantie (D28); iconen (D29); gewicht in de vergelijking volgt gender (D30); hamburgermenu (D31); header, privacy, contact (D32).
+Afgehandeld: accentkleur, naam, "Hoe we werken", "Ondergrond" verborgen (D23–D26); land automatisch (D27); AI-transparantie (D28); iconen (D29); gewicht in de vergelijking volgt gender (D30); hamburgermenu (D31); header, privacy, contact (D32); AI-regel onder de tabbalk met EU-icoon (D34).
 
 ## 8. Wat frontend van backend nodig heeft (aanvulling op het contract, data-model §11)
 - **Gewicht per maat** voor alle maten, per gender, in EU/US/UK, plus de referentiemaat (voorkeur: lijst in de HTML).
 - **Bronverdeling** per subjectief kenmerk; **bron per objectieve waarde** met `entry_method`.
 - **Taal van elk citaat**, de vertaling in de paginataal, en of de vertaling met AI is gemaakt (altijd ja in de MVP, maar als veld, zodat het label klopt als er ooit een menselijke vertaling komt).
-- **Per AI-onderdeel een vlag `ai_assisted` + `reviewed_at`** (samenvatting, pros & cons, vertaling, scores uit reviews), zodat het label alleen verschijnt waar het klopt en de AI-regel onderaan de juiste onderdelen noemt.
+- **Per AI-onderdeel een vlag `ai_assisted` + `reviewed_at`** (samenvatting, pros & cons, vertaling, scores uit reviews), zodat het label alleen verschijnt waar het klopt en de AI-regel onder de tabbalk weet of er AI op de pagina staat.
 - **Video-only reviewers** per schoen.
 - **Beschikbaarheid bij de merkwebsite** per land × gender (status, URL, `checked_at`) en **adviesprijs** per land × gender.
 - **Bronnen per pro/con**; **likeness** (score, coverage, uitlegzin EN/NL); **"Wat is nieuw"** (waarden + verschilzinnen, gewicht per gender).

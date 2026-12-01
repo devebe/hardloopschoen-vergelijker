@@ -4,6 +4,8 @@ _UX, 1 december 2026 (bijgewerkt na D19, D21–D23; issue #30; PO-review en D27�
 
 Gerelateerd: [informatiearchitectuur](information-architecture.md), schermspecs [detail](screens/detail.md), [zoeken](screens/search.md), [vergelijking](screens/compare.md), [Hoe we werken](screens/about.md), [privacy](screens/privacy.md), [jargonteksten](jargon.md), HTML-mocks in [`mockups/`](mockups/).
 
+**Bijgewerkt na D34**: §8.31 `AiLabel` krijgt het **EU-basisicoon voor AI-inhoud** (definitief sinds 10 juni 2026, vrij te gebruiken), met bron, status en voorwaarden in §8.31.1; token `color.*.aiIcon`. De paginaregel op de detailpagina staat direct onder de tabbalk.
+
 **Bijgewerkt na de PO-review (D27–D32)**
 - **Meer Base Web-patronen**, per component benoemd in de tabel in §8.0.
 - **Iconen van Base Web** als inline SVG (D29), §8.32. Licentiebestand mee in de repo.
@@ -595,12 +597,40 @@ Lettertype: Schibsted Grotesk (SIL Open Font License 1.1). Iconen: Base Web (MIT
 Zie §8.11 (gebruik 2). Er is geen aparte landbanner meer (D27).
 
 ### 8.31 AI-label (`AiLabel`)
-Doel: zichtbaar maken wat met AI is gemaakt en door een mens is gecontroleerd (D28, AI Act art. 50). Rustig, niet schreeuwerig.
+Doel: zichtbaar maken wat met AI is gemaakt en door een mens is gecontroleerd (D28, D34, AI Act art. 50). Rustig, niet schreeuwerig.
 ```
-Samengevat met AI uit 3 reviews en de specs van Nike, gecontroleerd door een mens   ← caption, stippellijn
+[AI] Samengevat met AI uit 3 reviews en de specs van Nike, gecontroleerd door een mens   ← EU-icoon + caption, stippellijn
 ```
-- Een **link** in `caption` (12/16), content.secondary, onderstreept met een stippellijn (zoals een bronlabel, §8.2), tikvlak 44 px hoog. Doel: `/nl/over#ai` (`/en/about#ai`). Geen icoon, geen kleurvlak, geen badge: de tekst draagt het.
+- Een **link** in `caption` (12/16), content.secondary, onderstreept met een stippellijn (zoals een bronlabel, §8.2), tikvlak 44 px hoog. Doel: `/nl/over#ai` (`/en/about#ai`). Vooraan het **EU-icoon** (zie hieronder), 4 px (`space.1`) ervoor; geen kleurvlak, geen badge. De tekst draagt de betekenis, het icoon maakt het herkenbaar.
 - Toegankelijke naam: de zichtbare tekst + verborgen " Lees hoe we AI gebruiken." / " Read how we use AI."
+
+#### 8.31.1 Het EU-icoon voor AI-inhoud (D34)
+**Wat het is** (nagekeken op 1 december 2026):
+- De Europese Commissie publiceerde op **10 juni 2026** de definitieve **Code of Practice on Transparency of AI-generated Content** (gedragscode voor het markeren en labelen van AI-inhoud, AI Act art. 50). **Annex 1** bevat een optioneel **EU-icoon in drie varianten**: een **basisicoon**, een icoon voor **volledig AI-gegenereerd** en een icoon voor **deels door AI bewerkt**. Het hoofdelement is het acroniem **"AI"** in hoofdletters (Engels; een nationale-taalversie alleen als nationale taalwetgeving dat eist).
+- Elke variant bestaat in **vier kleuren**: zwart, wit, en zwart en wit op **50% transparantie**. Te downloaden als SVG en PNG (ZIP).
+- **Status: definitief.** De Commissie concludeerde op **8 juli 2026** dat de code art. 50 lid 2, 4 en 5 adequaat dekt; de AI Board volgde op 9 juli 2026. De AI-Office overweegt minstens elke twee jaar een update; dan kunnen de iconen wijzigen.
+- **Bedoeld voor**: deepfakes (beeld, audio, video) en **tekst die het publiek informeert over zaken van algemeen belang**. Het basisicoon is voor gevallen waarin AI meedeed, of waarin een eigen tekstlabel of een tweede laag (uitleg via een link) wordt gebruikt.
+- **Voorwaarden**: "These icons are made publicly available for everyone to use freely, without the need for attribution to the Commission or the AI Office." Gebruik is optioneel. **Gebruik door wie de code niet ondertekent, mag niet worden opgevat als het signaal dat je de code volgt.** Ondertekenaars volgen de plaatsingsregels uit Section 2. De pagina stelt geen eisen aan minimale grootte of kleur, behalve de toegankelijkheidsadviezen (duidelijk zichtbaar, gewone taal ernaast, alt-tekst of ARIA).
+
+**Wat wij doen**
+- **Het basisicoon**, niet "volledig gegenereerd" (een mens controleert alles) en niet "deels bewerkt" (dat is voor bestaand mensenwerk dat AI aanpaste). Ons eigen tekstlabel ernaast en de link naar `#ai` als tweede laag passen precies bij het basisicoon.
+- **Inhoudelijk**: onze AI-teksten worden door een mens gecontroleerd voordat ze online komen. Art. 50 lid 4 kent daarvoor een uitzondering; het label is dus vrijwillige transparantie (D28). Inschatting, geen juridisch advies. Comparun ondertekent de code niet en **zegt nergens dat het de code volgt**; we gebruiken alleen het vrij beschikbare icoon.
+- **Bestand**: de officiële SVG-ZIP, het basisicoon, **vorm ongewijzigd** (paden en viewBox zoals geleverd). Frontend zet het als symbool `i-ai` in de SVG-sprite (§8.32); dat is de enige plek, zodat een nieuwe versie van de EU één bestandswissel is.
+- **Kleur** (token `color.*.aiIcon`): de officiële 50%-varianten, rustig naast de grijze labeltekst. Licht thema: zwart op 50% (op wit ca. 3,9:1, op `#F6F6F6` ca. 3,9:1). Donker thema: wit op 50% (op `#121212` ca. 5,4:1, op `#1E1E1E` ca. 5,1:1). Alle ≥ 3:1 (WCAG 1.4.11). Frontend mag de fill via CSS op `#000`/`#FFF` met `fill-opacity: .5` zetten, mits het resultaat gelijk is aan de officiële variant; anders beide varianten inline. Bij `prefers-contrast: more`: de volle zwarte/witte variant. Contrastwaarden zijn berekend op 50% dekking; frontend controleert ze met de echte bestanden.
+- **Maat**: 16 px hoog (`size.iconS`), breedte volgens de verhouding van het officiële bestand. Verticaal gecentreerd op de eerste tekstregel.
+- **Toegankelijkheid**: `aria-hidden="true"`. De link zegt al "met AI", dus een schermlezer hoort de melding één keer (dat volgt het EU-advies over alt-tekst/ARIA in geest: de AI-melding is voor iedereen waarneembaar).
+- **Geen icoon** waar geen AI is gebruikt (regel "Op deze pagina is geen AI gebruikt").
+- **Credits**: niet verplicht; de footer noemt het icoon niet (§8.29).
+- **Mock-ups**: de mock tekent een **placeholder** (eigen tekening "AI" in een kader). Die is **niet** de officiële vorm: de SVG zit in een ZIP die UX in deze ronde niet kon uitpakken. Frontend neemt het echte bestand over. **Wanneer opnieuw kijken**: bij een update van de code door het AI Office (minstens elke twee jaar), of als de iconenpagina een nieuwe versie toont.
+
+**Bronnen** (geraadpleegd op 1 december 2026)
+- EU Icons for labelling AI-generated content (Commissie, pagina bijgewerkt 25 november 2026): https://digital-strategy.ec.europa.eu/en/policies/eu-icons-labelling-ai-generated-content · SVG-ZIP: https://ec.europa.eu/newsroom/dae/redirection/document/129546 · PNG-ZIP: https://ec.europa.eu/newsroom/dae/redirection/document/129547
+- Commission publishes Code of Practice on marking and labelling AI-generated content (10 juni 2026): https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content
+- Code of Practice (beleidspagina): https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content · FAQ: https://digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-content
+- Commission opinion on the assessment of the Code (8 juli 2026): https://digital-strategy.ec.europa.eu/en/library/commission-opinion-assessment-code-practice-transparency-ai-generated-content
+- Secundair, voor de beschrijving "AI" als hoofdelement en de vier kleurvarianten: Lewis Silkin (24 juli 2026) https://www.lewissilkin.com/insights/2026/07/24/the-eus-new-ai-labelling-rules-what-every-organisation-needs-to-know-102ne35 · NicFab (11 juni 2026) https://www.nicfab.eu/en/posts/code-of-practice-transparency-ai-content/
+
+#### 8.31.2 Teksten en plaatsing
 - **Teksten** (één per soort onderdeel):
   | Onderdeel | NL | EN |
   |---|---|---|
@@ -608,9 +638,11 @@ Samengevat met AI uit 3 reviews en de specs van Nike, gecontroleerd door een men
   | Pros & cons | Opgesteld met AI uit de reviews, gecontroleerd door een mens | Drafted with AI from the reviews, checked by a person |
   | Vertaling van een citaat (voorvoegsel) | Vertaald met AI, gecontroleerd door een mens: “…” | Translated with AI, checked by a person: “…” |
   | Reviewer-scores (kerncijfers, Gevoel, vergelijkingstabel) | Scores met AI uit reviews gehaald, gecontroleerd door een mens | Scores taken from reviews with AI, checked by a person |
-  | Paginaregel (detail, onderaan) | AI op deze pagina: … (detail §3.10) | AI on this page: … |
-- **Waar niet**: specs, beschikbaarheid, adviesprijs, de likeness en de uitlegzin, "wat is nieuw" en verschilmarkeringen (vaste rekenregels en zinspatronen, A9.1). Daar staat geen label; de paginaregel zegt dat expliciet.
-- Het label staat **onder** het onderdeel (na de tekst), behalve bij een vertaling (vooraan, zodat niemand de vertaling voor de woorden van de reviewer houdt).
+  | Paginaregel (detail, direct onder de tabbalk, D34) | Deels met AI gemaakt, gecontroleerd door een mens (detail §3.1a) | Partly made with AI, checked by a person |
+  | Paginaregel zonder AI (zonder icoon) | Op deze pagina is geen AI gebruikt | No AI was used on this page |
+- **Waar niet**: specs, beschikbaarheid, adviesprijs, de likeness en de uitlegzin, "wat is nieuw" en verschilmarkeringen (vaste rekenregels en zinspatronen, A9.1). Daar staat geen label; "Hoe we werken" (`#ai`) zegt dat expliciet in de lijst "met AI / zonder AI" (de paginaregel is sinds D34 te kort om het te noemen).
+- Het label staat **onder** het onderdeel (na de tekst), behalve bij een vertaling (vooraan, zodat niemand de vertaling voor de woorden van de reviewer houdt) en de paginaregel (direct onder de tabbalk, scrolt mee, niet sticky).
+- Het EU-icoon staat in **elk** AI-label: samenvatting, pros & cons, vertaling (vóór "Vertaald met AI"), reviewer-scores (detail en vergelijkingstabel) en de paginaregel. Altijd één icoon per label, nooit los.
 - Eén label per onderdeel, niet per regel. In tabellen één label per groep, niet per cel.
 
 ### 8.32 Iconen (`Icon`)
@@ -628,11 +660,12 @@ Samengevat met AI uit 3 reviews en de specs van Nike, gecontroleerd door een men
 | `help` (vraagteken in een cirkel) | **Eigen**, in Base Web-stijl | Uitlegknop jargon (§8.13). Base Web heeft geen help-icoon |
 | `copy` (twee rechthoeken) | **Eigen**, in Base Web-stijl | "Vraag kopiëren" |
 | ↗ en ↓ | Tekens in het font (§4.1) | Externe links; geen SVG nodig |
+| `ai` (EU-basisicoon) | **Europese Commissie**, Annex 1 van de Code of Practice on Transparency of AI-generated Content; vrij te gebruiken, geen naamsvermelding (§8.31.1) | Alleen in het AI-label (§8.31). Eigen kleur (officiële 50%-variant), niet `currentColor` |
 
 - **Stijl van de eigen iconen**: viewBox 24 × 24, lijnen van 2 px met ronde uiteinden en hoeken, uitgelijnd op het pixelraster, zoals de chevron en het kruis van Base Web. Paden staan in de mock-ups (`mockups/detail.html`, symbolen `i-help` en `i-copy`).
 - Maten: 16, 20 of 24 px (`size.iconS/M/L`). Kleur `currentColor`. Altijd `aria-hidden="true"`; de knop of link draagt de naam.
 - Frontend levert ze als kleine componenten of een SVG-sprite in de HTML; geen icoonfont, geen extern bestand.
-- Niet gebruikt: AI-symbolen (sterretjes, "sparkles"); het AI-label is tekst (§8.31).
+- Niet gebruikt: andere AI-symbolen (sterretjes, "sparkles"). Voor AI alleen het EU-icoon, en alleen naast de tekst van het AI-label (§8.31).
 
 ### 8.33 Land kiezen (`CountryPicker`)
 Doel: het afgeleide land corrigeren (D27), bijvoorbeeld een Belg met een Nederlandse browser.

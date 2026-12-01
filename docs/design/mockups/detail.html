@@ -21,6 +21,9 @@
   - Font: Schibsted Grotesk. ALLEEN IN DEZE MOCK geladen van jsDelivr. Op de site zelf gehost (ADR-0007).
   - AI-links: de vraag staat leesbaar in de href (regeleinden als %0A). Op de site: encodeURIComponent.
   - "Vraag kopiëren" heeft JS nodig; de textarea onder "Vraag bekijken" is de variant zonder JS.
+  - AI-regel direct onder de tabbalk (D34). Hij scrolt mee; alleen de tabbalk is sticky.
+  - AI-icoon (symbool i-ai): PLACEHOLDER, eigen tekening ("AI" in een kader), NIET de officiële vorm. Op de site komt hier
+    het officiële basisicoon uit de SVG-ZIP van de Europese Commissie (design-system §8.31), zonder de vorm te wijzigen.
   - ALLE DATA IS ILLUSTRATIEF: geen goedgekeurde scores, prijzen of voorraad.
 -->
 <style>
@@ -43,6 +46,7 @@
   --font:"Schibsted Grotesk","Schibsted Grotesk Fallback",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --ease:cubic-bezier(.2,.8,.4,1);
   --nav-h:56px;
+  --ai-ico:#000000;
 }
 /* ---------- tokens: donker (systeem, tenzij de mock "Licht" forceert) ---------- */
 @media (prefers-color-scheme:dark){
@@ -55,6 +59,7 @@
     --pos:#4CC27A;--warn:#F0B429;
     --track:#2E2E2E;--photo:#E6E6E6;
     --layer:#1E1E1E;--overlay:0 0 0 1px #2E2E2E;
+    --ai-ico:#FFFFFF;
   }
 }
 /* ---------- alleen mock: thema forceren ---------- */
@@ -67,6 +72,7 @@
   --pos:#4CC27A;--warn:#F0B429;
   --track:#2E2E2E;--photo:#E6E6E6;
   --layer:#1E1E1E;--overlay:0 0 0 1px #2E2E2E;
+  --ai-ico:#FFFFFF;
 }
 :root:has(#th-light:checked){color-scheme:light}
 @media (prefers-contrast:more){:root{--line:var(--ctl)}}
@@ -160,7 +166,7 @@ body:has(#c-nl:checked) .seg label[for=c-nl],body:has(#c-be:checked) .seg label[
 .tabrow a[aria-current]{color:var(--c1);box-shadow:inset 0 -2px 0 var(--c1)}
 
 /* ---------- beschikbaarheid + AI-knop ---------- */
-.avail{margin-top:20px}
+.avail{margin-top:12px}
 .where{margin:0;font-size:14px;line-height:20px;color:var(--c2)}
 .where .btn3{margin:-12px 0;font-size:14px}
 .status{margin:4px 0 0;font:500 16px/24px var(--font);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -172,8 +178,15 @@ body:has(#c-nl:checked) .seg label[for=c-nl],body:has(#c-be:checked) .seg label[
 .avail .btn1{margin-top:16px}
 
 /* ---------- AI-label ---------- */
-.ailabel{display:inline-flex;align-items:center;min-height:44px;font-size:12px;line-height:16px;color:var(--c2);text-decoration:underline dotted;text-underline-offset:3px}
+.ailabel{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:12px;line-height:16px;color:var(--c2);text-decoration:underline dotted;text-underline-offset:3px}
 p .ailabel{min-height:0;padding:12px 0;margin:-12px 0}
+/* AI-icoon: officiële EU-varianten zijn zwart of wit, elk ook op 50% transparantie. We gebruiken de 50%-varianten. */
+.aiico{width:24px;height:16px;flex:none;color:var(--ai-ico);opacity:.5}
+@media (prefers-contrast:more){.aiico{opacity:1}}
+.trans .aiico{vertical-align:-3px;margin-right:4px}
+/* AI-regel direct onder de tabbalk: scrolt mee, niet sticky */
+.aipage{margin:4px 0 0}
+.aipage .ailabel{min-height:44px;padding:0;margin:0}
 
 /* ---------- kerncijfers als lijst (Base Web List Item) ---------- */
 .stats{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -308,7 +321,7 @@ tbody th{font-weight:500}
   .tabs{margin:24px 0 0}
   .ov{display:grid;grid-template-columns:5fr 7fr;column-gap:48px;align-items:start}
   .ov .avail{grid-column:1;grid-row:1/span 2}
-  .ov .sum{grid-column:2;grid-row:1;margin-top:20px}
+  .ov .sum{grid-column:2;grid-row:1;margin-top:12px}
   .ov .key{grid-column:2;grid-row:2}
   .quotes{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
   .alts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:0}
@@ -333,6 +346,10 @@ tbody th{font-weight:500}
   <symbol id="i-chevr" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.29289 7.29289C8.90237 7.68342 8.90237 8.31658 9.29289 8.70711L12.5858 12L9.29289 15.2929C8.90237 15.6834 8.90237 16.3166 9.29289 16.7071C9.68342 17.0976 10.3166 17.0976 10.7071 16.7071L14.7071 12.7071C14.8946 12.5196 15 12.2652 15 12C15 11.7348 14.8946 11.4804 14.7071 11.2929L10.7071 7.29289C10.3166 6.90237 9.68342 6.90237 9.29289 7.29289Z"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.75 9.75a2.25 2.25 0 1 1 3.1 2.08c-.52.22-.85.72-.85 1.27v.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.25" r="1.1"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="10" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 6V5.5A1.5 1.5 0 0 0 13.5 4h-7A1.5 1.5 0 0 0 5 5.5v8A1.5 1.5 0 0 0 6.5 15H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <!-- PLACEHOLDER (eigen tekening, niet de officiële vorm) voor het EU-basisicoon (Annex 1, gedragscode transparantie
+       AI-gegenereerde inhoud, 10 juni 2026). Op de site: de paden van het officiële basisicoon uit de SVG-ZIP, vorm
+       ongewijzigd; viewBox en breedte volgen het officiële bestand. Zie design-system §8.31. -->
+  <symbol id="i-ai" viewBox="0 0 24 16"><rect x="1" y="1" width="22" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="12" y="11.6" text-anchor="middle" font-size="9" font-weight="700" font-family="system-ui,Arial,sans-serif" fill="currentColor">AI</text></symbol>
 </svg>
 
 <div class="mockbar">
@@ -394,7 +411,12 @@ tbody th{font-weight:500}
     </div>
   </nav>
 
-  <div class="ov" id="overzicht">
+  <!-- #overzicht begint bij de AI-regel, zodat die na een sprong via de tabbalk niet onder de tabbalk verdwijnt -->
+  <div id="overzicht">
+  <!-- De ene AI-regel per detailpagina (D28, D34): direct onder de tabbalk, scrolt mee -->
+  <p class="aipage"><a class="ailabel" href="about.html#ai"><svg class="aiico" aria-hidden="true"><use href="#i-ai"/></svg>Deels met AI gemaakt, gecontroleerd door een mens<span class="sr">. Lees welke onderdelen en hoe we werken.</span></a></p>
+
+  <div class="ov">
     <!-- (2) beschikbaarheid op basis van locatie + AI-prijsknop -->
     <section class="avail" aria-labelledby="h-buy">
       <h2 id="h-buy" class="sr">Kopen</h2>
@@ -422,7 +444,7 @@ tbody th{font-weight:500}
     <section class="sum" aria-labelledby="h-sum">
       <h2 id="h-sum">Samenvatting</h2>
       <p>Een zwaar gedempte trainer voor rustige en lange kilometers. Reviewers noemen de demping ruim en de foam stevig-zacht met een beetje terugveer. Hoger en zwaarder dan de Vomero 17. Minder geschikt voor tempowerk.</p>
-      <a class="ailabel" href="#">Samengevat met AI uit 3 reviews en de specs van Nike, gecontroleerd door een mens</a>
+      <a class="ailabel" href="about.html#ai"><svg class="aiico" aria-hidden="true"><use href="#i-ai"/></svg>Samengevat met AI uit 3 reviews en de specs van Nike, gecontroleerd door een mens</a>
     </section>
 
     <!-- (4) kerncijfers als lijst -->
@@ -456,8 +478,9 @@ tbody th{font-weight:500}
       <dl class="labels">
         <dt>Gebruik</dt><dd><span class="tag">Rustig/dagelijks</span><span class="tag">Lange duurloop</span><span class="tag">Herstel</span></dd>
       </dl>
-      <a class="ailabel" href="#">Scores met AI uit reviews gehaald, gecontroleerd door een mens</a>
+      <a class="ailabel" href="about.html#ai"><svg class="aiico" aria-hidden="true"><use href="#i-ai"/></svg>Scores met AI uit reviews gehaald, gecontroleerd door een mens</a>
     </section>
+  </div>
   </div>
 
   <!-- (5) pros & cons -->
@@ -476,7 +499,7 @@ tbody th{font-weight:500}
         <li><b aria-hidden="true">−</b><span>Dikke tong kan warm aanvoelen</span><span class="src cap"><a href="#">WearTesters</a></span></li>
       </ul>
     </div>
-    <div class="ailine"><a class="ailabel" href="#">Opgesteld met AI uit de reviews, gecontroleerd door een mens</a></div>
+    <div class="ailine"><a class="ailabel" href="about.html#ai"><svg class="aiico" aria-hidden="true"><use href="#i-ai"/></svg>Opgesteld met AI uit de reviews, gecontroleerd door een mens</a></div>
   </section>
 
   <!-- (6) alternatieven -->
@@ -505,13 +528,13 @@ tbody th{font-weight:500}
       <figure>
         <figcaption>Correr una Maratón · <span class="c2">Spaans</span></figcaption>
         <blockquote lang="es" cite="#">“Cita de ejemplo en español, como máximo una frase.”</blockquote>
-        <p class="trans"><a class="ailabel" href="#">Vertaald met AI, gecontroleerd door een mens</a>: “Voorbeeldcitaat in het Spaans, maximaal één zin.”</p>
+        <p class="trans"><a class="ailabel" href="about.html#ai"><svg class="aiico" aria-hidden="true"><use href="#i-ai"/></svg>Vertaald met AI, gecontroleerd door een mens</a>: “Voorbeeldcitaat in het Spaans, maximaal één zin.”</p>
         <div class="links"><a href="#">Lees review <span aria-hidden="true">↗</span></a><a href="#">Bekijk video <span aria-hidden="true">↗</span></a></div>
       </figure>
       <figure>
         <figcaption>Bieganie.pl · <span class="c2">Pools</span></figcaption>
         <blockquote lang="pl" cite="#">“Przykładowy cytat: amortyzacja jest świetna, ale but jest dość ciężki.”</blockquote>
-        <p class="trans"><a class="ailabel" href="#">Vertaald met AI, gecontroleerd door een mens</a>: “Voorbeeldcitaat: de demping is uitstekend, maar de schoen is vrij zwaar.”</p>
+        <p class="trans"><a class="ailabel" href="about.html#ai"><svg class="aiico" aria-hidden="true"><use href="#i-ai"/></svg>Vertaald met AI, gecontroleerd door een mens</a>: “Voorbeeldcitaat: de demping is uitstekend, maar de schoen is vrij zwaar.”</p>
         <div class="links"><a href="#">Lees review <span aria-hidden="true">↗</span></a></div>
       </figure>
     </div>
@@ -555,7 +578,7 @@ tbody th{font-weight:500}
         </details>
       </div>
       <div class="rv"><span>Zoolduurzaamheid</span><span class="v">–</span><span class="cap" style="grid-column:1/-1">Nog geen oordeel: alleen na echte kilometers.</span></div>
-      <a class="ailabel" href="#">Scores met AI uit reviews gehaald, gecontroleerd door een mens</a>
+      <a class="ailabel" href="about.html#ai"><svg class="aiico" aria-hidden="true"><use href="#i-ai"/></svg>Scores met AI uit reviews gehaald, gecontroleerd door een mens</a>
     </div>
 
     <div>
@@ -579,10 +602,9 @@ tbody th{font-weight:500}
     </div>
   </section>
 
-  <!-- Over deze gegevens, met de ene AI-regel per detailpagina (D28) -->
+  <!-- Over deze gegevens (de AI-regel staat sinds D34 onder de tabbalk) -->
   <section aria-label="Over deze gegevens">
-    <p class="cap">Specs: Nike (bijgewerkt 1 dec. 2026). Reviews: 3 geschreven reviews. Beschikbaarheid: dagelijks gecontroleerd op de website van Nike.</p>
-    <p class="cap">AI op deze pagina: de samenvatting, de plus- en minpunten, de vertalingen van citaten en de scores uit reviews zijn voorgesteld door een AI-model (Claude) en door een mens gecontroleerd. Specs, beschikbaarheid en de vergelijkbare schoenen komen niet van AI. <a href="#">Hoe we werken</a></p>
+    <p class="cap">Specs: Nike (bijgewerkt 1 dec. 2026). Reviews: 3 geschreven reviews. Beschikbaarheid: dagelijks gecontroleerd op de website van Nike. <a href="about.html">Hoe we werken</a></p>
   </section>
 </main>
 

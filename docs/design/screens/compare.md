@@ -70,7 +70,7 @@ waterdichte variant wel.
 [■] Alleen verschillen           [ Voeg mijn schoen toe ]
 ```
 - **`DiffToggle`** (§8.25): een checkbox met label "Alleen verschillen" / "Only differences", tikvlak 44 px. Aan: rijen waarin alle zichtbare kolommen dezelfde waarde hebben, verdwijnen (ook de bijbehorende labelregel). Werkt zonder JavaScript (`:has(#diff:checked)`); de server markeert gelijke rijen voor de kolommen die hij kent. Komt "mijn schoen" erbij, dan berekent JS de markering opnieuw. Een live-regio meldt: "8 rijen verborgen die bij alle schoenen gelijk zijn."
-- **AI-label** (DS §8.31) direct onder de bediening, boven de tabel: "Scores met AI uit reviews gehaald, gecontroleerd door een mens" / "Scores taken from reviews with AI, checked by a person", link naar `/nl/over#ai`. Eén label voor de hele tabel, niet per cel. Vervalt als geen enkele kolom reviewer-scores heeft.
+- **AI-label** (DS §8.31, met het EU-basisicoon vooraan, D34) direct onder de bediening, boven de tabel: "Scores met AI uit reviews gehaald, gecontroleerd door een mens" / "Scores taken from reviews with AI, checked by a person", link naar `/nl/over#ai`. Eén label voor de hele tabel, niet per cel. Vervalt als geen enkele kolom reviewer-scores heeft.
 - **"Voeg mijn schoen toe"** (secundaire knop, 44 px): opent de laag "Kies je schoen" (§5). Alleen zichtbaar met JavaScript (de functie heeft JS nodig; zonder JS tonen we geen knop die niets doet). Na het toevoegen verdwijnt de knop; wijzigen gaat via de kolomkop.
 - Op mobiel staan beide op één regel als het past; anders onder elkaar.
 

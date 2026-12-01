@@ -43,6 +43,7 @@
   --overlay:0 4px 16px rgba(0,0,0,.16);
   --layer:#FFFFFF;
   --nav-h:56px;
+  --ai-ico:#000000;
   color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){
@@ -55,6 +56,7 @@
     --pos:#4CC27A;--warn:#F0B429;
     --track:#2E2E2E;--photo:#E6E6E6;
     --overlay:0 0 0 1px #2E2E2E;--layer:#1E1E1E;
+    --ai-ico:#FFFFFF;
   }
 }
 /* alleen mock: thema forceren */
@@ -67,6 +69,7 @@
   --pos:#4CC27A;--warn:#F0B429;
   --track:#2E2E2E;--photo:#E6E6E6;
   --overlay:0 0 0 1px #2E2E2E;--layer:#1E1E1E;
+  --ai-ico:#FFFFFF;
 }
 :root:has(#th-light:checked){color-scheme:light}
 @media (prefers-contrast:more){:root{--line:var(--ctl)}}
@@ -85,7 +88,10 @@ a{color:var(--accent);text-underline-offset:3px}
 .ico{width:16px;height:16px;flex:none;vertical-align:middle;fill:currentColor}
 .ico20{width:20px;height:20px;flex:none;fill:currentColor}
 .ico24{width:24px;height:24px;flex:none;fill:currentColor}
-.ailabel{display:inline-flex;align-items:center;min-height:44px;font-size:12px;line-height:16px;color:var(--c2);text-decoration:underline dotted;text-underline-offset:3px}
+.ailabel{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:12px;line-height:16px;color:var(--c2);text-decoration:underline dotted;text-underline-offset:3px}
+/* EU-basisicoon voor AI (placeholder in de mock; design-system §8.31.1): officiële 50%-variant */
+.aiico{width:24px;height:16px;flex:none;color:var(--ai-ico);opacity:.5}
+@media (prefers-contrast:more){.aiico{opacity:1}}
 
 /* ---------- mockschakelaar (geen onderdeel van de site) ---------- */
 .mockbar{background:var(--bg2);color:var(--c2);font-size:12px;line-height:16px;padding:4px 8px;border-bottom:1px dashed var(--ctl)}
@@ -306,6 +312,8 @@ body:has(#diff:checked) tr.same{display:none}
   <symbol id="i-search" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M11 6C8.79086 6 7 7.79086 7 10C7 12.2091 8.79086 14 11 14C13.2091 14 15 12.2091 15 10C15 7.79086 13.2091 6 11 6ZM5 10C5 6.68629 7.68629 4 11 4C14.3137 4 17 6.68629 17 10C17 11.2958 16.5892 12.4957 15.8907 13.4765L19.7071 17.2929C20.0976 17.6834 20.0976 18.3166 19.7071 18.7071C19.3166 19.0976 18.6834 19.0976 18.2929 18.7071L14.4765 14.8907C13.4957 15.5892 12.2958 16 11 16C7.68629 16 5 13.3137 5 10Z"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="2" rx="1"/><rect x="4" y="5" width="16" height="2" rx="1"/><rect x="4" y="17" width="16" height="2" rx="1"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.29289 7.29289C7.68342 6.90237 8.31658 6.90237 8.70711 7.29289L12 10.5858L15.2929 7.29289C15.6834 6.90237 16.3166 6.90237 16.7071 7.29289C17.0976 7.68342 17.0976 8.31658 16.7071 8.70711L13.4142 12L16.7071 15.2929C17.0976 15.6834 17.0976 16.3166 16.7071 16.7071C16.3166 17.0976 15.6834 17.0976 15.2929 16.7071L12 13.4142L8.70711 16.7071C8.31658 17.0976 7.68342 17.0976 7.29289 16.7071C6.90237 16.3166 6.90237 15.6834 7.29289 15.2929L10.5858 12L7.29289 8.70711C6.90237 8.31658 6.90237 7.68342 7.29289 7.29289Z"/></symbol>
+  <!-- PLACEHOLDER (eigen tekening, niet de officiële vorm) voor het EU-basisicoon. Op de site: het officiële SVG (design-system §8.31.1). -->
+  <symbol id="i-ai" viewBox="0 0 24 16"><rect x="1" y="1" width="22" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="12" y="11.6" text-anchor="middle" font-size="9" font-weight="700" font-family="system-ui,Arial,sans-serif" fill="currentColor">AI</text></symbol>
   <symbol id="i-chevr" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.29289 7.29289C8.90237 7.68342 8.90237 8.31658 9.29289 8.70711L12.5858 12L9.29289 15.2929C8.90237 15.6834 8.90237 16.3166 9.29289 16.7071C9.68342 17.0976 10.3166 17.0976 10.7071 16.7071L14.7071 12.7071C14.8946 12.5196 15 12.2652 15 12C15 11.7348 14.8946 11.4804 14.7071 11.2929L10.7071 7.29289C10.3166 6.90237 9.68342 6.90237 9.29289 7.29289Z"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.75 9.75a2.25 2.25 0 1 1 3.1 2.08c-.52.22-.85.72-.85 1.27v.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.25" r="1.1"/></symbol>
 </svg>
@@ -373,7 +381,7 @@ body:has(#diff:checked) tr.same{display:none}
     <button class="btn2 addmine" popovertarget="sheet">Voeg mijn schoen toe</button>
   </div>
   <p class="sr" aria-live="polite"></p>
-  <p class="ailine" style="margin:0"><a class="ailabel" href="about.html#ai">Scores met AI uit reviews gehaald, gecontroleerd door een mens</a></p>
+  <p class="ailine" style="margin:0"><a class="ailabel" href="about.html#ai"><svg class="aiico" aria-hidden="true"><use href="#i-ai"/></svg>Scores met AI uit reviews gehaald, gecontroleerd door een mens</a></p>
 
   <!-- Vergelijkingstabel -->
   <div class="tablewrap" role="region" aria-label="Vergelijkingstabel" tabindex="0">

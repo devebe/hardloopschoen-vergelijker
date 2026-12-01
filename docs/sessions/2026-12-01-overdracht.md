@@ -13,8 +13,8 @@ _Geschreven door de PM aan het eind van een lange sessie (context bijna vol). Ee
 - **#13** Pilot Vomero 18: wacht op goedkeuring van de scores door de PO.
 
 ## Lopende achtergrondtaken bij het einde van de sessie
-1. **UX** (geen git): AI-regel direct onder de tabbalk, uitzoeken of er een officieel EU-icoon voor AI bestaat (anders neutraal "AI"-label), naam van de PO in de privacyverklaring (D34). Schrijft in de worktree `.claude/worktrees/agent-a8f6124590aae23cf` op branch `docs/design-screens`. **De nieuwe PM-sessie moet die wijzigingen controleren en committen** (`git status` in die worktree), daarna nieuwe mock-uplinks geven.
-2. **Backend** (issue #32): perspakketten en fotovoorwaarden van Puma, Nike, Saucony. Opent zelf een PR (`docs/perspakketten`). Daarna: eventueel een toestemmingsmail opstellen die de PO zelf verstuurt.
+1. **UX**: AI-regel onder de tabbalk met het officiële **EU-basisicoon** voor AI (code van 10 juni 2026, vrij te gebruiken; frontend haalt de echte SVG uit de ZIP van de Commissie), naam van de PO in de privacyverklaring. **Afgerond en gecommit.** Nog te doen door UX: **D35** (logo's van de AI-bedrijven op de knoppen, volgens hun merkrichtlijnen) en één zin over het EU-icoon op "Hoe we werken" (zonder te claimen dat we de code volgen).
+2. **Backend** (issue #32, **PR #33**): perspakketten. Uitkomst: geen merk levert per versie een foto per gender; Puma (openbare Media Hub, alleen redactioneel) en Nike (newsroom, persoonlijk/niet-commercieel) alleen met toestemming; Saucony niet bruikbaar. **Volgende stap**: toestemmingsmail opstellen, eerst aan Puma (Product PR Running), die de PO zelf verstuurt; contactpunten staan in `docs/sources/2026-12-perspakketten.md`.
 
 ## Wacht op de PO
 - Feedback op de mock-ups (links: `https://raw.githack.com/devebe/hardloopschoen-vergelijker/<commit-sha>/docs/design/mockups/{detail,search,compare,about,privacy}.html`; gebruik een commit-sha, niet de branchnaam, i.v.m. caching).

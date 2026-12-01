@@ -1,6 +1,6 @@
 # Schermspec: privacyverklaring
 
-_UX, 1 december 2026. Status: **voorgesteld**. Besluit D32, brief MVP-scope punt 8. URL: `/nl/privacy`, `/en/privacy` ([IA §2, §3](../information-architecture.md)). Mock: [`mockups/privacy.html`](../mockups/privacy.html) (NL en EN, te wisselen in de mockbalk; ook licht/donker)._
+_UX, 1 december 2026 (bijgewerkt na D34: verantwoordelijke bij naam). Status: **voorgesteld**. Besluit D32, D34, brief MVP-scope punt 8. URL: `/nl/privacy`, `/en/privacy` ([IA §2, §3](../information-architecture.md)). Mock: [`mockups/privacy.html`](../mockups/privacy.html) (NL en EN, te wisselen in de mockbalk; ook licht/donker)._
 
 Bronnen: D32 (statistieken, privacy, contact), D27 (land afleiden), ADR-0006 (hosting, database, geen IP-locatie), A10 (mijn schoen in de browser), design system §8.20 (AI-prijszoeker), Cloudflare-documentatie over Web Analytics (zie §8).
 
@@ -28,7 +28,7 @@ Eén korte, eerlijke pagina die de vraag **"Wat gebeurt er met mijn gegevens?"**
 | 3 | Bezoekersstatistieken (`#statistics`) | De enige meting; eerlijk over wat Cloudflare ziet |
 | 4 | Hosting en database (`#hosting`) | Waar het draait, en wat de host technisch verwerkt |
 | 5 | Links naar andere websites (`#links`) | Merken, reviews, AI-assistenten |
-| 6 | Vragen (`#contact`) | Contact en toezichthouder |
+| 6 | Wie is verantwoordelijk, en vragen (`#contact`) | Verantwoordelijke (D34), contact en toezichthouder |
 | 7 | Bijgewerkt op | Datum |
 
 Ankers in beide talen gelijk (Engels).
@@ -38,7 +38,7 @@ Ankers in beide talen gelijk (Engels).
 - **Geen inhoudsopgave**: de pagina is kort (zes secties, ca. twee schermen op mobiel). Twijfel = weglaten.
 - De tabel in §1 is een echte `<table>` (Base Web Table, semantisch) met `<caption>`; op 375 px twee kolommen (Wat | Waarom), geen horizontale scroll.
 - Header en footer zoals overal (design system §8.27, §8.29). De footerlink "Privacy" krijgt hier `aria-current="page"`.
-- **States**: geen (statisch). Variabelen uit de build: datum "bijgewerkt op", contactadres.
+- **States**: geen (statisch). Variabelen uit de build: datum "bijgewerkt op", contactadres, naam van de verantwoordelijke.
 
 ## 4. Tekst NL
 
@@ -112,7 +112,9 @@ Ankers in beide talen gelijk (Engels).
 >
 > ---
 >
-> **Vragen**
+> **Wie is verantwoordelijk, en vragen**
+>
+> Comparun wordt gemaakt door Deepak Birdja-van der Zwaard. Hij is verantwoordelijk voor deze site en voor wat er met gegevens gebeurt.
 >
 > Heb je een vraag over privacy? Mail naar {contact}. We bewaren geen gegevens over jou, dus er is meestal niets om in te zien of te wissen; je browsergegevens wis je zelf. Ben je het niet met ons eens, dan kun je een klacht indienen bij de privacytoezichthouder in je land (in Nederland de Autoriteit Persoonsgegevens).
 >
@@ -190,7 +192,9 @@ Ankers in beide talen gelijk (Engels).
 >
 > ---
 >
-> **Questions**
+> **Who's responsible, and questions**
+>
+> Comparun is made by Deepak Birdja-van der Zwaard. He is responsible for this site and for what happens to data.
 >
 > Have a question about privacy? Email {contact}. We don't keep data about you, so there's usually nothing to look up or delete; you clear your browser data yourself. If you disagree with us, you can file a complaint with the data protection authority in your country (in the Netherlands, the Autoriteit Persoonsgegevens).
 >
@@ -200,11 +204,11 @@ Ankers in beide talen gelijk (Engels).
 - **Feitelijk juist houden.** Komt er een nieuwe voorkeur in localStorage, een nieuwe dienst, een login (na de MVP) of een andere statistiekdienst, dan wordt deze pagina in dezelfde PR bijgewerkt, met een nieuwe datum. Frontend houdt een lijst van localStorage-sleutels bij in de code (één plek), zodat UX en QA de tabel kunnen controleren.
 - **Geen beloftes over derden** die we niet kunnen nakijken (bijv. bewaartermijnen van Cloudflare of Supabase). We zeggen wat wíj doen en niet doen.
 - `{contact}` is een `mailto:`-link naar het projectadres; tot het er is: `[contactadres]`.
-- Geen namen van personen op de pagina (openbare repo, hobbyproject); zie open punt 2.
+- **Verantwoordelijke** (D34, voorlopig): "Deepak Birdja-van der Zwaard", naast het projectadres. Dit is de enige naam van een persoon op de pagina. Frontend zet de naam als build-variabele `{verantwoordelijke}` (één plek), zodat hij zonder tekstwijziging te vervangen is als de PO later anders beslist.
 
 ## 7. Open punten
 1. **Cloudflare-meetscript zonder cookie: controleren.** Cloudflare zegt dat Web Analytics geen cookies of localStorage gebruikt en geen vingerafdruk maakt. Een oudere, onafhankelijke review (2020) meldde wel een cookie van het meetscript. **QA/DevOps controleert vóór de livegang** in een schone browser (DevTools → Application → Cookies en Storage) dat er niets wordt gezet. Zet het script wel iets, dan klopt de tekst niet en gaat het via de PM terug naar de PO.
-2. **Wie is verantwoordelijk?** De AVG vraagt de identiteit van de verwerkingsverantwoordelijke. De pagina noemt nu alleen het contactadres. **Beslissing PO**: alleen het projectadres, of ook een naam? UX vult geen naam in.
+2. ~~Wie is verantwoordelijk?~~ Besloten in D34 (voorlopig): de PO bij naam, naast het projectadres. Verwerkt in §4, §5 en de mock.
 3. **Zoektermen bij Supabase**: "Wij slaan zoektermen niet op" klopt voor onze eigen tabellen. Supabase houdt API-logboeken bij; backend controleert wat daarin staat en hoe lang, en of dat in de tekst moet. Geen PO-beslissing, tenzij het anders blijkt.
 4. **Meetscript en JS-budget**: `beacon.min.js` komt van `static.cloudflareinsights.com` (een extern domein, ADR-0006 sluit externe CDN's uit voor het font, niet voor dit script). Bij Cloudflare Pages kan Web Analytics het script ook automatisch invoegen. DevOps kiest de manier; QA meet de grootte binnen het JS-budget. Ter info.
 5. **Juridische toets**: deze tekst is eerlijk en kort, maar geen juridisch advies. Als de PO zekerheid wil, is een korte toets door iemand met kennis van de AVG en ePrivacy nodig (bijv. over localStorage als "strikt noodzakelijk"). Ter info.
