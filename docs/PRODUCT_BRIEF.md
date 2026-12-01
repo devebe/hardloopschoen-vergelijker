@@ -23,6 +23,7 @@ Hobbyproject, nog zonder verdienmodel. Primair doel: een case om agentic buildin
 4. Talen: Engels en Nederlands; markt: Europa
 5. Aanbevolen winkels aangepast aan de locatie van de gebruiker ("We zien dat je in NL bent, wil je overschakelen naar NL?")
 6. Merken: Nike, New Balance, Asics, Adidas, On, HOKA, Puma, Saucony
+7. Alleen wegschoenen; trail- en road-to-trail-schoenen komen na de MVP
 
 Optioneel in MVP: een eigen (oudere) schoen van de gebruiker kunnen toevoegen aan de vergelijking.
 

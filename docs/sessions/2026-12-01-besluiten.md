@@ -45,6 +45,7 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | A5.1 | Gebruik (waarden) | Vijf waarden, een schoen kan er meerdere hebben: **rustig/dagelijks, lange duurloop, herstel, tempo, wedstrijd**. De likeness rekent met de **overlap** van de sets; geen harde filter | dit log; datamodel-ADR |
 | A5.2 | Trail | **De MVP kent geen trailschoenen.** Uitwerking PM: het veld ondergrond blijft in het datamodel (voor later); de startdata bevat alleen wegschoenen. Trail-varianten (A2.4) komen na de MVP. Open: hybride (road-to-trail) en de vermelding in de brief | dit log; datamodel-ADR |
 | A5.3 | Stabiliteit | **Geen filter**, maar een kenmerk (steuntype + stabiliteitsscore). Een stabiliteitsschoen scoort lager als alternatief voor een neutrale schoen, maar wordt niet uitgesloten | dit log; datamodel-ADR |
+| A5.4 | Hybride en brief | **Road-to-trail-schoenen vallen ook buiten de MVP.** Brief aangepast (MVP-scope, punt 7): "Alleen wegschoenen; trail- en road-to-trail-schoenen komen na de MVP" (akkoord PO) | `docs/PRODUCT_BRIEF.md`; datamodel-ADR |
 
 ## Open agendapunten
 - **Toegang tot reviewers**: beslist in V9 (alleen geschreven reviews).
@@ -52,5 +53,5 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 - A2: **afgerond**.
 - A3: **afgerond**.
 - A4: **afgerond**, behalve de startlijst (wacht op het bronnenonderzoek van backend) en het goedkeuren van de pilotscores (PR #13).
-- A5: open: hybride schoenen en de vermelding "alleen wegschoenen" in de brief.
+- A5: **afgerond**.
 - A6 t/m A10: open.
