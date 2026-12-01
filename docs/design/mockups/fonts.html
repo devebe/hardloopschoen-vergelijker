@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fontvergelijking: alternatieven voor Univers (mock)</title>
+
+<!--
+  LET OP: ALLEEN VOOR DEZE MOCK.
+  De fonts hieronder komen van een openbare bron (Fontsource via jsDelivr), zodat de
+  product owner deze pagina lokaal kan openen. De echte site laadt GEEN fonts van een
+  externe CDN: frontend host het gekozen font zelf (WOFF2, 2 bestanden, samen <= 100 KB;
+  ADR-0006 en ADR-0007).
+  Zonder internet valt elk blok terug op het systeemfont. Je ziet dan geen verschil.
+  Versie: @fontsource-variable/*@5.3.0, alleen de wght-as, rechtop.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.3.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.3.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/instrument-sans@5.3.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5.3.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.3.0/index.css">
+
+<style>
+  /* Pagina-omlijsting: systeemfont, zodat alleen de blokken het te kiezen font tonen. */
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/24px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #EDEDED; color: #000;
+  }
+  @media (prefers-color-scheme: dark) { body { background: #0A0A0A; color: #FFF; } }
+  .page { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+  .page > h1 { font-size: 28px; line-height: 36px; font-weight: 600; margin: 0 0 8px; }
+  .intro { max-width: 68ch; margin: 0 0 8px; }
+  .note { max-width: 68ch; font-size: 14px; line-height: 20px; opacity: .8; margin: 0 0 24px; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; }
+  nav.toc a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+    border-radius: 999px; background: rgba(127,127,127,.15); color: inherit;
+    text-decoration: none; font-size: 14px; font-weight: 500;
+  }
+  nav.toc a:focus-visible { outline: 2px solid #1E5BD6; outline-offset: 2px; }
+
+  /* Snel vergelijken */
+  .quick { margin: 0 0 48px; border-radius: 12px; overflow: hidden; }
+  .quick table { width: 100%; border-collapse: collapse; background: #FFF; color: #000; }
+  .quick th, .quick td { text-align: left; padding: 12px 16px; border-bottom: 1px solid #E2E2E2; vertical-align: baseline; }
+  .quick th { font-size: 12px; line-height: 16px; font-weight: 500; color: #545454; white-space: nowrap; }
+  .quick td.sample { font-family: var(--f); font-size: 20px; line-height: 28px; font-variant-numeric: tabular-nums; }
+  .quick td.sample b { font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    .quick table { background: #121212; color: #FFF; }
+    .quick th, .quick td { border-color: #2E2E2E; }
+    .quick th { color: #B3B3B3; }
+  }
+
+  /* Per font */
+  section.font { margin: 0 0 56px; scroll-margin-top: 16px; }
+  .fhead h2 { font-size: 20px; line-height: 28px; font-weight: 600; margin: 0; }
+  .fhead p { margin: 4px 0 16px; font-size: 14px; line-height: 20px; max-width: 80ch; opacity: .85; }
+  .pair { display: flex; flex-wrap: wrap; gap: 16px; }
+
+  /* Thema's per paneel (vast, los van de systeeminstelling, zodat je beide naast elkaar ziet).
+     Waarden uit docs/design/tokens.json. */
+  .panel {
+    --bg:#FFFFFF; --bg2:#F6F6F6; --c1:#000000; --c2:#545454; --c3:#6B6B6B;
+    --line:#E2E2E2; --track:#E2E2E2; --accent:#1E5BD6;
+    flex: 0 1 375px; width: 375px; max-width: 100%;
+    background: var(--bg); color: var(--c1);
+    border-radius: 12px; padding: 24px 16px;
+    font-family: var(--f), system-ui, sans-serif;
+    font-feature-settings: "kern", "liga", "calt";
+  }
+  .panel.dark {
+    --bg:#121212; --bg2:#1E1E1E; --c1:#FFFFFF; --c2:#B3B3B3; --c3:#8F8F8F;
+    --line:#2E2E2E; --track:#2E2E2E; --accent:#6EA1FF;
+  }
+  .theme { font-family: system-ui, sans-serif; font-size: 12px; line-height: 16px; color: var(--c3); margin: 0 0 12px; }
+
+  .brand { font-size: 14px; line-height: 20px; color: var(--c2); margin: 0; }
+  .title { font-size: 28px; line-height: 36px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+  .sub { font-size: 14px; line-height: 20px; color: var(--c2); margin: 4px 0 0; }
+
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+  .tile { background: var(--bg2); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .tlabel { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--c2); }
+  .big { font-size: 32px; line-height: 36px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .unit { font-size: 14px; line-height: 20px; font-weight: 400; color: var(--c2); }
+  .bar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; margin-top: 4px; }
+  .bar i { height: 4px; border-radius: 1px; background: var(--track); }
+  .bar i.on { background: var(--accent); }
+  .cap { font-size: 12px; line-height: 16px; color: var(--c3); }
+
+  h3 { font-size: 16px; line-height: 24px; font-weight: 600; margin: 24px 0 8px; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+  table.cmp th, table.cmp td { padding: 8px 8px 8px 0; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.cmp thead th { color: var(--c2); font-weight: 500; }
+  table.cmp tbody th { font-weight: 500; }
+  table.cmp .n { text-align: right; font-variant-numeric: tabular-nums; }
+  table.cmp tr.self th, table.cmp tr.self td { font-weight: 600; }
+
+  .figs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .figs div { background: var(--bg2); border-radius: 8px; padding: 8px 12px; font-size: 16px; line-height: 24px; }
+  .figs .lbl { display: block; font-size: 12px; line-height: 16px; color: var(--c3); }
+  .figs .p { font-variant-numeric: proportional-nums; }
+  .figs .t { font-variant-numeric: tabular-nums; }
+
+  p.body { font-size: 16px; line-height: 24px; margin: 24px 0 0; }
+  blockquote { margin: 16px 0 0; padding: 0 0 0 12px; border-left: 2px solid var(--line); }
+  blockquote p { margin: 0; font-size: 16px; line-height: 24px; }
+  blockquote footer { font-size: 12px; line-height: 16px; color: var(--c3); margin-top: 4px; }
+
+  .weights { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 16px; font-size: 14px; line-height: 20px; color: var(--c2); }
+  .w4 { font-weight: 400; } .w5 { font-weight: 500; } .w6 { font-weight: 600; } .w7 { font-weight: 700; }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Font per sectie */
+  .f-archivo   { --f: "Archivo Variable"; }
+  .f-geist     { --f: "Geist Variable"; }
+  .f-instr     { --f: "Instrument Sans Variable"; }
+  .f-schibsted { --f: "Schibsted Grotesk Variable"; }
+  .f-mona      { --f: "Mona Sans Variable"; }
+  .f-inter     { --f: "Inter Variable"; }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Fontvergelijking: gratis alternatieven voor Univers</h1>
+  <p class="intro">Elk font toont hetzelfde blok van de detailpagina, in licht en donker naast elkaar, op mobiele breedte (375 px). Let op de horizontale afsnijdingen (c, e, s, t), de cijfers in de tiles en de tabel, en de Poolse tekens in het citaat. Inter staat onderaan als referentie.</p>
+  <p class="note">Alleen voor deze mock worden de fonts geladen van Fontsource via jsDelivr. De site host het gekozen font straks zelf, zonder externe CDN. Zonder internet zie je overal het systeemfont. Onderbouwing en bronnen: <code>docs/design/fonts/vergelijking.md</code>. De cijfers in de tabellen zijn voorbeeldwaarden.</p>
+
+  <nav class="toc" aria-label="Fonts op deze pagina">
+    <a href="#archivo">1. Archivo</a>
+    <a href="#geist">2. Geist</a>
+    <a href="#instrument">3. Instrument Sans</a>
+    <a href="#schibsted">4. Schibsted Grotesk</a>
+    <a href="#mona">5. Mona Sans</a>
+    <a href="#inter">Inter (referentie)</a>
+  </nav>
+
+  <!-- Snel vergelijken: één regel per font, onder elkaar -->
+  <div class="quick">
+    <table>
+      <caption class="sr">Snel vergelijken: dezelfde regel in elk font</caption>
+      <thead><tr><th scope="col">Font</th><th scope="col">Voorbeeld</th></tr></thead>
+      <tbody>
+        <tr class="f-archivo"><th scope="row">Archivo</th><td class="sample"><b>Nike Vomero 18</b> · 8–9/10 · 10 mm · ≈ 295 g · Ruster</td></tr>
+        <tr class="f-geist"><th scope="row">Geist</th><td class="sample"><b>Nike Vomero 18</b> · 8–9/10 · 10 mm · ≈ 295 g · Ruster</td></tr>
+        <tr class="f-instr"><th scope="row">Instrument Sans</th><td class="sample"><b>Nike Vomero 18</b> · 8–9/10 · 10 mm · ≈ 295 g · Ruster</td></tr>
+        <tr class="f-schibsted"><th scope="row">Schibsted Grotesk</th><td class="sample"><b>Nike Vomero 18</b> · 8–9/10 · 10 mm · ≈ 295 g · Ruster</td></tr>
+        <tr class="f-mona"><th scope="row">Mona Sans</th><td class="sample"><b>Nike Vomero 18</b> · 8–9/10 · 10 mm · ≈ 295 g · Ruster</td></tr>
+        <tr class="f-inter"><th scope="row">Inter (ref.)</th><td class="sample"><b>Nike Vomero 18</b> · 8–9/10 · 10 mm · ≈ 295 g · Ruster</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ 1. ARCHIVO ============ -->
+  <section class="font f-archivo" id="archivo">
+    <div class="fhead">
+      <h2>1. Archivo</h2>
+      <p>OFL 1.1 · tnum ja · PL ja · variabel: gewicht 100–900, breedte 62–125 · latin + latin-ext ≈ 66 KiB. Dichtst bij Univers: horizontale afsnijdingen, rechthoekige vormen, familie met breedtes. Top 1.</p>
+    </div>
+    <div class="pair">
+      <div class="panel light">
+        <p class="theme">Licht</p>
+        <!-- BLOK:start -->
+        <p class="brand">Nike</p>
+        <p class="title">Nike Vomero 18</p>
+        <p class="sub">Dagelijkse trainer · neutraal · maximale demping</p>
+        <div class="tiles">
+          <div class="tile"><span class="tlabel">Demping</span><span class="big">8–9<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Responsiviteit (energieteruggave)</span><span class="big">5–7<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Drop</span><span class="big">10<span class="unit"> mm</span></span><span class="cap">Fabrikant</span></div>
+          <div class="tile"><span class="tlabel">Gewicht</span><span class="big">≈ 295<span class="unit"> g</span></span><span class="cap">Schatting, maat 42</span></div>
+        </div>
+        <h3>Vergelijkbare schoenen</h3>
+        <table class="cmp">
+          <thead><tr><th scope="col">Schoen</th><th scope="col" class="n">Hiel</th><th scope="col" class="n">Drop</th><th scope="col" class="n">Gewicht</th></tr></thead>
+          <tbody>
+            <tr class="self"><th scope="row">Vomero 18</th><td class="n">46 mm</td><td class="n">10 mm</td><td class="n">≈ 295 g</td></tr>
+            <tr><th scope="row">Glycerin 22</th><td class="n">38 mm</td><td class="n">10 mm</td><td class="n">≈ 286 g</td></tr>
+            <tr><th scope="row">Clifton 10</th><td class="n">42 mm</td><td class="n">8 mm</td><td class="n">≈ 281 g</td></tr>
+            <tr><th scope="row">Novablast 5</th><td class="n">41,5 mm</td><td class="n">8 mm</td><td class="n">≈ 255 g</td></tr>
+          </tbody>
+        </table>
+        <div class="figs" aria-label="Cijfers zonder en met tabular figures">
+          <div><span class="lbl">Zonder tnum</span><span class="p">111,1<br>888,8</span></div>
+          <div><span class="lbl">Met tnum</span><span class="t">111,1<br>888,8</span></div>
+        </div>
+        <p class="body">De Vomero 18 is een zachte, stabiele trainer voor rustige kilometers. Reviewers zijn het eens over de demping; over de responsiviteit verschillen ze meer van mening. Het gewicht is een schatting op basis van maat 42.</p>
+        <blockquote><p>„Bardzo wygodne na długich wybieganiach – ¿cómo? Sí, señor.”</p><footer>Voorbeeldcitaat (PL/ES) · Größe 42 · Dämpfung</footer></blockquote>
+        <div class="weights"><span class="w4">400 Regular</span><span class="w5">500 Medium</span><span class="w6">600 Semibold</span><span class="w7">700 Bold</span></div>
+        <!-- BLOK:einde -->
+      </div>
+      <div class="panel dark">
+        <p class="theme">Donker</p>
+        <p class="brand">Nike</p>
+        <p class="title">Nike Vomero 18</p>
+        <p class="sub">Dagelijkse trainer · neutraal · maximale demping</p>
+        <div class="tiles">
+          <div class="tile"><span class="tlabel">Demping</span><span class="big">8–9<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Responsiviteit (energieteruggave)</span><span class="big">5–7<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Drop</span><span class="big">10<span class="unit"> mm</span></span><span class="cap">Fabrikant</span></div>
+          <div class="tile"><span class="tlabel">Gewicht</span><span class="big">≈ 295<span class="unit"> g</span></span><span class="cap">Schatting, maat 42</span></div>
+        </div>
+        <h3>Vergelijkbare schoenen</h3>
+        <table class="cmp">
+          <thead><tr><th scope="col">Schoen</th><th scope="col" class="n">Hiel</th><th scope="col" class="n">Drop</th><th scope="col" class="n">Gewicht</th></tr></thead>
+          <tbody>
+            <tr class="self"><th scope="row">Vomero 18</th><td class="n">46 mm</td><td class="n">10 mm</td><td class="n">≈ 295 g</td></tr>
+            <tr><th scope="row">Glycerin 22</th><td class="n">38 mm</td><td class="n">10 mm</td><td class="n">≈ 286 g</td></tr>
+            <tr><th scope="row">Clifton 10</th><td class="n">42 mm</td><td class="n">8 mm</td><td class="n">≈ 281 g</td></tr>
+            <tr><th scope="row">Novablast 5</th><td class="n">41,5 mm</td><td class="n">8 mm</td><td class="n">≈ 255 g</td></tr>
+          </tbody>
+        </table>
+        <div class="figs" aria-label="Cijfers zonder en met tabular figures">
+          <div><span class="lbl">Zonder tnum</span><span class="p">111,1<br>888,8</span></div>
+          <div><span class="lbl">Met tnum</span><span class="t">111,1<br>888,8</span></div>
+        </div>
+        <p class="body">De Vomero 18 is een zachte, stabiele trainer voor rustige kilometers. Reviewers zijn het eens over de demping; over de responsiviteit verschillen ze meer van mening. Het gewicht is een schatting op basis van maat 42.</p>
+        <blockquote><p>„Bardzo wygodne na długich wybieganiach – ¿cómo? Sí, señor.”</p><footer>Voorbeeldcitaat (PL/ES) · Größe 42 · Dämpfung</footer></blockquote>
+        <div class="weights"><span class="w4">400 Regular</span><span class="w5">500 Medium</span><span class="w6">600 Semibold</span><span class="w7">700 Bold</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. GEIST ============ -->
+  <section class="font f-geist" id="geist">
+    <div class="fhead">
+      <h2>2. Geist</h2>
+      <p>OFL 1.1 · tnum ja · PL ja · variabel: gewicht 100–900 · latin + latin-ext ≈ 45 KiB (lichtst). Univers als inspiratie genoemd door de ontwerpers; rustig, iets ronder dan Univers. Top 2.</p>
+    </div>
+    <div class="pair">
+      <div class="panel light">
+        <p class="theme">Licht</p>
+        <p class="brand">Nike</p>
+        <p class="title">Nike Vomero 18</p>
+        <p class="sub">Dagelijkse trainer · neutraal · maximale demping</p>
+        <div class="tiles">
+          <div class="tile"><span class="tlabel">Demping</span><span class="big">8–9<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Responsiviteit (energieteruggave)</span><span class="big">5–7<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Drop</span><span class="big">10<span class="unit"> mm</span></span><span class="cap">Fabrikant</span></div>
+          <div class="tile"><span class="tlabel">Gewicht</span><span class="big">≈ 295<span class="unit"> g</span></span><span class="cap">Schatting, maat 42</span></div>
+        </div>
+        <h3>Vergelijkbare schoenen</h3>
+        <table class="cmp">
+          <thead><tr><th scope="col">Schoen</th><th scope="col" class="n">Hiel</th><th scope="col" class="n">Drop</th><th scope="col" class="n">Gewicht</th></tr></thead>
+          <tbody>
+            <tr class="self"><th scope="row">Vomero 18</th><td class="n">46 mm</td><td class="n">10 mm</td><td class="n">≈ 295 g</td></tr>
+            <tr><th scope="row">Glycerin 22</th><td class="n">38 mm</td><td class="n">10 mm</td><td class="n">≈ 286 g</td></tr>
+            <tr><th scope="row">Clifton 10</th><td class="n">42 mm</td><td class="n">8 mm</td><td class="n">≈ 281 g</td></tr>
+            <tr><th scope="row">Novablast 5</th><td class="n">41,5 mm</td><td class="n">8 mm</td><td class="n">≈ 255 g</td></tr>
+          </tbody>
+        </table>
+        <div class="figs" aria-label="Cijfers zonder en met tabular figures">
+          <div><span class="lbl">Zonder tnum</span><span class="p">111,1<br>888,8</span></div>
+          <div><span class="lbl">Met tnum</span><span class="t">111,1<br>888,8</span></div>
+        </div>
+        <p class="body">De Vomero 18 is een zachte, stabiele trainer voor rustige kilometers. Reviewers zijn het eens over de demping; over de responsiviteit verschillen ze meer van mening. Het gewicht is een schatting op basis van maat 42.</p>
+        <blockquote><p>„Bardzo wygodne na długich wybieganiach – ¿cómo? Sí, señor.”</p><footer>Voorbeeldcitaat (PL/ES) · Größe 42 · Dämpfung</footer></blockquote>
+        <div class="weights"><span class="w4">400 Regular</span><span class="w5">500 Medium</span><span class="w6">600 Semibold</span><span class="w7">700 Bold</span></div>
+      </div>
+      <div class="panel dark">
+        <p class="theme">Donker</p>
+        <p class="brand">Nike</p>
+        <p class="title">Nike Vomero 18</p>
+        <p class="sub">Dagelijkse trainer · neutraal · maximale demping</p>
+        <div class="tiles">
+          <div class="tile"><span class="tlabel">Demping</span><span class="big">8–9<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Responsiviteit (energieteruggave)</span><span class="big">5–7<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Drop</span><span class="big">10<span class="unit"> mm</span></span><span class="cap">Fabrikant</span></div>
+          <div class="tile"><span class="tlabel">Gewicht</span><span class="big">≈ 295<span class="unit"> g</span></span><span class="cap">Schatting, maat 42</span></div>
+        </div>
+        <h3>Vergelijkbare schoenen</h3>
+        <table class="cmp">
+          <thead><tr><th scope="col">Schoen</th><th scope="col" class="n">Hiel</th><th scope="col" class="n">Drop</th><th scope="col" class="n">Gewicht</th></tr></thead>
+          <tbody>
+            <tr class="self"><th scope="row">Vomero 18</th><td class="n">46 mm</td><td class="n">10 mm</td><td class="n">≈ 295 g</td></tr>
+            <tr><th scope="row">Glycerin 22</th><td class="n">38 mm</td><td class="n">10 mm</td><td class="n">≈ 286 g</td></tr>
+            <tr><th scope="row">Clifton 10</th><td class="n">42 mm</td><td class="n">8 mm</td><td class="n">≈ 281 g</td></tr>
+            <tr><th scope="row">Novablast 5</th><td class="n">41,5 mm</td><td class="n">8 mm</td><td class="n">≈ 255 g</td></tr>
+          </tbody>
+        </table>
+        <div class="figs" aria-label="Cijfers zonder en met tabular figures">
+          <div><span class="lbl">Zonder tnum</span><span class="p">111,1<br>888,8</span></div>
+          <div><span class="lbl">Met tnum</span><span class="t">111,1<br>888,8</span></div>
+        </div>
+        <p class="body">De Vomero 18 is een zachte, stabiele trainer voor rustige kilometers. Reviewers zijn het eens over de demping; over de responsiviteit verschillen ze meer van mening. Het gewicht is een schatting op basis van maat 42.</p>
+        <blockquote><p>„Bardzo wygodne na długich wybieganiach – ¿cómo? Sí, señor.”</p><footer>Voorbeeldcitaat (PL/ES) · Größe 42 · Dämpfung</footer></blockquote>
+        <div class="weights"><span class="w4">400 Regular</span><span class="w5">500 Medium</span><span class="w6">600 Semibold</span><span class="w7">700 Bold</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. INSTRUMENT SANS ============ -->
+  <section class="font f-instr" id="instrument">
+    <div class="fhead">
+      <h2>3. Instrument Sans</h2>
+      <p>OFL 1.1 · tnum ja · PL ja · variabel: gewicht 400–700, breedte 75–100 · latin + latin-ext ≈ 40 KiB (met breedte-as ≈ 74 KiB). Neo-grotesk, horizontale afsnijdingen; details (R, Q) met iets meer eigen karakter.</p>
+    </div>
+    <div class="pair">
+      <div class="panel light">
+        <p class="theme">Licht</p>
+        <p class="brand">Nike</p>
+        <p class="title">Nike Vomero 18</p>
+        <p class="sub">Dagelijkse trainer · neutraal · maximale demping</p>
+        <div class="tiles">
+          <div class="tile"><span class="tlabel">Demping</span><span class="big">8–9<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Responsiviteit (energieteruggave)</span><span class="big">5–7<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Drop</span><span class="big">10<span class="unit"> mm</span></span><span class="cap">Fabrikant</span></div>
+          <div class="tile"><span class="tlabel">Gewicht</span><span class="big">≈ 295<span class="unit"> g</span></span><span class="cap">Schatting, maat 42</span></div>
+        </div>
+        <h3>Vergelijkbare schoenen</h3>
+        <table class="cmp">
+          <thead><tr><th scope="col">Schoen</th><th scope="col" class="n">Hiel</th><th scope="col" class="n">Drop</th><th scope="col" class="n">Gewicht</th></tr></thead>
+          <tbody>
+            <tr class="self"><th scope="row">Vomero 18</th><td class="n">46 mm</td><td class="n">10 mm</td><td class="n">≈ 295 g</td></tr>
+            <tr><th scope="row">Glycerin 22</th><td class="n">38 mm</td><td class="n">10 mm</td><td class="n">≈ 286 g</td></tr>
+            <tr><th scope="row">Clifton 10</th><td class="n">42 mm</td><td class="n">8 mm</td><td class="n">≈ 281 g</td></tr>
+            <tr><th scope="row">Novablast 5</th><td class="n">41,5 mm</td><td class="n">8 mm</td><td class="n">≈ 255 g</td></tr>
+          </tbody>
+        </table>
+        <div class="figs" aria-label="Cijfers zonder en met tabular figures">
+          <div><span class="lbl">Zonder tnum</span><span class="p">111,1<br>888,8</span></div>
+          <div><span class="lbl">Met tnum</span><span class="t">111,1<br>888,8</span></div>
+        </div>
+        <p class="body">De Vomero 18 is een zachte, stabiele trainer voor rustige kilometers. Reviewers zijn het eens over de demping; over de responsiviteit verschillen ze meer van mening. Het gewicht is een schatting op basis van maat 42.</p>
+        <blockquote><p>„Bardzo wygodne na długich wybieganiach – ¿cómo? Sí, señor.”</p><footer>Voorbeeldcitaat (PL/ES) · Größe 42 · Dämpfung</footer></blockquote>
+        <div class="weights"><span class="w4">400 Regular</span><span class="w5">500 Medium</span><span class="w6">600 Semibold</span><span class="w7">700 Bold</span></div>
+      </div>
+      <div class="panel dark">
+        <p class="theme">Donker</p>
+        <p class="brand">Nike</p>
+        <p class="title">Nike Vomero 18</p>
+        <p class="sub">Dagelijkse trainer · neutraal · maximale demping</p>
+        <div class="tiles">
+          <div class="tile"><span class="tlabel">Demping</span><span class="big">8–9<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Responsiviteit (energieteruggave)</span><span class="big">5–7<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Drop</span><span class="big">10<span class="unit"> mm</span></span><span class="cap">Fabrikant</span></div>
+          <div class="tile"><span class="tlabel">Gewicht</span><span class="big">≈ 295<span class="unit"> g</span></span><span class="cap">Schatting, maat 42</span></div>
+        </div>
+        <h3>Vergelijkbare schoenen</h3>
+        <table class="cmp">
+          <thead><tr><th scope="col">Schoen</th><th scope="col" class="n">Hiel</th><th scope="col" class="n">Drop</th><th scope="col" class="n">Gewicht</th></tr></thead>
+          <tbody>
+            <tr class="self"><th scope="row">Vomero 18</th><td class="n">46 mm</td><td class="n">10 mm</td><td class="n">≈ 295 g</td></tr>
+            <tr><th scope="row">Glycerin 22</th><td class="n">38 mm</td><td class="n">10 mm</td><td class="n">≈ 286 g</td></tr>
+            <tr><th scope="row">Clifton 10</th><td class="n">42 mm</td><td class="n">8 mm</td><td class="n">≈ 281 g</td></tr>
+            <tr><th scope="row">Novablast 5</th><td class="n">41,5 mm</td><td class="n">8 mm</td><td class="n">≈ 255 g</td></tr>
+          </tbody>
+        </table>
+        <div class="figs" aria-label="Cijfers zonder en met tabular figures">
+          <div><span class="lbl">Zonder tnum</span><span class="p">111,1<br>888,8</span></div>
+          <div><span class="lbl">Met tnum</span><span class="t">111,1<br>888,8</span></div>
+        </div>
+        <p class="body">De Vomero 18 is een zachte, stabiele trainer voor rustige kilometers. Reviewers zijn het eens over de demping; over de responsiviteit verschillen ze meer van mening. Het gewicht is een schatting op basis van maat 42.</p>
+        <blockquote><p>„Bardzo wygodne na długich wybieganiach – ¿cómo? Sí, señor.”</p><footer>Voorbeeldcitaat (PL/ES) · Größe 42 · Dämpfung</footer></blockquote>
+        <div class="weights"><span class="w4">400 Regular</span><span class="w5">500 Medium</span><span class="w6">600 Semibold</span><span class="w7">700 Bold</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. SCHIBSTED GROTESK ============ -->
+  <section class="font f-schibsted" id="schibsted">
+    <div class="fhead">
+      <h2>4. Schibsted Grotesk</h2>
+      <p>OFL 1.1 · tnum ja · PL ja · variabel: gewicht 400–900 · latin + latin-ext ≈ 66 KiB. Krantengrotesk voor interfaces: grote x-hoogte, scherp afgesneden; vettere gewichten met meer karakter dan Univers.</p>
+    </div>
+    <div class="pair">
+      <div class="panel light">
+        <p class="theme">Licht</p>
+        <p class="brand">Nike</p>
+        <p class="title">Nike Vomero 18</p>
+        <p class="sub">Dagelijkse trainer · neutraal · maximale demping</p>
+        <div class="tiles">
+          <div class="tile"><span class="tlabel">Demping</span><span class="big">8–9<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Responsiviteit (energieteruggave)</span><span class="big">5–7<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Drop</span><span class="big">10<span class="unit"> mm</span></span><span class="cap">Fabrikant</span></div>
+          <div class="tile"><span class="tlabel">Gewicht</span><span class="big">≈ 295<span class="unit"> g</span></span><span class="cap">Schatting, maat 42</span></div>
+        </div>
+        <h3>Vergelijkbare schoenen</h3>
+        <table class="cmp">
+          <thead><tr><th scope="col">Schoen</th><th scope="col" class="n">Hiel</th><th scope="col" class="n">Drop</th><th scope="col" class="n">Gewicht</th></tr></thead>
+          <tbody>
+            <tr class="self"><th scope="row">Vomero 18</th><td class="n">46 mm</td><td class="n">10 mm</td><td class="n">≈ 295 g</td></tr>
+            <tr><th scope="row">Glycerin 22</th><td class="n">38 mm</td><td class="n">10 mm</td><td class="n">≈ 286 g</td></tr>
+            <tr><th scope="row">Clifton 10</th><td class="n">42 mm</td><td class="n">8 mm</td><td class="n">≈ 281 g</td></tr>
+            <tr><th scope="row">Novablast 5</th><td class="n">41,5 mm</td><td class="n">8 mm</td><td class="n">≈ 255 g</td></tr>
+          </tbody>
+        </table>
+        <div class="figs" aria-label="Cijfers zonder en met tabular figures">
+          <div><span class="lbl">Zonder tnum</span><span class="p">111,1<br>888,8</span></div>
+          <div><span class="lbl">Met tnum</span><span class="t">111,1<br>888,8</span></div>
+        </div>
+        <p class="body">De Vomero 18 is een zachte, stabiele trainer voor rustige kilometers. Reviewers zijn het eens over de demping; over de responsiviteit verschillen ze meer van mening. Het gewicht is een schatting op basis van maat 42.</p>
+        <blockquote><p>„Bardzo wygodne na długich wybieganiach – ¿cómo? Sí, señor.”</p><footer>Voorbeeldcitaat (PL/ES) · Größe 42 · Dämpfung</footer></blockquote>
+        <div class="weights"><span class="w4">400 Regular</span><span class="w5">500 Medium</span><span class="w6">600 Semibold</span><span class="w7">700 Bold</span></div>
+      </div>
+      <div class="panel dark">
+        <p class="theme">Donker</p>
+        <p class="brand">Nike</p>
+        <p class="title">Nike Vomero 18</p>
+        <p class="sub">Dagelijkse trainer · neutraal · maximale demping</p>
+        <div class="tiles">
+          <div class="tile"><span class="tlabel">Demping</span><span class="big">8–9<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Responsiviteit (energieteruggave)</span><span class="big">5–7<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Drop</span><span class="big">10<span class="unit"> mm</span></span><span class="cap">Fabrikant</span></div>
+          <div class="tile"><span class="tlabel">Gewicht</span><span class="big">≈ 295<span class="unit"> g</span></span><span class="cap">Schatting, maat 42</span></div>
+        </div>
+        <h3>Vergelijkbare schoenen</h3>
+        <table class="cmp">
+          <thead><tr><th scope="col">Schoen</th><th scope="col" class="n">Hiel</th><th scope="col" class="n">Drop</th><th scope="col" class="n">Gewicht</th></tr></thead>
+          <tbody>
+            <tr class="self"><th scope="row">Vomero 18</th><td class="n">46 mm</td><td class="n">10 mm</td><td class="n">≈ 295 g</td></tr>
+            <tr><th scope="row">Glycerin 22</th><td class="n">38 mm</td><td class="n">10 mm</td><td class="n">≈ 286 g</td></tr>
+            <tr><th scope="row">Clifton 10</th><td class="n">42 mm</td><td class="n">8 mm</td><td class="n">≈ 281 g</td></tr>
+            <tr><th scope="row">Novablast 5</th><td class="n">41,5 mm</td><td class="n">8 mm</td><td class="n">≈ 255 g</td></tr>
+          </tbody>
+        </table>
+        <div class="figs" aria-label="Cijfers zonder en met tabular figures">
+          <div><span class="lbl">Zonder tnum</span><span class="p">111,1<br>888,8</span></div>
+          <div><span class="lbl">Met tnum</span><span class="t">111,1<br>888,8</span></div>
+        </div>
+        <p class="body">De Vomero 18 is een zachte, stabiele trainer voor rustige kilometers. Reviewers zijn het eens over de demping; over de responsiviteit verschillen ze meer van mening. Het gewicht is een schatting op basis van maat 42.</p>
+        <blockquote><p>„Bardzo wygodne na długich wybieganiach – ¿cómo? Sí, señor.”</p><footer>Voorbeeldcitaat (PL/ES) · Größe 42 · Dämpfung</footer></blockquote>
+        <div class="weights"><span class="w4">400 Regular</span><span class="w5">500 Medium</span><span class="w6">600 Semibold</span><span class="w7">700 Bold</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. MONA SANS ============ -->
+  <section class="font f-mona" id="mona">
+    <div class="fhead">
+      <h2>5. Mona Sans</h2>
+      <p>OFL 1.1 · tnum ja · PL ja · variabel: gewicht 200–900, breedte 75–125 · latin + latin-ext ≈ 54 KiB (met breedte-as ≈ 128 KiB, te zwaar). Breedste familie, als Univers; in Regular breder en technischer.</p>
+    </div>
+    <div class="pair">
+      <div class="panel light">
+        <p class="theme">Licht</p>
+        <p class="brand">Nike</p>
+        <p class="title">Nike Vomero 18</p>
+        <p class="sub">Dagelijkse trainer · neutraal · maximale demping</p>
+        <div class="tiles">
+          <div class="tile"><span class="tlabel">Demping</span><span class="big">8–9<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Responsiviteit (energieteruggave)</span><span class="big">5–7<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Drop</span><span class="big">10<span class="unit"> mm</span></span><span class="cap">Fabrikant</span></div>
+          <div class="tile"><span class="tlabel">Gewicht</span><span class="big">≈ 295<span class="unit"> g</span></span><span class="cap">Schatting, maat 42</span></div>
+        </div>
+        <h3>Vergelijkbare schoenen</h3>
+        <table class="cmp">
+          <thead><tr><th scope="col">Schoen</th><th scope="col" class="n">Hiel</th><th scope="col" class="n">Drop</th><th scope="col" class="n">Gewicht</th></tr></thead>
+          <tbody>
+            <tr class="self"><th scope="row">Vomero 18</th><td class="n">46 mm</td><td class="n">10 mm</td><td class="n">≈ 295 g</td></tr>
+            <tr><th scope="row">Glycerin 22</th><td class="n">38 mm</td><td class="n">10 mm</td><td class="n">≈ 286 g</td></tr>
+            <tr><th scope="row">Clifton 10</th><td class="n">42 mm</td><td class="n">8 mm</td><td class="n">≈ 281 g</td></tr>
+            <tr><th scope="row">Novablast 5</th><td class="n">41,5 mm</td><td class="n">8 mm</td><td class="n">≈ 255 g</td></tr>
+          </tbody>
+        </table>
+        <div class="figs" aria-label="Cijfers zonder en met tabular figures">
+          <div><span class="lbl">Zonder tnum</span><span class="p">111,1<br>888,8</span></div>
+          <div><span class="lbl">Met tnum</span><span class="t">111,1<br>888,8</span></div>
+        </div>
+        <p class="body">De Vomero 18 is een zachte, stabiele trainer voor rustige kilometers. Reviewers zijn het eens over de demping; over de responsiviteit verschillen ze meer van mening. Het gewicht is een schatting op basis van maat 42.</p>
+        <blockquote><p>„Bardzo wygodne na długich wybieganiach – ¿cómo? Sí, señor.”</p><footer>Voorbeeldcitaat (PL/ES) · Größe 42 · Dämpfung</footer></blockquote>
+        <div class="weights"><span class="w4">400 Regular</span><span class="w5">500 Medium</span><span class="w6">600 Semibold</span><span class="w7">700 Bold</span></div>
+      </div>
+      <div class="panel dark">
+        <p class="theme">Donker</p>
+        <p class="brand">Nike</p>
+        <p class="title">Nike Vomero 18</p>
+        <p class="sub">Dagelijkse trainer · neutraal · maximale demping</p>
+        <div class="tiles">
+          <div class="tile"><span class="tlabel">Demping</span><span class="big">8–9<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Responsiviteit (energieteruggave)</span><span class="big">5–7<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Drop</span><span class="big">10<span class="unit"> mm</span></span><span class="cap">Fabrikant</span></div>
+          <div class="tile"><span class="tlabel">Gewicht</span><span class="big">≈ 295<span class="unit"> g</span></span><span class="cap">Schatting, maat 42</span></div>
+        </div>
+        <h3>Vergelijkbare schoenen</h3>
+        <table class="cmp">
+          <thead><tr><th scope="col">Schoen</th><th scope="col" class="n">Hiel</th><th scope="col" class="n">Drop</th><th scope="col" class="n">Gewicht</th></tr></thead>
+          <tbody>
+            <tr class="self"><th scope="row">Vomero 18</th><td class="n">46 mm</td><td class="n">10 mm</td><td class="n">≈ 295 g</td></tr>
+            <tr><th scope="row">Glycerin 22</th><td class="n">38 mm</td><td class="n">10 mm</td><td class="n">≈ 286 g</td></tr>
+            <tr><th scope="row">Clifton 10</th><td class="n">42 mm</td><td class="n">8 mm</td><td class="n">≈ 281 g</td></tr>
+            <tr><th scope="row">Novablast 5</th><td class="n">41,5 mm</td><td class="n">8 mm</td><td class="n">≈ 255 g</td></tr>
+          </tbody>
+        </table>
+        <div class="figs" aria-label="Cijfers zonder en met tabular figures">
+          <div><span class="lbl">Zonder tnum</span><span class="p">111,1<br>888,8</span></div>
+          <div><span class="lbl">Met tnum</span><span class="t">111,1<br>888,8</span></div>
+        </div>
+        <p class="body">De Vomero 18 is een zachte, stabiele trainer voor rustige kilometers. Reviewers zijn het eens over de demping; over de responsiviteit verschillen ze meer van mening. Het gewicht is een schatting op basis van maat 42.</p>
+        <blockquote><p>„Bardzo wygodne na długich wybieganiach – ¿cómo? Sí, señor.”</p><footer>Voorbeeldcitaat (PL/ES) · Größe 42 · Dämpfung</footer></blockquote>
+        <div class="weights"><span class="w4">400 Regular</span><span class="w5">500 Medium</span><span class="w6">600 Semibold</span><span class="w7">700 Bold</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REFERENTIE: INTER ============ -->
+  <section class="font f-inter" id="inter">
+    <div class="fhead">
+      <h2>Inter (referentie, huidige aanbeveling)</h2>
+      <p>OFL 1.1 · tnum ja · PL ja · variabel: gewicht 100–900, optische grootte 14–32 · latin + latin-ext ≈ 130 KiB: boven het budget van 100 KB zonder eigen, kleinere subset. Neutraal en ronder dan Univers.</p>
+    </div>
+    <div class="pair">
+      <div class="panel light">
+        <p class="theme">Licht</p>
+        <p class="brand">Nike</p>
+        <p class="title">Nike Vomero 18</p>
+        <p class="sub">Dagelijkse trainer · neutraal · maximale demping</p>
+        <div class="tiles">
+          <div class="tile"><span class="tlabel">Demping</span><span class="big">8–9<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Responsiviteit (energieteruggave)</span><span class="big">5–7<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Drop</span><span class="big">10<span class="unit"> mm</span></span><span class="cap">Fabrikant</span></div>
+          <div class="tile"><span class="tlabel">Gewicht</span><span class="big">≈ 295<span class="unit"> g</span></span><span class="cap">Schatting, maat 42</span></div>
+        </div>
+        <h3>Vergelijkbare schoenen</h3>
+        <table class="cmp">
+          <thead><tr><th scope="col">Schoen</th><th scope="col" class="n">Hiel</th><th scope="col" class="n">Drop</th><th scope="col" class="n">Gewicht</th></tr></thead>
+          <tbody>
+            <tr class="self"><th scope="row">Vomero 18</th><td class="n">46 mm</td><td class="n">10 mm</td><td class="n">≈ 295 g</td></tr>
+            <tr><th scope="row">Glycerin 22</th><td class="n">38 mm</td><td class="n">10 mm</td><td class="n">≈ 286 g</td></tr>
+            <tr><th scope="row">Clifton 10</th><td class="n">42 mm</td><td class="n">8 mm</td><td class="n">≈ 281 g</td></tr>
+            <tr><th scope="row">Novablast 5</th><td class="n">41,5 mm</td><td class="n">8 mm</td><td class="n">≈ 255 g</td></tr>
+          </tbody>
+        </table>
+        <div class="figs" aria-label="Cijfers zonder en met tabular figures">
+          <div><span class="lbl">Zonder tnum</span><span class="p">111,1<br>888,8</span></div>
+          <div><span class="lbl">Met tnum</span><span class="t">111,1<br>888,8</span></div>
+        </div>
+        <p class="body">De Vomero 18 is een zachte, stabiele trainer voor rustige kilometers. Reviewers zijn het eens over de demping; over de responsiviteit verschillen ze meer van mening. Het gewicht is een schatting op basis van maat 42.</p>
+        <blockquote><p>„Bardzo wygodne na długich wybieganiach – ¿cómo? Sí, señor.”</p><footer>Voorbeeldcitaat (PL/ES) · Größe 42 · Dämpfung</footer></blockquote>
+        <div class="weights"><span class="w4">400 Regular</span><span class="w5">500 Medium</span><span class="w6">600 Semibold</span><span class="w7">700 Bold</span></div>
+      </div>
+      <div class="panel dark">
+        <p class="theme">Donker</p>
+        <p class="brand">Nike</p>
+        <p class="title">Nike Vomero 18</p>
+        <p class="sub">Dagelijkse trainer · neutraal · maximale demping</p>
+        <div class="tiles">
+          <div class="tile"><span class="tlabel">Demping</span><span class="big">8–9<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Responsiviteit (energieteruggave)</span><span class="big">5–7<span class="unit"> /10</span></span><span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="cap">6 reviewers</span></div>
+          <div class="tile"><span class="tlabel">Drop</span><span class="big">10<span class="unit"> mm</span></span><span class="cap">Fabrikant</span></div>
+          <div class="tile"><span class="tlabel">Gewicht</span><span class="big">≈ 295<span class="unit"> g</span></span><span class="cap">Schatting, maat 42</span></div>
+        </div>
+        <h3>Vergelijkbare schoenen</h3>
+        <table class="cmp">
+          <thead><tr><th scope="col">Schoen</th><th scope="col" class="n">Hiel</th><th scope="col" class="n">Drop</th><th scope="col" class="n">Gewicht</th></tr></thead>
+          <tbody>
+            <tr class="self"><th scope="row">Vomero 18</th><td class="n">46 mm</td><td class="n">10 mm</td><td class="n">≈ 295 g</td></tr>
+            <tr><th scope="row">Glycerin 22</th><td class="n">38 mm</td><td class="n">10 mm</td><td class="n">≈ 286 g</td></tr>
+            <tr><th scope="row">Clifton 10</th><td class="n">42 mm</td><td class="n">8 mm</td><td class="n">≈ 281 g</td></tr>
+            <tr><th scope="row">Novablast 5</th><td class="n">41,5 mm</td><td class="n">8 mm</td><td class="n">≈ 255 g</td></tr>
+          </tbody>
+        </table>
+        <div class="figs" aria-label="Cijfers zonder en met tabular figures">
+          <div><span class="lbl">Zonder tnum</span><span class="p">111,1<br>888,8</span></div>
+          <div><span class="lbl">Met tnum</span><span class="t">111,1<br>888,8</span></div>
+        </div>
+        <p class="body">De Vomero 18 is een zachte, stabiele trainer voor rustige kilometers. Reviewers zijn het eens over de demping; over de responsiviteit verschillen ze meer van mening. Het gewicht is een schatting op basis van maat 42.</p>
+        <blockquote><p>„Bardzo wygodne na długich wybieganiach – ¿cómo? Sí, señor.”</p><footer>Voorbeeldcitaat (PL/ES) · Größe 42 · Dämpfung</footer></blockquote>
+        <div class="weights"><span class="w4">400 Regular</span><span class="w5">500 Medium</span><span class="w6">600 Semibold</span><span class="w7">700 Bold</span></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="note">Let op bij "≈": de standaard-latin-subset van Fontsource en Google bevat U+2248 niet. Het teken ≈ kan daarom in elk blok uit het systeemfont komen. Op de site neemt frontend het teken op in de eigen subset (zie vergelijking.md).</p>
+</main>
+</body>
+</html>
