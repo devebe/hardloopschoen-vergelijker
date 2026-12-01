@@ -52,6 +52,8 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | A6.1 | Likeness-gewichten v0 | **Akkoord als startpunt**: demping 15, zachtheid 10, responsiviteit 15, drop 10, gewicht 15, stack hiel 10, stabiliteit 10, gebruik (overlap) 10, plaat 5. Minimale dekking 70%; uitlegzin "{score}% gelijk: {overeenkomsten}, {verschillen}". Open: de PO mist energieteruggave | dit log; datamodel-ADR |
 | A6.2 | Buiten de berekening | **Afwikkeling en breedte voorvoet doen niet mee** in de likeness (wel in de vergelijkingstabel), net als zoolduurzaamheid, foam en upper | dit log; datamodel-ADR |
 | A6.3 | Kalibratie | **Geen subjectieve beoordeling door de PO.** De gewichten worden gekalibreerd op geaggregeerde data. Uitwerking (voorstel PM, ter bevestiging): de vergelijkingen die reviewers zelf maken ("lijkt sterk op", "zachter dan") | dit log; datamodel-ADR |
+| A6.4 | Energieteruggave | Geen apart kenmerk (zou labdata vragen, A4.3). **Op de site heet responsiviteit "Responsiviteit (energieteruggave)" / "Responsiveness (energy return)"**; UX legt het jargon uit | dit log; UX-spec; datamodel-ADR |
+| A6.5 | Kalibratiebron | **Bevestigd**: kalibratie op de vergelijkingen die reviewers zelf maken. Bij de extractie (ADR-0001) worden ze vastgelegd als eigen item: schoen A, schoen B, relatie (lijkt op / zachter / lichter / …), citaat en URL, met goedkeuring door de PO. De gewichten worden bijgesteld tot de top 3 aansluit bij wat reviewers zeggen | dit log; datamodel-ADR |
 
 ## Open agendapunten
 - **Toegang tot reviewers**: beslist in V9 (alleen geschreven reviews).
@@ -60,5 +62,6 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 - A3: **afgerond**.
 - A4: **afgerond**, behalve de startlijst (wacht op het bronnenonderzoek van backend) en het goedkeuren van de pilotscores (PR #13).
 - A5: **afgerond**.
-- A6: open: energieteruggave en de bevestiging van de kalibratiebron.
+- A6: **afgerond**.
+- Toestemming vragen aan sites met een AI-opt-out: de PO wil dit eerder dan na de MVP; voorstel volgt.
 - A7 t/m A10: open.
