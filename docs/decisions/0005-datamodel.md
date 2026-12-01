@@ -48,4 +48,4 @@ We kiezen **1b, 2b, 3b, 4b, 5b en 6b**:
 - **QA**: toetst de datakwaliteitschecks (data-model §10), de interpolatie en de likeness-rekenregels met het uitgewerkte voorbeeld.
 - **DevOps**: de stack-ADR moet full-text search en views ondersteunen in een EU-regio, op een gratis tier.
 - **Uitgesloten in de MVP**: colorways als entiteit, labdata, transcripts, trailschoenen, beschikbaarheid per maat, een gebruikersaccount (de eigen schoen staat alleen in de browser, A10).
-- **Open**: 14 punten die de besluitenlog niet dekt staan in data-model §12. Ze veranderen de structuur niet, alleen regels en weergave.
+- **Na de sessie besloten**: 14 punten die de besluitenlog niet dekte (data-model §12, besluitenlog D1–D14). O.a. reviewermetingen als gelabelde vulling voor ontbrekende fabrikantwaarden (P3), geen gearchiveerde schoenen en geen versies van hetzelfde model in de top 3 (P7, P8), en één lijst pros & cons per schoen (P6).

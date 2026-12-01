@@ -15,7 +15,7 @@ Gerelateerd:
 ## 1. Uitgangspunten
 - **Een schoen is een versie.** Pegasus 41 en 42 zijn twee schoenen, elk met een eigen pagina, specs en reviews (A2.1).
 - **Elke waarde heeft een bron.** Objectieve specs en subjectieve scores worden per bron opgeslagen. De geldende waarde volgt uit een view, niet uit een overschreven kolom.
-- **De fabrikant is leidend** voor objectieve specs (brief, databeleid). Ontbreekt een waarde, dan handmatige invoer vanaf de fabrikantpagina met bron-URL, anders leeg (A3.4, A4.3).
+- **De fabrikant is leidend** voor objectieve specs (brief, databeleid). Ontbreekt een waarde, dan handmatige invoer vanaf de fabrikantpagina met bron-URL, dan een meting door een toegelaten reviewer met label, anders leeg (A3.4, A4.3, P3).
 - **Subjectief is een bereik.** Fabrikant, lab en reviewers zijn drie groepen die even zwaar wegen (A4.2). Geen labdata in de MVP (A4.3).
 - **Niets wordt verwijderd.** Schoenen gaan naar het archief met status "niet meer verkrijgbaar" (brief). Waarnemingen zijn append-only.
 - **Alleen wegschoenen** in de startdata (A5.2, A5.4). Het model kent de ondergrond wel, voor later.
@@ -135,7 +135,7 @@ Labels en jargonuitleg in EN/NL zijn van UX (A9.1). Het datamodel kent alleen de
 #### Objectieve kenmerken (A3.2, A3.3, A5.1)
 | key | Type, waarden | Gender | Plausibel | Verplicht | Opmerking |
 |---|---|---|---|---|---|
-| `stack_heel_mm` | getal, mm | – | 15–50 | nee | Nike publiceert geen stack: blijft leeg (A3.4, A4.3) |
+| `stack_heel_mm` | getal, mm | – | 15–50 | nee | Nike publiceert geen stack: vulling met een reviewermeting, gelabeld (P3) |
 | `stack_forefoot_mm` | getal, mm | – | 8–45 | nee | |
 | `drop_mm` | getal, mm | – | 0–15 | ja | Ontbreekt de fabrikantwaarde, dan hiel − voorvoet, gelabeld als schatting (A3.2) |
 | `weight_g` | getal, g + referentiemaat, -systeem, -gender | ja | 120–450 | ja | Zie §9 |
@@ -173,7 +173,7 @@ Alleen als pro/con, geen kenmerk: grip, ademend vermogen, tongdikte, hielslip, g
 | value_num / value_enum / value_set / foam_ids | Eén ervan gevuld |
 | ref_size, ref_size_system, ref_gender | Alleen bij gewicht, bijv. 44 / EU / heren |
 | source_id, source_url | Verplicht. Bijv. de Nike-pagina |
-| entry_method | `parser`, `handmatig` (vanaf de fabrikantpagina, A3.4), `berekend` (drop), `gebruiker` (later, A10) |
+| entry_method | `parser`, `handmatig` (vanaf de fabrikantpagina, A3.4), `berekend` (drop), `reviewer_meting` (gemeten door een toegelaten reviewer, met bron-URL en citaat, P3), `gebruiker` (later, A10) |
 | is_estimate | Ja bij berekende drop |
 | raw_document_id | Herkomst bij `parser` |
 | observed_at, superseded_at | Historie: een nieuwe waarde sluit de oude af |
@@ -319,7 +319,7 @@ EN en NL staan in één regel, zodat de PO **beide tegelijk** goedkeurt (A9.1). 
 ### 5.1 `current_spec`: geldende objectieve waarde
 Per versie, kenmerk en (waar nodig) gender:
 1. Alleen niet-afgesloten waarden (`superseded_at` leeg).
-2. Prioriteit: fabrikant (`parser` of `handmatig`) > berekend (`is_estimate`) > lab (niet in de MVP, A4.3).
+2. Prioriteit: fabrikant (`parser` of `handmatig`) > berekend (`is_estimate`) > `reviewer_meting` (gelabeld "gemeten door {reviewer}", P3) > lab (niet in de MVP, A4.3).
 3. Binnen de fabrikant: de nieuwste `observed_at`. Publiceert de fabrikant later zelf, dan wint de parserwaarde (A3.4).
 4. `gebruiker` telt alleen voor schoenen met `origin = gebruiker`.
 
@@ -382,11 +382,11 @@ Alleen als `predecessor_id` gevuld is en de voorganger in de database staat. Tab
 ### 8.1 Kandidaten
 Voor schoen A zijn kandidaten alle versies B met:
 - `origin = catalogus`, `surface = weg` (A5.2, A5.4);
-- B ≠ A, en B is niet de voorganger van A (A2.7);
-- GTX-varianten doen mee (A2.5);
+- B ≠ A, en B hoort niet bij hetzelfde `shoe_model` als A: geen voorganger, opvolger of andere versie (A2.7, P8). **Uitzondering**: een GTX-variant van A (of A zelf als variant van B) doet wel mee (A2.5);
+- B heeft `sales_status = verkrijgbaar`: geen gearchiveerde schoenen als alternatief (P7); geen filter per land in v0;
 - dekking ≥ 70% (A6.1).
 
-Nog niet besloten, en dus nog niet in de regels: opvolgers en oudere versies van hetzelfde model (P8), gearchiveerde schoenen en beschikbaarheid per land (P7). Stabiliteit is geen filter (A5.3).
+Stabiliteit is geen filter (A5.3).
 
 ### 8.2 Gewichten en similariteit (A6.1, A6.2)
 | Kenmerk | w | Waarde | Similariteit sim |
@@ -473,22 +473,22 @@ De gedeelde schemadefinitie voor de frontend volgt na de stack-ADR. Wijzigingen 
 - **ComparisonRow**: dezelfde kenmerken naast elkaar, ook de kenmerken buiten de likeness (A6.2).
 - **Eigen schoen** (A10): de frontend bewaart alleen de slug in de browser en haalt de schoen op als ShoeDetail, ook uit het archief.
 
-## 12. Open punten voor de PO
-Deze punten dekt de besluitenlog niet. Het model ondersteunt elke keuze; de genoemde voorstellen zijn tijdelijk.
+## 12. Besloten punten (na de sessie, 1 december)
+Deze punten dekte de besluitenlog niet. Ze zijn besloten door de PO (P3, P6, P7, P8) of door de PM als detail binnen de sessiebesluiten (overige). Vastgelegd in de besluitenlog als D1–D14.
 
-| # | Punt | Voorstel backend |
-|---|---|---|
-| P1 | "Per bron max. 3 punten breed" (A3.1): 3 waarden (6–8) of een verschil van 3 (5–8)? | 3 waarden: `max − min ≤ 2` (werkte in de pilot) |
-| P2 | Weergave bij 1 bron (A4.2): het bereik van die bron (6–7) of één getal? | Het bereik van die bron, met "gebaseerd op 1 bron" |
-| P3 | Objectieve waarden gemeten door reviewers (BITR: stack 46/36) als de fabrikant niets publiceert. A3.4 + A4.3 laten dit niet toe, dus de Nike-stack blijft leeg en stack telt niet mee in de likeness voor Nike | Bevestigen; eventueel na de MVP heroverwegen |
-| P4 | Wie bepaalt de set `usage`: fabrikant, reviewers of redactie, en wat is de geldende set? | Fabrikantcategorie + wat ≥ 2 reviewers zeggen, voorgesteld bij de extractie, goedgekeurd door de PO |
-| P5 | Mapping van fabrikantlabels naar de schaal (bijv. Nike "Maximaal" → 9). Telt als fabrikantgroep | Een tabel per merk, eenmalig goedgekeurd door de PO |
-| P6 | Pros & cons op de detailpagina: per reviewer of één lijst per schoen? | Per review voorgesteld; daaruit een lijst per schoen (max. 3 + 3), samen met de samenvatting voorgesteld en goedgekeurd |
-| P7 | Mogen gearchiveerde schoenen een alternatief in de top 3 zijn? Telt beschikbaarheid in het land van de bezoeker? | Alleen `verkrijgbaar` als alternatief; het archief via "eigen schoen". Geen filter per land in v0 |
-| P8 | Opvolger en oudere versies van hetzelfde model in de top 3 (A2.7 noemt alleen de voorganger) | Alle andere versies van hetzelfde `shoe_model` uitsluiten |
-| P9 | Stabiliteit binnen gewicht 10: hoe score en steuntype combineren (A5.3) | 50/50, zoals §8.2; bijstellen bij de kalibratie |
-| P10 | Concrete uitschieterregel (V3) | Vanaf 3 reviewers ≥ 3 punten van de rest; bij 2 alleen "tegenspraak" |
-| P11 | Status "aangekondigd" (reviews vóór de release)? | Niet in de MVP |
-| P12 | Maatadvies bij gelijke stand | Meerderheid; anders "wisselend" |
-| P13 | Eén foto per versie (A2.3) of één per gender (A2.6, toggle) | Eén per gender, hooguit |
-| P14 | Vertaling van citaten: krijgt een Engels citaat op de NL-pagina een vertaling (en andersom)? | Ja: vertaling zodra de taal van het citaat afwijkt van de paginataal (brief: "met vertaling als het in een andere taal is") |
+| # | Punt | Besluit | Door |
+|---|---|---|---|
+| P1 | "Per bron max. 3 punten breed" (A3.1) | **3 waarden**: `max − min ≤ 2` (bijv. 6–8) | PM |
+| P2 | Weergave bij 1 bron (A4.2) | **Het bereik van die bron**, met "gebaseerd op 1 bron" | PM |
+| P3 | Objectieve waarden gemeten door reviewers als de fabrikant niets publiceert (bijv. Nike-stack; BITR mat 46/36) | **Toegestaan als vulling, met label** ("gemeten door {reviewer}"). Volgorde: fabrikant → handmatig vanaf de fabrikantpagina → meting door een toegelaten reviewer. De fabrikant overschrijft zodra die publiceert. Geen labdata (A4.3 blijft). `entry_method = reviewer_meting`, met bron, URL en citaat | PO |
+| P4 | Wie bepaalt de set `usage` | **Fabrikantcategorie + wat ≥ 2 reviewers zeggen**, voorgesteld bij de extractie, goedgekeurd door de PO | PM |
+| P5 | Mapping van fabrikantlabels naar de schaal | **Een tabel per merk**, eenmalig voorgelegd aan de PO bij de eerste extractie | PM |
+| P6 | Pros & cons: per reviewer of per schoen | **Eén lijst per schoen** (max. 3 + 3), met de bronnen erbij. Per review voorgesteld als bewijs, samen met de samenvatting goedgekeurd | PO |
+| P7 | Gearchiveerde schoenen in de top 3 | **Nee**: alleen `verkrijgbaar` als alternatief; het archief blijft vergelijkbaar via "eigen schoen" (A10). Geen filter per land in v0. Na de MVP: idee van de PO om gearchiveerde schoenen tweedehands te helpen vinden | PO |
+| P8 | Andere versies van hetzelfde model in de top 3 | **Alle versies van hetzelfde `shoe_model` uitsluiten** (ouder én nieuwer): de top 3 toont echte alternatieven. Uitzondering: een GTX-variant van de schoen zelf blijft toegestaan (A2.5) | PO |
+| P9 | Stabiliteit binnen gewicht 10 | **50/50** score en steuntype (§8.2); bijstellen bij de kalibratie | PM |
+| P10 | Uitschieterregel (V3) | **Vanaf 3 reviewers**: ≥ 3 punten van de rest = uitschieter; bij 2 reviewers alleen "tegenspraak" | PM |
+| P11 | Status "aangekondigd" | **Niet in de MVP** | PM |
+| P12 | Maatadvies bij gelijke stand | **Meerderheid; anders "wisselend"** | PM |
+| P13 | Foto per versie of per gender | **Eén per gender** (volgt de toggle), anders één per versie | PM |
+| P14 | Vertaling van citaten | **Ja**: vertaling zodra de taal van het citaat afwijkt van de paginataal | PM |
