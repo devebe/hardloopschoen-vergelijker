@@ -17,7 +17,7 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | V9 | **Alleen geschreven reviews** | De PO heeft op 30 november besloten: **reviewer-scores komen alleen uit geschreven reviews.** Geen YouTube-transcripts meer. Video's blijven als bron gelinkt (kernwaarde: terugverwijzen). _Correctie: dit besluit is in de Remote Control-sessie genomen maar toen niet vastgelegd; vastgelegd op 1 december._ Gevolg: ADR-0003 wordt vervangen (ADR-0004) | dit log; ADR-0004 |
 | V10 | ADR-0004 | **Geaccepteerd** (1 december). Video-only reviewers (bijv. Ben Parkes, Sagasu Running) worden gelinkt bij de schoen, niet gescoord | ADR-0004 |
 | V11 | Opschonen pilot | De pakketten uit de pilot (`yt-dlp` met `curl-impersonate`, `deno`, `python@3.15` en bijbehorende bibliotheken) zijn van de Mac van de PO verwijderd. `uv` en `gh` blijven. Gevolg: `python3` valt terug op de macOS-stub, die om de Command Line Tools vraagt | dit log |
-| V12 | YouTube Data API | Backend mag een **gratis YouTube Data API-sleutel** gebruiken, **alleen om abonnees en kanaalgegevens te controleren** (toelatingsregel ≥ 5.000). Geen ondertitels. De sleutel komt nooit in de repo: lokaal in een genegeerd `.env`-bestand, later als GitHub-secret (DevOps) | dit log |
+| V12 | YouTube Data API | **Geen YouTube API.** Met ADR-0004 halen we niets van YouTube op; reviews komen alleen uit geschreven bronnen. Het aantal abonnees (toelatingsregel ≥ 5.000) wordt bij het toelaten van een reviewer handmatig gecontroleerd en met datum vastgelegd. _(Eerder in deze sessie akkoord gegeven op een API-sleutel; door de PO ingetrokken)_ | dit log; ADR-0004 |
 
 
 ## Sessie, 1 december 2026
