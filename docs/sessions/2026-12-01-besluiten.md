@@ -78,5 +78,5 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 - Toestemming vragen: verstuurd op 1 december (A4.10); wacht op antwoorden.
 - A7: **afgerond**.
 - A8: **afgerond**, behalve de keuze van aanbieders (wacht op onderzoek backend).
-- A9: **afgerond**; wacht op akkoord voor de briefwijziging (detailpagina).
+- A9: **afgerond**; brief aangepast (detailpagina: eigen samenvatting, citaten met vertaling, links naar artikel en video), akkoord PO.
 - A10: open.

@@ -34,11 +34,12 @@ Optioneel in MVP: een eigen (oudere) schoen van de gebruiker kunnen toevoegen aa
 
 ## Detailpagina — inhoud
 - Samenvatting met de belangrijkste cijfers, met daaronder diepere details
+- Eigen samenvatting van 4 regels (EN/NL), geen tekst van de fabrikant
 - Pros & cons
 - Vaste kenmerken: zoolduurzaamheid, type foam, responsiviteit, demping, steun, materiaal van de upper (uit te werken in een aparte sessie over specs)
 - Beschikbaarheid (prioriteit): is de schoen verkrijgbaar, per land; de merkwebsite is de eerste aanbieder, plus 3–4 andere aanbieders waar de schoen zeker te koop is
 - Prijs (secundair): de adviesprijs van het merk, opgeslagen per land
-- Reviews van reviewers naast elkaar getoond, met links naar hun video's
+- Reviews van reviewers naast elkaar getoond, met een kort citaat per reviewer (met vertaling als het in een andere taal is) en links naar hun review (artikel, en video als die er is)
 - Alternatieven met een likeness score en uitleg
 - "Wat is nieuw": een vergelijking met de vorige versie (alleen objectieve specs, zoals stack, drop, gewicht, foam en plaat), los van de alternatieven. Alleen getoond als de vorige versie in de database staat
 
