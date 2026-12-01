@@ -1,0 +1,61 @@
+name: Taak
+description: Een afgebakende taak voor één rol, met acceptatiecriteria.
+title: "[Taak] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Eén taak = één branch = één PR. Voeg na het aanmaken een `role:`- en een `type:`-label toe en zet de taak op het Project-bord.
+  - type: textarea
+    id: doel
+    attributes:
+      label: Doel
+      description: Wat moet er na deze taak bereikt zijn, en waarom?
+    validations:
+      required: true
+  - type: input
+    id: spec
+    attributes:
+      label: Link naar spec of ADR
+      description: Bijv. `specs/001-zoeken/tasks.md` (met taak-ID) of `docs/decisions/0002-....md`.
+      placeholder: specs/NNN-feature/tasks.md (T001)
+    validations:
+      required: true
+  - type: textarea
+    id: acceptatiecriteria
+    attributes:
+      label: Acceptatiecriteria
+      description: Toetsbare criteria als checklist. QA toetst hierop.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: dropdown
+    id: rol
+    attributes:
+      label: Rol
+      description: Welke agent voert de taak uit? Zet ook het bijbehorende `role:`-label.
+      options:
+        - pm
+        - ux
+        - frontend
+        - backend
+        - devops
+        - qa
+    validations:
+      required: true
+  - type: textarea
+    id: afhankelijkheden
+    attributes:
+      label: Afhankelijkheden
+      description: Issues, ADR's of beslissingen van de product owner waarop deze taak wacht (bijv. `#12`). Laat leeg als er geen zijn.
+    validations:
+      required: false
+  - type: checkboxes
+    id: ui
+    attributes:
+      label: UI
+      options:
+        - label: Deze taak wijzigt de UI (preview-URL verplicht in de PR; de product owner bekijkt de preview)
+          required: false

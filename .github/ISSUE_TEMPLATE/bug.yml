@@ -1,0 +1,61 @@
+name: Bug
+description: Iets werkt niet zoals de spec of de brief beschrijft.
+title: "[Bug] "
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: wat
+    attributes:
+      label: Wat gaat er mis?
+      description: Korte beschrijving van het probleem.
+    validations:
+      required: true
+  - type: textarea
+    id: stappen
+    attributes:
+      label: Stappen om te reproduceren
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: verwacht
+    attributes:
+      label: Verwacht gedrag
+      description: Wat had er moeten gebeuren? Verwijs waar mogelijk naar de spec, ADR of acceptatiecriteria.
+    validations:
+      required: true
+  - type: textarea
+    id: werkelijk
+    attributes:
+      label: Werkelijk gedrag
+      description: Wat gebeurde er echt? Voeg screenshots of logs toe, zonder secrets of persoonsgegevens.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL
+      description: Productie- of preview-URL, inclusief taal (`/en/` of `/nl/`).
+    validations:
+      required: false
+  - type: input
+    id: omgeving
+    attributes:
+      label: Apparaat en browser
+      placeholder: bijv. iPhone, Safari / desktop, Chrome
+    validations:
+      required: false
+  - type: dropdown
+    id: ernst
+    attributes:
+      label: Ernst (QA-drempel)
+      description: Blokkerend en belangrijk moeten opgelost zijn voor een merge; klein wordt een los issue.
+      options:
+        - blokkerend
+        - belangrijk
+        - klein
+    validations:
+      required: true
