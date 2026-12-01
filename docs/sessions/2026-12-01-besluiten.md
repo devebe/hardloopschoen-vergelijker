@@ -31,10 +31,13 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | A2.8 | Brief: beschikbaarheid | Brief aangepast: "per model per land" → **"per versie per land"** (akkoord PO) | `docs/PRODUCT_BRIEF.md` |
 | A2.9 | Voorganger-tabel in de MVP | **Optie B**: een tabel "wat is nieuw" met alleen objectieve specs (stack, drop, gewicht, foam, plaat), alleen als de voorganger in de database staat. Reviewer-scores van de voorganger volgen na de MVP. Brief aangepast (detailpagina) | `docs/PRODUCT_BRIEF.md`; datamodel-ADR; UX-spec detailpagina |
 | A3.1 | Subjectieve kenmerken en schaal (O8) | **7 kenmerken**: demping, responsiviteit, zachtheid (nieuw, los van demping), stabiliteit (gevoel) (was: steun), zoolduurzaamheid (alleen met bewijs uit ervaring of meting; een verwachting wordt pro/con), breedte voorvoet (nieuw), afwikkeling (nieuw). **Schaal 1–10, gehele getallen, als bereik**; per bron max. 3 punten breed. Alleen pro/con: grip, ademend vermogen, tongdikte, hielslip, gewichtsbeleving, prijs-kwaliteit | dit log; datamodel-ADR; rubric v1 |
+| A3.2 | Objectieve kenmerken | Stack hiel en voorvoet (mm), drop (mm; anders berekend, gelabeld als schatting), gewicht (g + referentiemaat/-systeem/-gender), **foam-naam (marketingnaam, bijv. ReactX) en foam-type (EVA / TPU / PEBA / supercritical-EVA / blend / onbekend) als twee aparte kenmerken**, materiaal upper, ondergrond (weg / trail / hybride), steuntype (neutraal / stabiliteit), plaat (geen / nylon-TPU / carbon), rocker (ja/nee), rubberdekking buitenzool (volledig / zones / minimaal), breedte-opties, opgegeven levensduur (km, optioneel). Plus **maatadvies** uit reviewer-consensus (klein / normaal / groot), geen score. Uitwerking PM: een schoen kan meerdere foams hebben (bijv. twee lagen); foam-naam is daarom een lijst, en het type wordt per naam bepaald via een redactionele mapping | dit log; datamodel-ADR |
+| A3.3 | Gebruik | **Een set** in plaats van één categorie (bijv. rustig + lang + herstel). Tempo-geschiktheid volgt uit de set | dit log; datamodel-ADR |
+| A3.4 | Ontbrekende fabrikantwaarden (O3) | Volgorde: (a) handmatige invoer vanaf de fabrikantpagina met bron-URL, (b) labwaarde, gelabeld "labmeting" (afhankelijk van A4: hergebruik toegestaan?), anders leeg. De fabrikant overschrijft zodra die publiceert | dit log; datamodel-ADR |
 
 ## Open agendapunten
 - **Nieuw: toegang tot reviewers.** Toestemming vragen aan reviewers (welke, wie stuurt het bericht)? Voorstel: bespreken bij A4.
 
 - A2: **afgerond**.
-- A3: deel 2 (objectieve kenmerken, O3) en deel 3 (samenvattingscijfers, O9) open.
+- A3: deel 3 (samenvattingscijfers, O9) open.
 - A4 t/m A10: open.
