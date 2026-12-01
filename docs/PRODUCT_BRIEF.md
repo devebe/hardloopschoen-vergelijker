@@ -24,6 +24,7 @@ Hobbyproject, nog zonder verdienmodel. Primair doel: een case om agentic buildin
 5. Beschikbaarheid per land via de merkwebsite, aangepast aan de locatie van de gebruiker ("We zien dat je in NL bent, wil je overschakelen naar NL?"), plus een knop met een kant-en-klare prompt voor de eigen AI-assistent van de gebruiker om winkels en de beste prijs te vinden
 6. Merken: Nike, New Balance, Asics, Adidas, On, HOKA, Puma, Saucony
 7. Alleen wegschoenen; trail- en road-to-trail-schoenen komen na de MVP
+8. Een statische pagina "Hoe we werken": waar de data vandaan komt, hoe reviewer-scores tot stand komen (met AI en goedkeuring door een mens) en dat we geen affiliatelinks gebruiken
 
 Optioneel in MVP: een eigen (oudere) schoen van de gebruiker kunnen toevoegen aan de vergelijking.
 
