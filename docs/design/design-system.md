@@ -1,8 +1,10 @@
 # Design system
 
-_UX, 1 december 2026 (bijgewerkt na D19, D21 en D22). Status: **voorgesteld**. Font: Schibsted Grotesk (keuze PO, D21). Accentkleur: voorstel, nog niet bevestigd ([ADR-0007](../decisions/0007-design-system.md)). Tokens: [`tokens.json`](tokens.json). Issue #25._
+_UX, 1 december 2026 (bijgewerkt na D19, D21–D23; issue #30: componenten voor zoeken, vergelijking en "Hoe we werken"). Status: **voorgesteld**; font en accentkleur zijn **besloten** ([ADR-0007](../decisions/0007-design-system.md), D21, D23). Tokens: [`tokens.json`](tokens.json). Issues #25, #30._
 
-Gerelateerd: [informatiearchitectuur](information-architecture.md), [schermspec detailpagina](screens/detail.md), [jargonteksten](jargon.md), [HTML-mock](mockups/detail.html).
+Gerelateerd: [informatiearchitectuur](information-architecture.md), schermspecs [detail](screens/detail.md), [zoeken](screens/search.md), [vergelijking](screens/compare.md), [Hoe we werken](screens/about.md), [jargonteksten](jargon.md), HTML-mocks in [`mockups/`](mockups/).
+
+**Bijgewerkt in issue #30**: §3.1 en §3.3 (accent besloten, contrastwaarden van D23), §8.8 `ComparisonTable` herzien (labelregel op mobiel, "deze schoen" vast, verschillen markeren), §8.14 en §8.15 aangevuld, nieuw: §8.21 `SearchSuggestions`, §8.22 `ShoeRow`, §8.23 `InlineNotice`, §8.24 `Sheet`, §8.25 `DiffToggle`, §8.26 `Toc`; §10 JS-budget aangevuld.
 
 ---
 
@@ -41,7 +43,7 @@ Referentie: **Base Web** (Uber). We nemen de grid, de spacing-schaal, de typogra
 | warning | `#8A5300` | `#F0B429` | "Nu niet op voorraad", "onbekend" |
 | negative | `#C1121F` | `#FF7A70` | Fouten |
 
-Accentkleur: **kobaltblauw**, voorgesteld in ADR-0007 (alternatieven daar). **Nog niet bevestigd door de PO**; bij een andere keuze veranderen alleen `color.*.accent` en `color.*.dataviz.fill`.
+Accentkleur: **kobaltblauw met 70% verzadiging**, besloten door de PO (D23, ADR-0007). Wijzigt hij later, dan veranderen alleen `color.*.accent` en `color.*.dataviz.fill`.
 
 ### 3.2 Regels
 - **Kleur is nooit de enige drager** (WCAG 1.4.1). Status heeft altijd tekst ("Op voorraad"); de bereikbalk staat altijd naast het cijfer.
@@ -56,13 +58,15 @@ Berekend met de WCAG-luminantieformule. Norm: tekst ≥ 4,5:1, grote tekst en UI
 | content.primary op background.primary | 21:1 | 18,7:1 |
 | content.secondary op primary / secondary | 7,6 / 7,0 | 8,9 / 8,0 |
 | content.tertiary op primary / secondary | 5,3 / 4,9 | 5,8 / 5,2 |
-| accent op primary / secondary | 6,0 / 5,5 | 7,3 / 6,5 |
-| onAccent op accent | 6,0 | 7,3 |
+| accent op primary / secondary | 5,9 / 5,5 | 7,7 / 7,0 |
+| onAccent op accent | 5,9 | 7,7 |
+| content.primary op accent.subtle | 18,2 | 15,5 |
+| content.tertiary op accent.subtle (vaste kolom, actieve suggestie) | 4,6 | 4,8 |
 | positive op primary | 5,4 | 8,3 |
 | warning op primary | 6,3 | 10,0 |
 | negative op primary | 6,2 | 7,4 |
 | border.control op primary (UI) | 3,2 | 4,1 |
-| focusring (accent) op primary (UI) | 6,0 | 7,3 |
+| focusring (accent) op primary (UI) | 5,9 | 7,7 |
 
 QA meet dit na in de gebouwde pagina (axe of Lighthouse) in beide thema's.
 
@@ -242,14 +246,19 @@ Voor ondergrond en gebruik. Niet-interactief.
 - Voorafgegaan door een veldnaam: "Gebruik:" en dan de tags, zodat het geen knoppen lijken.
 
 ### 8.8 Vergelijkingstabel (`ComparisonTable`)
-Doel: 3–4 schoenen naast elkaar (brief, MVP 3; A10 eigen schoen).
-- Echte `<table>`. Eerste kolom (kenmerk) **sticky** links, 112 px op mobiel; schoenkolommen 128 px; de tabel scrollt horizontaal in een container met een zichtbare schaduw aan de rand als er meer is.
-- Kolomkop: foto (56 px), naam, likeness ("89% gelijk"). De huidige schoen heeft een **2 px accentlijn** boven de kolom en achtergrond `accent.subtle`, plus de tekst "Deze schoen".
-- **Eigen schoen** als laatste kolom, met kop "Mijn schoen" en een knop "Wijzig".
-- Rijen gegroepeerd met tussenkoppen: Kerncijfers · Gevoel (reviewers) · Specs. Zebra-striping niet nodig; lijnen `border.subtle`.
-- **Verschil t.o.v. deze schoen** in `caption` onder de waarde: "+12 g", "−2 mm". Geen kleur (beter of slechter is persoonlijk).
-- Waarden met bron "gemeten door" of "≈" houden hun label.
-- Ontbreekt een waarde: "–" met verborgen tekst "onbekend".
+Doel: 3–5 schoenen naast elkaar (brief, MVP 3; A10 eigen schoen). Volledige spec en motivatie: [compare.md §3.4 en §4](screens/compare.md). **Herzien in issue #30**: op mobiel geen vaste kolom met kenmerknamen meer.
+- Echte `<table>` met `<th scope="col">` per schoen en `<th scope="row">` per kenmerk. Elke rijgroep is een `<tbody>` met een groepskop (`<th colspan scope="rowgroup">`): Kerncijfers · Gevoel (reviewers en fabrikant) · Specs en pasvorm · Kopen.
+- **Mobiel (< 600)**: de kenmerknaam staat in een **labelregel** boven de waarden (één cel over alle kolommen, inhoud `position: sticky; left: 16px`, met de uitlegknop). De `<th scope="row">` blijft in de waarderij voor schermlezers, maar is visueel verborgen (breedte 0). **"Deze schoen" is sticky links** (128 px incl. 16 px marge, achtergrond `accent.subtle`, rand rechts `border.control`); de andere kolommen (112 px) scrollen eronder door in een container tot de schermrand (`role="region"`, `tabindex="0"`, `scroll-snap` per kolom). In beeld: deze schoen + 2 alternatieven + een rand van de volgende kolom.
+- **Namenregel** (`aria-hidden`, `caption`) onder elke groepskop met de korte namen van de kolommen, omdat `<thead>` in een `overflow-x`-container niet verticaal kan plakken.
+- **Tablet (600–1135)**: gewone labelkolom (160 px, sticky links), geen labelregels; kolommen 136 px.
+- **Desktop (≥ 1136)**: geen scrollcontainer (labelkolom 200 px + max. 5 kolommen passen), **sticky `<thead>`** op `top: 56px`; namenregels vervallen.
+- **Kolomkop**: foto (56 px; desktop 40), merk, naam (link), likeness ("89% gelijk", `dataM`) en dekking ("8 van 9 kenmerken", `caption`). De huidige schoen heeft een **2 px accentlijn** boven de kop en `accent.subtle` over de hele kolom, plus "Deze schoen" (`caption`), zonder score.
+- **Eigen schoen** als laatste kolom, kop "Mijn schoen" (of "Gedeelde schoen" via `?mine=`), "Niet meer verkrijgbaar" indien archief, één knop "Wijzig" (opent de `Sheet`, §8.24). Geen score.
+- **Verschillen t.o.v. deze schoen** (`caption`, content.secondary, onder de waarde), alleen bij een verschil, nooit met kleur: getallen "−2 mm", "≈ +15 g"; subjectief alleen bij ≥ 2 punten verschil in het consensuspunt, met een woord per kenmerk ("meer demping", "zachter", "ruimer" …); tekst en sets "anders". Geen markering als een waarde ontbreekt of in de groep Kopen.
+- **Bronlabels** in cellen: subjectief altijd ("3 bronnen", "gebaseerd op 1 bron", "Reviewers verschillen"); objectief alleen bij een uitzondering ("gemeten door …", "berekend uit stack · schatting", "schatting" / "opgave {merk}" bij gewicht). Een gewone fabrikantwaarde krijgt in de tabel geen "Bron: {merk}".
+- Ontbreekt een waarde: "–" met verborgen tekst "onbekend"; subjectief met "nog geen oordeel".
+- Gelijke rijen dragen een markering (klasse of `data-same`) voor de `DiffToggle` (§8.25).
+- Lijnen `border.subtle` onder elke waarderij; kop en groepskoppen `border.control`. Geen zebra-striping. Radius 0.
 
 ### 8.9 Citaat met vertaling (`Quote`)
 Doel: het uitgelichte citaat per reviewer (brief, A9.3, D14).
@@ -320,11 +329,14 @@ Voor "niet meer verkrijgbaar" en de taal- en landsuggestie.
 - Hele kaart is één link naar de detailpagina van het alternatief.
 - Score in `dataM`, de uitlegzin in `bodyS`, de dekking in `caption`.
 - Onder de drie kaarten één knop "Vergelijk in tabel" (secundair) en een link "Voeg mijn schoen toe".
+- **Lijstvariant** (vergelijkingspagina, "Waarom deze schoenen"): `<ol>` met rangnummer, naam (link) en score op één regel, de uitlegzin zonder het voorvoegsel "{score}% gelijk:" eronder, en de dekking. Desktop: drie kolommen. Zie [compare.md §3.2](screens/compare.md).
 
 ### 8.15 Zoekveld (`SearchField`)
-- Hoogte 48, radius 8, rand `border.control`, vergrootglas links, wisknop rechts (44 px).
-- ARIA combobox-patroon (listbox met suggesties) als JavaScript geladen is; anders een gewoon formulier (`GET /{lang}/{zoeken|search}?q=`).
-- Suggestierij: thumb 40 px, naam, merk; gearchiveerd met "Niet meer verkrijgbaar" in caption.
+- Hoogte 48 (in de desktopheader 44), radius 8, rand `border.control`, vergrootglas links (20 px, `aria-hidden`), wisknop rechts (44 px, "Wis zoekopdracht", alleen met inhoud). Focus: de ring om het hele veld (`:focus-within`).
+- `<input type="search">` met `enterkeyhint="search"`, `autocomplete="off"`, `autocapitalize="none"`, `spellcheck="false"`. Altijd een label: zichtbaar op de startpagina ("Zoek een schoen"), anders `aria-label`.
+- Op de startpagina een primaire knop "Zoek" rechts van het veld.
+- Met JavaScript: ARIA-combobox met `SearchSuggestions` (§8.21). Zonder JS: een gewoon formulier (`GET /{lang}/{zoeken|search}?q=`); de statische resultatenpagina toont dan de lijst van alle schoenen ([search.md §4.6](screens/search.md)).
+- Mobiel buiten de startpagina: de zoekknop in de header opent een zoekscherm over de volle breedte (`<dialog>`).
 
 ### 8.16 Sectienavigatie (`SectionNav`)
 - Sticky onder de header, 44 px, horizontaal scrollend: Overzicht · Reviews · Alternatieven · Nieuw (alleen met voorganger) · Specs. Ankers, geen JavaScript. (Geen "Winkels" meer: beschikbaarheid staat in het Overzicht, D19.)
@@ -382,6 +394,63 @@ vergissen.                                            ← caption, content.secon
 - **Privacy** (constitution, AVG): de vraag bevat geen persoonsgegevens, alleen schoen, gender, maat en land. Wij loggen niet welke assistent iemand kiest. Geen tracking-parameters in de URL's.
 - **Prompttekst**: zie [`screens/detail.md` §3.1.1](screens/detail.md#311-prompttekst-ai-prijszoeker) (EN + NL, sjabloon met velden).
 
+### 8.21 Zoeksuggesties (`SearchSuggestions`)
+Doel: "Welke bedoel ik?" tijdens het typen. Spec: [search.md §3](screens/search.md).
+```
+┌──────┐ Vomero 18                       ← body, 500
+│ 40px │ Nike                            ← caption, content.secondary
+└──────┘
+┌──────┐ Vomero 17
+│      │ Nike · Niet meer verkrijgbaar
+└──────┘
+  Alle resultaten voor 'vomero'     →    ← altijd de laatste optie
+```
+- `role="listbox"` onder een `role="combobox"`-veld (WAI-ARIA APG, listbox popup); opties zonder links of knoppen erin. Max. 6 + "Alle resultaten".
+- Rij min. 56 px, thumb 40 × 40 op het fotovlak. Geen kerncijfers, geen beschikbaarheid, geen markering van de getypte letters.
+- **Actieve optie**: achtergrond `accent.subtle` + balk van 2 px links in `accent.default` (vorm én kleur).
+- **Groepslabel** (geen optie) bij alleen vage treffers: "Geen exacte treffer. Bedoelde je:".
+- **Niet kiesbaar** (in de `Sheet` voor mijn schoen): "Staat al in de tabel", `aria-disabled="true"`, tekst content.secondary.
+- Mobiel op de startpagina: in de pagina onder het veld. Desktop: popover onder het veld (`elevation.overlay`; in donker een rand), even breed als het veld + knop.
+- Live-regio (`polite`) meldt het aantal, alleen als dat verandert.
+
+### 8.22 Resultaatrij (`ShoeRow`)
+Doel: een schoen herkennen en zien of je hem kunt kopen, in één rij. Spec: [search.md §4.2](screens/search.md).
+```
+┌───────┐ Nike                                   ← bodyS, content.secondary
+│ 56×56 │ Vomero 18                              ← body, 500
+│       │ Demping 8–10 /10 · Drop 10 mm          ← bodyS, tabular-nums
+└───────┘ ● Op voorraad bij Nike in NL           ← bodyS + punt (§8.10)
+```
+- De hele rij is één link (min. 72 px), lijnen `border.subtle`. Hover: naam onderstreept.
+- Archief: statusregel "Niet meer verkrijgbaar" in content.secondary, zonder punt; de rij staat in de archiefgroep.
+- Fallback-index: alleen merk en naam (en archieflabel).
+- Desktop: thumb 72, kerncijfers en status op één regel als het past.
+
+### 8.23 Melding in de pagina (`InlineNotice`)
+Voor "Bedoelde je …?", "Zoeken werkt nu beperkt" en "Zoeken werkt met JavaScript".
+- `background.secondary`, radius 8, padding 12 × 16, **4 px-rand links** in content.primary. Tekst `bodyS`. Geen pictogram, geen sluitknop.
+- Verschil met `StatusNotice` (§8.11): die gaat over de schoen (archief) of een voorstel (taal/land); `InlineNotice` gaat over de zoekopdracht zelf.
+- Verschijnt hij na een actie, dan `role="status"`.
+
+### 8.24 Sheet (`Sheet`)
+Laag voor "mijn schoen kiezen" (en, al bestaand, de maatkiezer §8.12 en jargon §8.13 op mobiel).
+- `<dialog>` (modaal) met `aria-labelledby` naar de titel (`headingL`). Sluitknop ✕ rechtsboven (44 px, "Sluiten"); Esc en tikken op de achtergrond sluiten ook.
+- **Mobiel**: vanaf de onderkant, volle breedte, radius 12 alleen boven, max. `90dvh`, eigen scroll. **Vanaf 600 px**: gecentreerd paneel, max. 480 px breed, radius 12.
+- Achtergrond `background.primary` (licht, met `elevation.overlay`), `background.secondary` met rand (donker). Backdrop `rgba(0,0,0,.32)`.
+- Openen: focus naar het eerste veld (of de titel). Sluiten: focus terug naar de knop die hem opende. Beweging 300 ms; 0 bij reduced motion.
+
+### 8.25 Alleen verschillen (`DiffToggle`)
+- Een echte checkbox met label "Alleen verschillen" / "Only differences", tikvlak 44 px, `accent-color` = `background.inverse` (zelfde taal als de segmented control).
+- Werkt zonder JS: `body:has(#diff:checked) tr.same { display: none }`. Met JS wordt `same` opnieuw berekend als er een kolom bijkomt.
+- Is een hele groep gelijk, dan blijft de groepskop staan met "Geen verschillen in deze groep."
+- Live-regio meldt hoeveel rijen verborgen zijn.
+
+### 8.26 Inhoudsopgave (`Toc`)
+Voor lange tekstpagina's ("Hoe we werken").
+- `<nav aria-label="Op deze pagina">` met een `<ul>` van ankerlinks, `label`, rijen van 44 px met `border.subtle` ertussen en een kleine chevron (CSS) rechts.
+- Desktop: sticky links naast de tekst (`top: 80px`), zonder lijnen, links in content.secondary, rijen 36 px (tikdoelen gelden niet voor muis; toetsenbordfocus blijft zichtbaar).
+- Ankers met `scroll-padding-top` (§7) zodat de kop niet onder de header verdwijnt.
+
 ## 9. Teksttoon
 - Kort, feitelijk, tweede persoon ("je"/"you"). Geen uitroeptekens, geen superlatieven van ons.
 - Wij oordelen niet; reviewers oordelen. Formuleringen als "Reviewers noemen…" in plaats van "Deze schoen is…" in de samenvatting waar het een mening is (de samenvatting zelf is redactioneel, A9.2).
@@ -396,6 +465,9 @@ Geschat, framework-onafhankelijk (de stack volgt uit ADR-0006):
 | AI-prijszoeker | Nee voor openen en links; klein voor "Vraag kopiëren" en het bijwerken van de maat in de vraag |
 | Maatkiezer en gewicht per maat | Klein: kiezen en onthouden; de gewichten per maat staan in de HTML |
 | Zoeksuggesties | Ja: debounce, fetch, combobox |
+| Zoekresultatenpagina | Ja: `q` lezen, `search_shoes` aanroepen, fallback-index bij een fout, "Toon meer". Zonder JS: `<noscript>`-lijst |
 | Taal- en landsuggestie | Klein |
-| Eigen schoen in de vergelijking | Ja: zoeken, ophalen, localStorage |
+| Land in de vergelijkingstabel (rij Kopen) | Klein: één attribuut op `<html>` uit localStorage; zonder JS NL |
+| Alleen verschillen | Nee (CSS); klein om gelijke rijen opnieuw te bepalen als "mijn schoen" erbij komt |
+| Eigen schoen in de vergelijking | Ja: sheet met zoeken, JSON ophalen, kolom toevoegen, localStorage |
 Richtlijn: **< 30 KB** eigen JS (gecomprimeerd) bovenop het framework, ruim binnen ~100 KB per pagina.

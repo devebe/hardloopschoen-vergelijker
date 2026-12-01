@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoe we werken · Mock Comparun</title>
+<meta name="color-scheme" content="light dark">
+<!--
+  Statische mock voor de product owner (issue #30). Alleen HTML + CSS, geen JavaScript.
+  - Open lokaal; versmal het venster tot ~375 px voor mobiel. Licht/donker volgt de systeeminstelling.
+  - De balk "Mocktaal" bovenaan is GEEN onderdeel van de site: hij wisselt tussen de NL- en EN-tekst
+    (op de site zijn dat twee pagina's: /nl/over en /en/about). Tekstbron: docs/design/screens/about.md §4 en §5.
+  - {contact} is een placeholder: er is nog geen contactkanaal gekozen (open punt 1). Geen e-mailadres invullen.
+  - Datum van de data-update is illustratief.
+  - Font: Schibsted Grotesk. ALLEEN IN DEZE MOCK geladen van jsDelivr. Op de site zelf gehost (ADR-0007).
+-->
+<style>
+@font-face{
+  font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;
+  src:url("https://cdn.jsdelivr.net/gh/schibsted/schibsted-grotesk@main/fonts/variable/SchibstedGrotesk%5Bwght%5D.woff2") format("woff2"),
+      url("https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5.3.0/files/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+}
+:root{
+  --bg:#FFFFFF;--bg2:#F6F6F6;--inv:#000000;
+  --c1:#000000;--c2:#545454;--c3:#6B6B6B;--cinv:#FFFFFF;
+  --line:#E2E2E2;--ctl:#8F8F8F;
+  --accent:#255DCF;
+  --r-s:4px;--r-m:8px;
+  --font:"Schibsted Grotesk","Schibsted Grotesk Fallback",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.8,.4,1);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121212;--bg2:#1E1E1E;--inv:#FFFFFF;
+    --c1:#FFFFFF;--c2:#B3B3B3;--c3:#8F8F8F;--cinv:#000000;
+    --line:#2E2E2E;--ctl:#757575;
+    --accent:#84A7E9;
+  }
+}
+@media (prefers-contrast:more){:root{--line:var(--ctl)}}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--c1);font:400 16px/24px var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--bg);padding:8px;z-index:9}
+.ico{width:16px;height:16px;flex:none;vertical-align:middle}
+.ico20{width:20px;height:20px;flex:none}
+
+/* mocktaal (geen onderdeel van de site) */
+.mockbar{background:var(--bg2);color:var(--c2);font-size:12px;line-height:16px;padding:4px 8px;border-bottom:1px dashed var(--ctl);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mockbar fieldset{border:0;margin:0;padding:0;display:flex;gap:4px}
+.mockbar legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mockbar input{position:absolute;opacity:0}
+.mockbar label{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border:1px dashed var(--ctl);border-radius:var(--r-s);cursor:pointer;font:500 12px/16px var(--font);color:var(--c1)}
+.mockbar input:checked+label{background:var(--inv);color:var(--cinv);border-style:solid}
+.mockbar input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+body:has(#ml-en:checked) .nl{display:none}
+body:not(:has(#ml-en:checked)) .en{display:none}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.hbar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;max-width:1136px;margin:0 auto}
+.wordmark{font-weight:600;color:var(--c1);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.hact{display:flex;gap:4px}
+.iconbtn{min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--c1);text-decoration:none;font:500 14px/20px var(--font);border-radius:var(--r-m)}
+
+main{max-width:1136px;margin:0 auto;padding:0 16px 48px}
+h1{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.01em;margin:24px 0 8px}
+h2{font-size:20px;line-height:28px;font-weight:600;margin:0 0 12px}
+section{margin-top:40px}
+p,li{max-width:68ch}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:20px}
+li{margin-bottom:4px}
+strong{font-weight:600}
+.lead{color:var(--c2)}
+.small{font-size:14px;line-height:20px}
+.cap{font-size:12px;line-height:16px;color:var(--c3)}
+
+.short{margin-top:24px;background:var(--bg2);border-radius:var(--r-m);padding:16px}
+.short h2{font-size:16px;line-height:24px;margin-bottom:8px}
+.short ul{margin:0;padding-left:20px}
+
+.toc{margin-top:32px}
+.toc h2{font-size:16px;line-height:24px;margin-bottom:4px}
+.toc ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.toc li{margin:0;border-bottom:1px solid var(--line)}
+.toc a{display:flex;align-items:center;justify-content:space-between;min-height:44px;color:var(--c1);text-decoration:none;font:500 14px/20px var(--font)}
+.toc a::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--c3);border-bottom:1.5px solid var(--c3);transform:rotate(45deg);margin-right:6px}
+
+details{margin-top:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font:500 14px/20px var(--font);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .ico{transition:transform .2s var(--ease)}
+details[open] summary .ico{transform:rotate(180deg)}
+table{border-collapse:collapse;font-size:14px;line-height:20px;margin:4px 0 12px;min-width:240px}
+caption{text-align:left;font-size:12px;line-height:16px;color:var(--c3);padding-bottom:4px}
+th,td{text-align:left;padding:6px 16px 6px 0;border-bottom:1px solid var(--line)}
+td{font-variant-numeric:tabular-nums;text-align:right}
+tfoot th,tfoot td{font-weight:600;border-bottom:0}
+
+.placeholder{background:var(--bg2);border:1px dashed var(--ctl);border-radius:var(--r-s);padding:0 6px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.updated{margin-top:40px}
+
+footer{border-top:1px solid var(--line);padding:24px 16px;color:var(--c2);font-size:14px;max-width:1136px;margin:0 auto}
+footer a{color:var(--c2);min-height:44px;display:inline-flex;align-items:center}
+
+@media (min-width:600px){ main{padding:0 24px 64px} }
+@media (min-width:1136px){
+  h1{font-size:36px;line-height:44px;margin-top:40px}
+  h2{font-size:24px;line-height:32px}
+  .top{max-width:calc(68ch + 48px)}
+  .cols{display:grid;grid-template-columns:3fr 7fr 2fr;column-gap:24px;align-items:start}
+  .toc{position:sticky;top:80px}
+  .toc ul{border-top:0}
+  .toc li{border-bottom:0}
+  .toc a{min-height:36px;color:var(--c2)}
+  .toc a::after{display:none}
+  .body>section:first-child{margin-top:32px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="mockbar">
+  <span>Mock · deze balk hoort niet bij de site</span>
+  <fieldset>
+    <legend>Mocktaal</legend>
+    <input type="radio" name="ml" id="ml-nl" checked><label for="ml-nl">NL (/nl/over)</label>
+    <input type="radio" name="ml" id="ml-en"><label for="ml-en" lang="en">EN (/en/about)</label>
+  </fieldset>
+</div>
+
+<a class="skip" href="#inhoud"><span class="nl">Naar de inhoud</span><span class="en" lang="en">Skip to content</span></a>
+<header>
+  <div class="hbar">
+    <a class="wordmark" href="#">Comparun</a>
+    <div class="hact">
+      <a class="iconbtn" href="#" aria-label="Zoeken"><svg class="ico20" aria-hidden="true"><use href="#i-search"/></svg></a>
+      <a class="iconbtn nl" href="#" lang="en" aria-label="Taal: Nederlands. Wissel naar Engels">EN</a>
+      <a class="iconbtn en" href="#" lang="nl" aria-label="Language: English. Switch to Dutch">NL</a>
+    </div>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- =============================== NL =============================== -->
+<div class="nl">
+  <div class="top">
+    <h1>Hoe we werken</h1>
+    <p class="lead">Comparun brengt de informatie over hardloopschoenen bij elkaar, zodat je ze eerlijk naast elkaar kunt leggen. Hier lees je waar onze cijfers vandaan komen en wat we er zelf mee doen. Comparun is een hobbyproject: zonder advertenties, zonder betaalde plaatsingen en zonder affiliatelinks.</p>
+    <div class="short">
+      <h2>In het kort</h2>
+      <ul>
+        <li>Specs zoals stack, drop en gewicht komen van het merk.</li>
+        <li>Scores komen alleen uit geschreven reviews van reviewers die de schoen zelf liepen.</li>
+        <li>Een AI-model stelt de scores voor; een mens keurt ze goed.</li>
+        <li>Een schatting heet bij ons een schatting (≈).</li>
+        <li>We verdienen niets aan de schoen die je kiest.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols">
+    <nav class="toc" aria-labelledby="toc-nl">
+      <h2 id="toc-nl">Op deze pagina</h2>
+      <ul>
+        <li><a href="#data">Waar de data vandaan komt</a></li>
+        <li><a href="#reviews">Hoe reviewer-scores tot stand komen</a></li>
+        <li><a href="#estimates">Schattingen en metingen</a></li>
+        <li><a href="#likeness">Hoe we vergelijkbare schoenen kiezen</a></li>
+        <li><a href="#availability">Beschikbaarheid en prijs</a></li>
+        <li><a href="#money">Geld en privacy</a></li>
+        <li><a href="#contact">Iets klopt niet?</a></li>
+      </ul>
+    </nav>
+
+    <div class="body">
+      <section id="data" aria-labelledby="h-data">
+        <h2 id="h-data">Waar de data vandaan komt</h2>
+        <p><strong>Specs van het merk.</strong> Objectieve waarden, zoals stack, drop, gewicht, foam en plaat, halen we van de website van het merk. Het merk is daarvoor leidend. Publiceert een merk een waarde niet, dan nemen we de meting over van een reviewer die de schoen zelf heeft gemeten. Daar staat dan “gemeten door” en de naam van die reviewer bij. Zodra het merk de waarde publiceert, vervangen we de meting.</p>
+        <p><strong>Alleen geschreven reviews.</strong> Scores komen uit geschreven reviews. Video’s linken we bij de schoen, maar ze tellen niet mee in de scores. Een reviewsite of hardloopmagazine doet mee als het:</p>
+        <ul>
+          <li>minstens 1.000 volgers of abonnees heeft op het grootste kanaal;</li>
+          <li>vooral hardloopschoenen reviewt, of als magazine een eigen test schrijft;</li>
+          <li>minstens 20 geschreven schoenreviews heeft gepubliceerd;</li>
+          <li>in de afgelopen 12 maanden actief was;</li>
+          <li>de schoen zelf heeft gelopen.</li>
+        </ul>
+        <p>Onze bronnen schrijven onder meer in het Engels, Nederlands, Spaans en Pools. Bij elke schoen zie je welke reviewers meetellen, met een link naar hun review.</p>
+        <p><strong>Toestemming en opt-outs.</strong> Sluit een website AI of tekst- en datamining uit, bijvoorbeeld in robots.txt of in de voorwaarden, dan gebruiken we die website niet. Sommige van die websites vragen we om toestemming; zeggen ze ja, dan doen ze mee. We nemen nooit hele teksten over: alleen een score per kenmerk en een citaat van hooguit één zin, met een link naar de review.</p>
+        <p><strong>Elke dag bijgewerkt.</strong> We bezoeken de websites van de merken één keer per dag, voor de specs en de beschikbaarheid. Nieuwe reviews komen erbij zodra ze zijn verwerkt en goedgekeurd.</p>
+      </section>
+
+      <section id="reviews" aria-labelledby="h-rev">
+        <h2 id="h-rev">Hoe reviewer-scores tot stand komen</h2>
+        <p>Reviewers geven geen cijfers voor onze kenmerken; ze beschrijven hoe een schoen loopt. Om schoenen te kunnen vergelijken, zetten we die beschrijving om in een score van 1 tot 10 per kenmerk, zoals demping of responsiviteit.</p>
+        <ol>
+          <li>Een AI-model (Claude) leest de geschreven review en stelt per kenmerk een score voor. Het gebruikt daarvoor een vaste beschrijving per kenmerk: wat is een 2, een 5 en een 8.</li>
+          <li>Bij elke score hoort een citaat uit de review als bewijs. Zonder citaat geen score.</li>
+          <li>Een mens controleert elke score en elk citaat, en keurt ze goed of af. Pas daarna staan ze op de site.</li>
+        </ol>
+        <p><strong>Bereiken.</strong> Reviewers ervaren een schoen niet allemaal hetzelfde. Daarom tonen we een bereik, bijvoorbeeld 6–8&nbsp;/10: van de laagste tot de hoogste score van de bronnen. Ook het merk telt als bron (bijvoorbeeld “maximale demping”); het merk en de reviewers wegen even zwaar. Is er maar één bron, dan staat dat erbij. Zijn bronnen het duidelijk oneens, dan staat er “Reviewers verschillen” en zie je wie welke score gaf.</p>
+        <p><strong>Citaten.</strong> Bij elke reviewer staat een kort citaat, in de taal van de review. Is dat een andere taal dan deze pagina, dan staat er een vertaling onder, met het woord “Vertaling” ervoor. De vertaling is door het AI-model voorgesteld en samen met de score door een mens nagekeken.</p>
+        <p><strong>Samenvatting en pluspunten.</strong> De korte samenvatting en de plus- en minpunten bij elke schoen schrijven we zelf, op basis van de goedgekeurde reviews en de specs. Ook die stelt het AI-model voor en keurt een mens goed. We nemen geen tekst van het merk over.</p>
+      </section>
+
+      <section id="estimates" aria-labelledby="h-est">
+        <h2 id="h-est">Schattingen en metingen</h2>
+        <p><strong>≈ betekent: door ons berekend.</strong> Merken geven het gewicht voor één maat. Voor andere maten rekenen we het om op basis van de voetlengte, ongeveer 4% per EU-maat. Dat is een schatting, en zo staat het er ook bij.</p>
+        <p><strong>Berekende drop.</strong> Geeft een merk de stack maar niet de drop, dan rekenen we: hiel min voorvoet. Ook dat heet een schatting.</p>
+        <p><strong>Gemeten door.</strong> Een waarde met “gemeten door” komt niet van het merk, maar van een reviewer die het zelf heeft gemeten (zie hierboven).</p>
+        <p><strong>Vergelijken op één maat.</strong> Om schoenen eerlijk te vergelijken, gebruiken we voor het gewicht altijd heren EU 42.</p>
+      </section>
+
+      <section id="likeness" aria-labelledby="h-like">
+        <h2 id="h-like">Hoe we vergelijkbare schoenen kiezen</h2>
+        <p>Bij elke schoen tonen we de drie schoenen die er het meest op lijken, met een percentage (“89% gelijk”) en een zin die uitlegt waarom.</p>
+        <p>We vergelijken 9 kenmerken: demping, responsiviteit, zachtheid, stabiliteit, drop, gewicht, stack onder de hiel, gebruik (bijvoorbeeld lange duurloop of tempo) en plaat. Per kenmerk kijken we hoe dicht twee schoenen bij elkaar liggen. Demping, responsiviteit en gewicht tellen het zwaarst.</p>
+        <p>Niet als alternatief tonen we:</p>
+        <ul>
+          <li>andere versies van dezelfde schoen: de Pegasus 41 is geen alternatief voor de Pegasus 42 (wat er veranderd is, zie je bij “Wat is nieuw”);</li>
+          <li>schoenen die niet meer verkocht worden;</li>
+          <li>schoenen waarvan we te weinig weten (minder dan 70% van de kenmerken).</li>
+        </ul>
+        <p>De waterdichte versie van dezelfde schoen (GORE-TEX) telt wel mee; dat staat er dan bij.</p>
+        <p>“Gebaseerd op 7 van 9 kenmerken” betekent: van een van de twee schoenen waren twee kenmerken nog niet bekend, en die tellen niet mee.</p>
+        <p>Het is een vaste rekenregel, geen AI. We stemmen de weging af op de vergelijkingen die reviewers zelf maken (“lijkt sterk op …”).</p>
+        <details>
+          <summary>De weging precies <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <table>
+            <caption>Gewichten per kenmerk (likeness-v0)</caption>
+            <thead><tr><th scope="col">Kenmerk</th><th scope="col" style="text-align:right">Gewicht</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Demping</th><td>15</td></tr>
+              <tr><th scope="row">Responsiviteit</th><td>15</td></tr>
+              <tr><th scope="row">Gewicht (heren EU 42)</th><td>15</td></tr>
+              <tr><th scope="row">Zachtheid</th><td>10</td></tr>
+              <tr><th scope="row">Drop</th><td>10</td></tr>
+              <tr><th scope="row">Stack (hiel)</th><td>10</td></tr>
+              <tr><th scope="row">Stabiliteit (score en steuntype)</th><td>10</td></tr>
+              <tr><th scope="row">Gebruik</th><td>10</td></tr>
+              <tr><th scope="row">Plaat</th><td>5</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Totaal</th><td>100</td></tr></tfoot>
+          </table>
+          <p class="small">Per kenmerk geeft het verschil tussen twee schoenen een gelijkenis van 0 tot 1 (bijvoorbeeld: 12&nbsp;mm verschil in drop is 0). De score is het gewogen gemiddelde over de kenmerken die bij beide schoenen bekend zijn. Versie: likeness-v0.</p>
+        </details>
+      </section>
+
+      <section id="availability" aria-labelledby="h-av">
+        <h2 id="h-av">Beschikbaarheid en prijs</h2>
+        <p>We controleren elke dag op de website van het merk of een schoen in jouw land op voorraad is (Nederland, België of Duitsland), voor heren en dames. “Op voorraad” betekent: minstens één maat of kleur was in de afgelopen 48 uur te koop op de website van het merk. Andere winkels controleren we niet.</p>
+        <p>De prijs die we tonen, is de adviesprijs van het merk in jouw land. Winkels kunnen goedkoper zijn.</p>
+        <p><strong>Vind de beste prijs met je AI-assistent.</strong> Deze knop opent een AI-assistent naar keuze, zoals ChatGPT, Claude of Perplexity, met een kant-en-klare vraag: welke schoen, heren of dames, je maat en je land. De vraag bevat geen persoonsgegevens. Wij sturen niets door, zien het antwoord niet en verdienen er niets aan. Een AI-assistent kan zich vergissen: controleer prijs en voorraad altijd bij de winkel zelf.</p>
+      </section>
+
+      <section id="money" aria-labelledby="h-money">
+        <h2 id="h-money">Geld en privacy</h2>
+        <ul>
+          <li>Geen affiliatelinks, geen advertenties, geen betaalde plaatsingen. Links naar merken, reviews en AI-assistenten zijn gewone links, zonder affiliatecode of trackingparameters. Een merk kan niet betalen voor een betere plek.</li>
+          <li>Je maat, je land, heren of dames en je eigen schoen onthouden we alleen in je eigen browser. Er is geen account, en deze keuzes gaan niet naar ons.</li>
+        </ul>
+      </section>
+
+      <section id="contact" aria-labelledby="h-contact">
+        <h2 id="h-contact">Iets klopt niet?</h2>
+        <p>Zie je een fout, mis je een schoen, of ben je reviewer en wil je niet (meer) meedoen? Laat het ons weten via <span class="placeholder">{contact}</span>. Fouten passen we zo snel mogelijk aan. Wil een reviewer niet meedoen, dan gebruiken we de reviews van die reviewer niet meer.</p>
+      </section>
+
+      <p class="cap updated">Deze pagina is bijgewerkt op 1 december 2026. De data is voor het laatst bijgewerkt op 1 december 2026 <span class="sr">(illustratief)</span>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- =============================== EN =============================== -->
+<div class="en" lang="en">
+  <div class="top">
+    <h1>How we work</h1>
+    <p class="lead">Comparun brings together the information about running shoes, so you can compare them fairly. Here you can read where our numbers come from and what we do with them ourselves. Comparun is a hobby project: no ads, no paid placements and no affiliate links.</p>
+    <div class="short">
+      <h2>In short</h2>
+      <ul>
+        <li>Specs such as stack, drop and weight come from the brand.</li>
+        <li>Scores come only from written reviews by reviewers who ran in the shoe themselves.</li>
+        <li>An AI model suggests the scores; a person approves them.</li>
+        <li>When something is an estimate, we call it an estimate (≈).</li>
+        <li>We don’t earn anything from the shoe you choose.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols">
+    <nav class="toc" aria-labelledby="toc-en">
+      <h2 id="toc-en">On this page</h2>
+      <ul>
+        <li><a href="#data-en">Where the data comes from</a></li>
+        <li><a href="#reviews-en">How reviewer scores are made</a></li>
+        <li><a href="#estimates-en">Estimates and measurements</a></li>
+        <li><a href="#likeness-en">How we choose similar shoes</a></li>
+        <li><a href="#availability-en">Availability and price</a></li>
+        <li><a href="#money-en">Money and privacy</a></li>
+        <li><a href="#contact-en">Something wrong?</a></li>
+      </ul>
+    </nav>
+
+    <div class="body">
+      <!-- In de mock hebben de EN-ankers een achtervoegsel -en omdat beide talen in één bestand staan. Op de site zijn de ankers in beide talen gelijk (#data, #reviews, …). -->
+      <section id="data-en" aria-labelledby="h-data-en">
+        <h2 id="h-data-en">Where the data comes from</h2>
+        <p><strong>Specs from the brand.</strong> Objective values, such as stack, drop, weight, foam and plate, come from the brand’s website. The brand is the reference. If a brand doesn’t publish a value, we use the measurement of a reviewer who measured the shoe themselves. It then says “measured by” with the reviewer’s name. As soon as the brand publishes the value, we replace the measurement.</p>
+        <p><strong>Written reviews only.</strong> Scores come from written reviews. We link videos with the shoe, but they don’t count towards the scores. A review site or running magazine is included if it:</p>
+        <ul>
+          <li>has at least 1,000 followers or subscribers on its largest channel;</li>
+          <li>mainly reviews running shoes, or, as a magazine, writes its own tests;</li>
+          <li>has published at least 20 written shoe reviews;</li>
+          <li>has been active in the last 12 months;</li>
+          <li>has run in the shoe itself.</li>
+        </ul>
+        <p>Our sources write in English, Dutch, Spanish and Polish, among others. Each shoe shows which reviewers count, with a link to their review.</p>
+        <p><strong>Permission and opt-outs.</strong> If a website excludes AI or text and data mining, for example in robots.txt or in its terms, we don’t use that website. We ask some of those websites for permission; if they say yes, they’re included. We never copy whole texts: only a score per feature and a quote of at most one sentence, with a link to the review.</p>
+        <p><strong>Updated daily.</strong> We visit the brands’ websites once a day, for specs and availability. New reviews are added once they have been processed and approved.</p>
+      </section>
+
+      <section id="reviews-en" aria-labelledby="h-rev-en">
+        <h2 id="h-rev-en">How reviewer scores are made</h2>
+        <p>Reviewers don’t give numbers for our features; they describe how a shoe runs. To compare shoes, we turn that description into a score from 1 to 10 per feature, such as cushioning or responsiveness.</p>
+        <ol>
+          <li>An AI model (Claude) reads the written review and suggests a score per feature. It uses a fixed description per feature: what a 2, a 5 and an 8 mean.</li>
+          <li>Every score comes with a quote from the review as evidence. No quote, no score.</li>
+          <li>A person checks every score and every quote, and approves or rejects them. Only then do they appear on the site.</li>
+        </ol>
+        <p><strong>Ranges.</strong> Reviewers don’t all experience a shoe the same way. That’s why we show a range, for example 6–8&nbsp;/10: from the lowest to the highest score of the sources. The brand also counts as a source (for example “maximum cushioning”); the brand and the reviewers weigh equally. If there is only one source, we say so. If sources clearly disagree, it says “Reviewers disagree” and you can see who gave which score.</p>
+        <p><strong>Quotes.</strong> Each reviewer has a short quote, in the language of the review. If that’s a different language from this page, a translation follows, starting with the word “Translation”. The translation was suggested by the AI model and checked by a person together with the score.</p>
+        <p><strong>Summary and pros and cons.</strong> We write the short summary and the pros and cons of each shoe ourselves, based on the approved reviews and the specs. These are also suggested by the AI model and approved by a person. We don’t copy the brand’s text.</p>
+      </section>
+
+      <section id="estimates-en" aria-labelledby="h-est-en">
+        <h2 id="h-est-en">Estimates and measurements</h2>
+        <p><strong>≈ means: calculated by us.</strong> Brands give the weight for one size. For other sizes we convert it based on foot length, about 4% per EU size. That’s an estimate, and it’s labelled as one.</p>
+        <p><strong>Calculated drop.</strong> If a brand gives the stack but not the drop, we calculate it: heel minus forefoot. That is also labelled as an estimate.</p>
+        <p><strong>Measured by.</strong> A value marked “measured by” doesn’t come from the brand, but from a reviewer who measured it themselves (see above).</p>
+        <p><strong>Comparing at one size.</strong> To compare shoes fairly, we always use men’s EU 42 for weight.</p>
+      </section>
+
+      <section id="likeness-en" aria-labelledby="h-like-en">
+        <h2 id="h-like-en">How we choose similar shoes</h2>
+        <p>For each shoe we show the three shoes that are most similar, with a percentage (“89% alike”) and a sentence explaining why.</p>
+        <p>We compare 9 features: cushioning, responsiveness, softness, stability, drop, weight, heel stack, best for (for example long runs or tempo) and plate. For each feature we look at how close two shoes are. Cushioning, responsiveness and weight count the most.</p>
+        <p>We don’t show as an alternative:</p>
+        <ul>
+          <li>other versions of the same shoe: the Pegasus 41 is not an alternative to the Pegasus 42 (see “What’s new” for what changed);</li>
+          <li>shoes that are no longer sold;</li>
+          <li>shoes we know too little about (less than 70% of the features).</li>
+        </ul>
+        <p>The waterproof version of the same shoe (GORE-TEX) does count; we say so when it appears.</p>
+        <p>“Based on 7 of 9 features” means: two features weren’t known yet for one of the two shoes, so they don’t count.</p>
+        <p>It’s a fixed formula, not AI. We tune the weights to match the comparisons reviewers make themselves (“very similar to …”).</p>
+        <details>
+          <summary>The exact weights <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <table>
+            <caption>Weights per feature (likeness-v0)</caption>
+            <thead><tr><th scope="col">Feature</th><th scope="col" style="text-align:right">Weight</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Cushioning</th><td>15</td></tr>
+              <tr><th scope="row">Responsiveness</th><td>15</td></tr>
+              <tr><th scope="row">Weight (men’s EU 42)</th><td>15</td></tr>
+              <tr><th scope="row">Softness</th><td>10</td></tr>
+              <tr><th scope="row">Drop</th><td>10</td></tr>
+              <tr><th scope="row">Heel stack</th><td>10</td></tr>
+              <tr><th scope="row">Stability (score and support type)</th><td>10</td></tr>
+              <tr><th scope="row">Best for</th><td>10</td></tr>
+              <tr><th scope="row">Plate</th><td>5</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td>100</td></tr></tfoot>
+          </table>
+          <p class="small">For each feature, the difference between two shoes gives a similarity from 0 to 1 (for example: a 12&nbsp;mm difference in drop is 0). The score is the weighted average over the features known for both shoes. Version: likeness-v0.</p>
+        </details>
+      </section>
+
+      <section id="availability-en" aria-labelledby="h-av-en">
+        <h2 id="h-av-en">Availability and price</h2>
+        <p>Every day we check on the brand’s website whether a shoe is in stock in your country (the Netherlands, Belgium or Germany), for men and women. “In stock” means: at least one size or colour was for sale on the brand’s website in the last 48 hours. We don’t check other shops.</p>
+        <p>The price we show is the brand’s recommended retail price in your country. Shops may be cheaper.</p>
+        <p><strong>Find the best price with your AI assistant.</strong> This button opens an AI assistant of your choice, such as ChatGPT, Claude or Perplexity, with a ready-made question: which shoe, men’s or women’s, your size and your country. The question contains no personal data. We don’t send anything, don’t see the answer and don’t earn anything from it. An AI assistant can make mistakes: always check price and stock at the shop itself.</p>
+      </section>
+
+      <section id="money-en" aria-labelledby="h-money-en">
+        <h2 id="h-money-en">Money and privacy</h2>
+        <ul>
+          <li>No affiliate links, no ads, no paid placements. Links to brands, reviews and AI assistants are plain links, without affiliate codes or tracking parameters. A brand can’t pay for a better position.</li>
+          <li>Your size, your country, men’s or women’s and your own shoe are only remembered in your own browser. There’s no account, and these choices aren’t sent to us.</li>
+        </ul>
+      </section>
+
+      <section id="contact-en" aria-labelledby="h-contact-en">
+        <h2 id="h-contact-en">Something wrong?</h2>
+        <p>Spotted a mistake, missing a shoe, or are you a reviewer who doesn’t want to be included (any more)? Let us know via <span class="placeholder">{contact}</span>. We fix mistakes as soon as we can. If a reviewer doesn’t want to be included, we stop using that reviewer’s reviews.</p>
+      </section>
+
+      <p class="cap updated">This page was updated on 1 December 2026. The data was last updated on 1 December 2026 <span class="sr">(illustrative)</span>.</p>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <span class="nl"><a href="#" lang="en">English</a> · Land: NL · Hoe we werken · Font: Schibsted Grotesk (OFL)</span>
+  <span class="en" lang="en"><a href="#" lang="nl">Nederlands</a> · Country: NL · How we work · Font: Schibsted Grotesk (OFL)</span>
+</footer>
+</body>
+</html>
