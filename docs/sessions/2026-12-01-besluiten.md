@@ -14,6 +14,7 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | V6 | Uitkomst pilot (PR #13) | Maar 2 reviewers bruikbaar. YouTube gaf direct HTTP 429. Doctors of Running, Road Trail Run, Runner's World en The Running Channel sluiten AI uit in robots.txt (opt-out, ADR-0003). **Risico** voor de reviewer-bereiken uit de brief | dit log; risico in STATUS |
 | V7 | Vervolg reviewer-data | De PO wil specifiek **Ben Parkes** en **Sagasu Running** proberen. Backend doet één beheerste poging per video (geen omzeiling) en zoekt eerst een geschreven versie. Daarna de inventaris van datapunten (V5). Toestemming van reviewers vragen (ADR-0003 optie 4) blijft open als agendapunt | dit log |
 | V8 | Uitkomst vervolg (PR #13) | Ben Parkes: weer HTTP 429, gestopt. Sagasu Running: geen poging. Geen van beiden heeft een geschreven versie of een opt-out. YouTube-transcripts zijn vanaf de machine van de PO **in de praktijk niet bruikbaar**. De inventaris van datapunten is klaar (`docs/pilots/2026-11-vomero-18-datapunten.md`), met een voorstel voor A3 | dit log; input voor A3/A4/A6 |
+| V9 | **Alleen geschreven reviews** | De PO heeft op 30 november besloten: **reviewer-scores komen alleen uit geschreven reviews.** Geen YouTube-transcripts meer. Video's blijven als bron gelinkt (kernwaarde: terugverwijzen). _Correctie: dit besluit is in de Remote Control-sessie genomen maar toen niet vastgelegd; vastgelegd op 1 december._ Gevolg: ADR-0003 wordt vervangen (ADR-0004) | dit log; ADR-0004 |
 
 
 ## Sessie, 1 december 2026
@@ -37,7 +38,7 @@ _Bijgehouden door de PM tijdens de sessie (zie het [sessieplan](2026-12-datamode
 | A3.5 | Samenvattingscijfers (O9) | Bovenaan de detailpagina: **demping, responsiviteit, drop, gewicht** (≈ in de maat van de gebruiker, volgt de heren/dames-toggle) + de labels **ondergrond** en **gebruik**. Alle overige kenmerken staan in de diepere details eronder ("stats for nerds", al in de brief) | dit log; datamodel-ADR; UX-spec detailpagina |
 
 ## Open agendapunten
-- **Nieuw: toegang tot reviewers.** Toestemming vragen aan reviewers (welke, wie stuurt het bericht)? Voorstel: bespreken bij A4.
+- **Toegang tot reviewers**: beslist in V9 (alleen geschreven reviews). Bij A4 nog open: startlijst, minimum aantal bronnen voor een bereik, labdata.
 
 - A2: **afgerond**.
 - A3: **afgerond**.
