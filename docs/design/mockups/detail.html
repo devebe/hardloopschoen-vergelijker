@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nike Vomero 18 · Mock detailpagina (illustratieve data)</title>
+<meta name="color-scheme" content="light dark">
+<!--
+  Statische mock voor de product owner. Alleen HTML + CSS, geen JavaScript.
+  - Open lokaal in een browser; versmal het venster tot ~375 px voor mobiel.
+  - Licht/donker volgt de systeeminstelling.
+  - Heren/dames en NL/BE/DE werken met radio's + CSS :has(); jargonuitleg met het popover-attribuut.
+  - Font: Inter als het lokaal geïnstalleerd is; anders het systeemfont. Op de site wordt Inter zelf gehost (ADR-0007).
+  - ALLE DATA IS ILLUSTRATIEF: geen goedgekeurde scores, prijzen of voorraad.
+-->
+<style>
+:root{
+  --bg:#FFFFFF;--bg2:#F6F6F6;--inv:#000000;
+  --c1:#000000;--c2:#545454;--c3:#6B6B6B;--cinv:#FFFFFF;
+  --line:#E2E2E2;--ctl:#8F8F8F;
+  --accent:#1E5BD6;--accent-subtle:#E8EFFC;
+  --pos:#0E7A3A;--warn:#8A5300;
+  --track:#E2E2E2;--photo:#F3F3F3;
+  --r-s:4px;--r-m:8px;--r-l:12px;
+  --font:Inter,"Inter Fallback",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.8,.4,1);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121212;--bg2:#1E1E1E;--inv:#FFFFFF;
+    --c1:#FFFFFF;--c2:#B3B3B3;--c3:#8F8F8F;--cinv:#000000;
+    --line:#2E2E2E;--ctl:#757575;
+    --accent:#6EA1FF;--accent-subtle:#16243F;
+    --pos:#4CC27A;--warn:#F0B429;
+    --track:#2E2E2E;--photo:#E6E6E6;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--c1);font:400 16px/24px var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--bg);padding:8px;z-index:9}
+.mockflag{background:var(--bg2);color:var(--c2);font-size:12px;line-height:16px;padding:4px 16px;text-align:center}
+
+/* header + sectienav */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.hbar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;max-width:1136px;margin:0 auto}
+.wordmark{font-weight:600;color:var(--c1);text-decoration:none}
+.hact{display:flex;gap:4px}
+.iconbtn{min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--c1);text-decoration:none;font:500 14px/20px var(--font);background:none;border:0;border-radius:var(--r-m)}
+.secnav{display:flex;gap:4px;overflow-x:auto;padding:0 12px;height:44px;align-items:stretch;max-width:1136px;margin:0 auto;scrollbar-width:none}
+.secnav a{display:flex;align-items:center;padding:0 8px;color:var(--c2);text-decoration:none;font:500 14px/20px var(--font);white-space:nowrap}
+
+main{max-width:1136px;margin:0 auto;padding:0 16px 48px}
+section{margin-top:40px}
+h1{font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.01em;margin:0}
+h2{font-size:20px;line-height:28px;font-weight:600;margin:0 0 12px}
+h3{font-size:16px;line-height:24px;font-weight:600;margin:24px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.brand{font:500 14px/20px var(--font);color:var(--c2);margin-top:16px}
+.cap{font-size:12px;line-height:16px;color:var(--c3)}
+.small{font-size:14px;line-height:20px}
+.c2{color:var(--c2)}
+
+/* segmented control */
+.seg{border:0;padding:0;margin:12px 0 0;display:inline-flex;border:1px solid var(--ctl);border-radius:var(--r-m);overflow:hidden}
+.seg legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.seg input{position:absolute;opacity:0}
+.seg label{min-width:72px;height:42px;display:flex;align-items:center;justify-content:center;padding:0 16px;font:500 14px/20px var(--font);cursor:pointer;transition:background .2s var(--ease)}
+.seg label+input+label,.seg input+label~label{border-left:1px solid var(--ctl)}
+.seg input:checked+label{background:var(--inv);color:var(--cinv)}
+.seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:-4px}
+
+/* gender + land: zonder JS via :has() */
+body:has(#g-d:checked) .g-h{display:none}
+body:not(:has(#g-d:checked)) .g-d{display:none}
+body:has(#c-be:checked) :is(.c-nl,.c-de){display:none}
+body:has(#c-de:checked) :is(.c-nl,.c-be){display:none}
+body:not(:has(#c-be:checked,#c-de:checked)) :is(.c-be,.c-de){display:none}
+
+.photo{margin-top:16px;background:var(--photo);border-radius:var(--r-l);aspect-ratio:4/3;max-height:220px;width:100%;display:flex;align-items:center;justify-content:center;color:#545454;font-size:14px}
+.availline{margin-top:12px;font:500 14px/20px var(--font)}
+.availline a{color:var(--c1);text-decoration:none;display:inline-flex;min-height:44px;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--pos);display:inline-block}
+
+/* kerncijfers */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.tile{background:var(--bg2);border-radius:var(--r-m);padding:12px;display:flex;flex-direction:column;gap:4px}
+.tlabel{display:flex;justify-content:space-between;align-items:flex-start;font:500 14px/20px var(--font);gap:4px}
+.explain{width:44px;height:44px;margin:-12px -12px -12px 0;flex:none;border:0;background:none;color:var(--c3);font:600 14px/1 var(--font);cursor:pointer;border-radius:var(--r-m)}
+.explain span{display:inline-flex;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;align-items:center;justify-content:center;font-size:11px}
+.big{font-size:32px;line-height:36px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.unit{font-size:14px;font-weight:400;color:var(--c2);letter-spacing:0}
+.bar{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;height:4px;margin:4px 0 2px}
+.bar i{background:var(--track);border-radius:999px}
+.bar i.on{background:var(--accent)}
+.sizebtn{background:none;border:0;padding:0;min-height:44px;margin:-12px 0;font:inherit;color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;text-align:left}
+.labels{margin-top:16px;display:grid;grid-template-columns:88px 1fr;gap:8px 8px;align-items:start;font-size:14px;line-height:20px}
+.labels dt{color:var(--c2);padding-top:4px}
+.labels dd{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.tag{border:1px solid var(--ctl);border-radius:var(--r-s);padding:3px 8px;font-weight:500}
+
+/* pros/cons */
+.pc ul{list-style:none;margin:0;padding:0}
+.pc li{display:grid;grid-template-columns:20px 1fr;padding:6px 0}
+.pc li b{font-weight:600}
+.pc .src{grid-column:2}
+
+/* winkels */
+.shops{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}
+.shops li{border-bottom:1px solid var(--line)}
+.shops a,.shops .row{display:grid;grid-template-columns:1fr auto 24px;align-items:center;gap:8px;min-height:48px;color:var(--c1);text-decoration:none;font-size:14px}
+.in{color:var(--pos);font-weight:500}.out{color:var(--c3)}
+.ext{color:var(--accent)}
+
+/* citaten */
+.quotes{display:grid;gap:0}
+figure{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+figcaption{font:500 14px/20px var(--font)}
+blockquote{margin:8px 0}
+.trans{font-size:14px;line-height:20px;color:var(--c2);margin:0 0 8px}
+.links{display:flex;gap:16px;font-size:14px}
+.links a{min-height:44px;display:inline-flex;align-items:center}
+
+/* alternatieven */
+.alt{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--c1);text-decoration:none}
+.thumb{width:56px;height:56px;background:var(--photo);border-radius:var(--r-m)}
+.alt .score{font-weight:500;font-variant-numeric:tabular-nums}
+.btn2{display:flex;align-items:center;justify-content:center;height:48px;margin-top:16px;background:var(--bg2);color:var(--c1);border-radius:var(--r-m);font:500 16px/24px var(--font);text-decoration:none}
+
+/* tabellen */
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+th,td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{color:var(--c2);font-weight:500}
+td.n{font-variant-numeric:tabular-nums}
+tbody th{font-weight:500}
+
+/* bereiken in de diepte */
+.rv{display:grid;grid-template-columns:1fr auto;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rv .v{font-weight:500;font-variant-numeric:tabular-nums}
+.rv .bar{grid-column:1/-1;max-width:200px}
+details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:12px;color:var(--c3);grid-column:1/-1}
+.bd{display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-size:14px;padding-bottom:8px}
+
+/* popover (jargon) */
+[popover]{border:0;border-radius:var(--r-l);padding:16px 16px 8px;max-width:min(92vw,360px);background:var(--bg);color:var(--c1);box-shadow:0 4px 16px rgba(0,0,0,.16)}
+@media (prefers-color-scheme:dark){[popover]{box-shadow:0 0 0 1px #2E2E2E;background:var(--bg2)}}
+[popover]::backdrop{background:rgba(0,0,0,.32)}
+[popover] h4{margin:0 0 4px;font-size:16px}
+[popover] .close{float:right;margin:-12px -12px 0 0}
+
+.notice{margin-top:12px;background:var(--bg2);border-left:4px solid var(--c1);border-radius:var(--r-m);padding:12px 16px;font-size:14px;line-height:20px}
+
+footer{border-top:1px solid var(--line);padding:24px 16px;color:var(--c2);font-size:14px;max-width:1136px;margin:0 auto}
+
+/* tablet */
+@media (min-width:600px){
+  main{padding:0 24px 64px}
+  .tiles{grid-template-columns:repeat(4,1fr)}
+  .pc{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+}
+/* desktop */
+@media (min-width:1136px){
+  h1{font-size:36px;line-height:44px}
+  h2{font-size:24px;line-height:32px}
+  .secnav{display:none}
+  html{scroll-padding-top:72px}
+  .hero{display:grid;grid-template-columns:5fr 7fr;gap:24px;align-items:start;margin-top:24px}
+  .photo{max-height:none;margin-top:0}
+  .layout{display:grid;grid-template-columns:8fr 4fr;gap:24px;align-items:start}
+  .aside{position:sticky;top:80px}
+  .aside section{margin-top:40px}
+  .quotes{grid-template-columns:1fr 1fr;column-gap:24px}
+  .alts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .alt{grid-template-columns:1fr;border:0}
+  .thumb{width:100%;height:auto;aspect-ratio:4/3}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<div class="mockflag">Mock · illustratieve data, geen echte scores, prijzen of voorraad</div>
+
+<header>
+  <div class="hbar">
+    <a class="wordmark" href="#">Schoenvergelijker</a>
+    <div class="hact">
+      <a class="iconbtn" href="#" aria-label="Zoeken">🔍︎</a>
+      <a class="iconbtn" href="#" aria-label="Taal: Nederlands. Wissel naar Engels" lang="en">EN</a>
+    </div>
+  </div>
+  <nav class="secnav" aria-label="Secties">
+    <a href="#overzicht">Overzicht</a><a href="#winkels">Winkels</a><a href="#reviews">Reviews</a><a href="#alternatieven">Alternatieven</a><a href="#specs">Specs</a>
+  </nav>
+</header>
+
+<main id="inhoud">
+  <div class="hero" id="overzicht">
+    <div>
+      <div class="photo g-h" role="img" aria-label="Nike Vomero 18, heren">productfoto heren</div>
+      <div class="photo g-d" role="img" aria-label="Nike Vomero 18, dames">productfoto dames</div>
+    </div>
+    <div>
+      <div class="brand">Nike</div>
+      <h1>Vomero 18</h1>
+
+      <fieldset class="seg">
+        <legend>Model</legend>
+        <input type="radio" name="g" id="g-h" checked><label for="g-h">Heren</label>
+        <input type="radio" name="g" id="g-d"><label for="g-d">Dames</label>
+      </fieldset>
+
+      <div class="availline"><a href="#winkels"><span class="dot" aria-hidden="true"></span><span>Op voorraad in NL bij 4 winkels ↓</span></a>
+        <div class="small c2">Adviesprijs <span class="num">€&nbsp;160</span></div></div>
+
+      <div class="tiles">
+        <div class="tile">
+          <div class="tlabel">Demping <button class="explain" popovertarget="x-cush" aria-label="Uitleg: Demping"><span>?</span></button></div>
+          <div class="big" aria-hidden="true">8–10<span class="unit">&nbsp;/10</span></div>
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          <div class="cap" aria-hidden="true">3 bronnen</div>
+          <span class="sr">8 tot 10 van 10, gebaseerd op 3 bronnen</span>
+        </div>
+        <div class="tile">
+          <div class="tlabel">Responsiviteit (energie&shy;teruggave) <button class="explain" popovertarget="x-resp" aria-label="Uitleg: Responsiviteit"><span>?</span></button></div>
+          <div class="big" aria-hidden="true">5–7<span class="unit">&nbsp;/10</span></div>
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+          <div class="cap" aria-hidden="true">gebaseerd op 1 bron</div>
+          <span class="sr">5 tot 7 van 10, gebaseerd op 1 bron</span>
+        </div>
+        <div class="tile">
+          <div class="tlabel">Drop <button class="explain" popovertarget="x-drop" aria-label="Uitleg: Drop"><span>?</span></button></div>
+          <div class="big">10<span class="unit">&nbsp;mm</span></div>
+          <div class="cap">Bron: Nike</div>
+        </div>
+        <div class="tile">
+          <div class="tlabel">Gewicht <button class="explain" popovertarget="x-weight" aria-label="Uitleg: Gewicht per maat"><span>?</span></button></div>
+          <div class="big g-h"><span aria-hidden="true">≈&nbsp;</span><span class="sr">ongeveer </span>295<span class="unit">&nbsp;g</span></div>
+          <div class="big g-d">263<span class="unit">&nbsp;g</span></div>
+          <div class="cap"><button class="sizebtn" popovertarget="x-size"><span class="g-h">schatting voor EU 42</span><span class="g-d">opgave Nike, EU 39</span> ▾</button></div>
+        </div>
+      </div>
+
+      <dl class="labels">
+        <dt>Ondergrond</dt><dd><span class="tag">Weg</span></dd>
+        <dt>Gebruik</dt><dd><span class="tag">Rustig/dagelijks</span><span class="tag">Lange duurloop</span><span class="tag">Herstel</span></dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <section aria-labelledby="h-sum">
+        <h2 id="h-sum">Samenvatting</h2>
+        <p>Een zwaar gedempte trainer voor rustige en lange kilometers. Reviewers noemen de demping ruim en de foam stevig-zacht met een beetje terugveer. Hoger en zwaarder dan de Vomero 17. Minder geschikt voor tempowerk.</p>
+        <p class="cap">Door ons geschreven, op basis van 3 reviews en de specs van Nike.</p>
+      </section>
+
+      <section class="pc" aria-label="Pluspunten en minpunten">
+        <div>
+          <h2>Pluspunten</h2>
+          <ul>
+            <li><b aria-hidden="true">+</b><span>Veel demping voor lange duurlopen</span><span class="src cap"><a href="#">Believe in the Run</a>, <a href="#">WearTesters</a></span></li>
+            <li><b aria-hidden="true">+</b><span>Soepele afwikkeling</span><span class="src cap"><a href="#">Correr una Maratón</a></span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Minpunten</h2>
+          <ul>
+            <li><b aria-hidden="true">−</b><span>Zwaarder dan de vorige versie</span><span class="src cap"><a href="#">Believe in the Run</a></span></li>
+            <li><b aria-hidden="true">−</b><span>Dikke tong kan warm aanvoelen</span><span class="src cap"><a href="#">WearTesters</a></span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="reviews" aria-labelledby="h-rev">
+        <h2 id="h-rev">Wat reviewers zeggen</h2>
+        <p class="small c2">Scores komen alleen uit geschreven reviews van reviewers die de schoen zelf liepen.</p>
+        <div class="quotes">
+          <figure>
+            <figcaption>WearTesters</figcaption>
+            <blockquote lang="en" cite="#">“Voorbeeldcitaat in het Engels, maximaal één zin.”</blockquote>
+            <div class="links"><a href="#">Lees review <span aria-hidden="true">↗</span><span class="sr">(opent externe site)</span></a></div>
+          </figure>
+          <figure>
+            <figcaption>Correr una Maratón · <span class="c2">Spaans</span></figcaption>
+            <blockquote lang="es" cite="#">“Cita de ejemplo en español, como máximo una frase.”</blockquote>
+            <p class="trans">Vertaling: “Voorbeeldcitaat in het Spaans, maximaal één zin.”</p>
+            <div class="links"><a href="#">Lees review <span aria-hidden="true">↗</span></a><a href="#">Bekijk video <span aria-hidden="true">↗</span></a></div>
+          </figure>
+          <figure>
+            <figcaption>Bieganie.pl · <span class="c2">Pools</span></figcaption>
+            <blockquote lang="pl" cite="#">“Przykładowy cytat: amortyzacja jest świetna, ale but jest dość ciężki.”</blockquote>
+            <p class="trans">Vertaling: “Voorbeeldcitaat: de demping is uitstekend, maar de schoen is vrij zwaar.”</p>
+            <div class="links"><a href="#">Lees review <span aria-hidden="true">↗</span></a></div>
+          </figure>
+        </div>
+        <p class="small" style="margin-top:12px">Ook op video: <a href="#">Ben Parkes ↗</a> <span class="c2">(telt niet mee in de scores)</span></p>
+      </section>
+
+      <section id="alternatieven" aria-labelledby="h-alt">
+        <h2 id="h-alt">Lijkt op</h2>
+        <div class="alts">
+          <a class="alt" href="#"><div class="thumb" aria-hidden="true"></div><div><div class="small c2">Saucony</div><div><b>Triumph 23</b></div><div class="score">89% gelijk</div><div class="small c2">Vergelijkbare responsiviteit en zelfde drop, maar iets lichter en niet voor herstel.</div><div class="cap">Gebaseerd op 8 van 9 kenmerken</div></div></a>
+          <a class="alt" href="#"><div class="thumb" aria-hidden="true"></div><div><div class="small c2">Puma</div><div><b>MagMax Nitro</b></div><div class="score">84% gelijk</div><div class="small c2">Zelfde gebruik en vergelijkbare demping, maar duidelijk lagere drop.</div><div class="cap">Gebaseerd op 9 van 9 kenmerken</div></div></a>
+          <a class="alt" href="#"><div class="thumb" aria-hidden="true"></div><div><div class="small c2">Nike</div><div><b>Vomero 18 GORE-TEX</b></div><div class="score">82% gelijk</div><div class="small c2">Zelfde schoen met waterdichte upper, iets zwaarder.</div><div class="cap">Gebaseerd op 7 van 9 kenmerken</div></div></a>
+        </div>
+        <a class="btn2" href="#">Vergelijk in tabel</a>
+        <p class="small" style="margin-top:8px"><a href="#">Voeg mijn schoen toe</a></p>
+        <p class="cap">Alleen schoenen die nu verkrijgbaar zijn. Andere versies van dezelfde schoen tellen niet mee.</p>
+      </section>
+
+      <section aria-labelledby="h-new">
+        <h2 id="h-new">Wat is nieuw t.o.v. <a href="#">Vomero 17</a></h2>
+        <table>
+          <thead><tr><th scope="col"><span class="sr">Kenmerk</span></th><th scope="col">Vomero 17</th><th scope="col">Vomero 18</th><th scope="col">Verschil</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Stack hiel</th><td class="n">40 mm</td><td class="n">46 mm<div class="cap">gemeten door BITR</div></td><td class="n">+6 mm</td></tr>
+            <tr><th scope="row">Drop</th><td class="n">10 mm</td><td class="n">10 mm</td><td>gelijk</td></tr>
+            <tr><th scope="row">Gewicht (EU 42)</th><td class="n">≈ 250 g</td><td class="n">≈ 295 g</td><td class="n">+45 g</td></tr>
+            <tr><th scope="row">Plaat</th><td>geen</td><td>geen</td><td>gelijk</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="specs" aria-labelledby="h-all">
+        <h2 id="h-all">Alle kenmerken</h2>
+        <h3>Gevoel</h3>
+        <div class="rv">
+          <span>Demping</span><span class="v">8–10 /10</span>
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          <details><summary>3 bronnen ▾</summary>
+            <div class="bd"><a href="#">Believe in the Run</a><span class="num">9–10</span><a href="#">WearTesters</a><span class="num">8–9</span><span>Nike (fabrikant)</span><span class="num">9</span></div>
+            <p class="cap">Fabrikant en reviewers wegen even zwaar.</p>
+          </details>
+        </div>
+        <div class="rv"><span>Zachtheid</span><span class="v">6–8 /10</span><div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><span class="cap" style="grid-column:1/-1">2 bronnen</span></div>
+        <div class="rv"><span>Zoolduurzaamheid</span><span class="v">–</span><span class="cap" style="grid-column:1/-1">Nog geen oordeel: alleen na echte kilometers.</span></div>
+
+        <h3>Specs</h3>
+        <table>
+          <tbody>
+            <tr><th scope="row">Stack hiel</th><td class="n">46 mm<div class="cap">gemeten door <a href="#">Believe in the Run</a></div></td></tr>
+            <tr><th scope="row">Stack voorvoet</th><td class="n">36 mm<div class="cap">gemeten door <a href="#">Believe in the Run</a></div></td></tr>
+            <tr><th scope="row">Foam</th><td>ZoomX · PEBA<br>ReactX · EVA<div class="cap">Bron: Nike</div></td></tr>
+            <tr><th scope="row">Gewicht</th><td class="n g-h">325 g<div class="cap">opgave Nike, EU 44</div></td><td class="n g-d">263 g<div class="cap">opgave Nike, EU 39</div></td></tr>
+            <tr><th scope="row">Plaat</th><td>Geen</td></tr>
+            <tr><th scope="row">Steuntype</th><td>Neutraal</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Pasvorm</h3>
+        <table><tbody>
+          <tr><th scope="row">Maatadvies</th><td>Valt normaal<div class="cap">3 reviewers</div></td></tr>
+          <tr><th scope="row">Breedtes</th><td>Normaal, Breed (Wide)</td></tr>
+          <tr><th scope="row">Maatbereik</th><td class="n g-h">EU 38,5–49,5</td><td class="n g-d">EU 35,5–44,5</td></tr>
+        </tbody></table>
+      </section>
+    </div>
+
+    <aside class="aside">
+      <section id="winkels" aria-labelledby="h-shop">
+        <h2 id="h-shop">Waar te koop</h2>
+        <fieldset class="seg" style="margin-top:0">
+          <legend>Land</legend>
+          <input type="radio" name="c" id="c-nl" checked><label for="c-nl">NL</label>
+          <input type="radio" name="c" id="c-be"><label for="c-be">BE</label>
+          <input type="radio" name="c" id="c-de"><label for="c-de">DE</label>
+        </fieldset>
+
+        <div class="c-nl">
+          <p class="small" style="margin-top:12px">4 van 5 op voorraad · Adviesprijs <span class="num">€&nbsp;160</span></p>
+          <ul class="shops">
+            <li><a href="#"><span>Nike <span class="c2">(merkwebsite)</span></span><span class="in">Op voorraad</span><span class="ext" aria-hidden="true">↗</span></a></li>
+            <li><a href="#"><span>Zalando</span><span class="in">Op voorraad</span><span class="ext" aria-hidden="true">↗</span></a></li>
+            <li><a href="#"><span>Runnersworld</span><span class="in">Op voorraad</span><span class="ext" aria-hidden="true">↗</span></a></li>
+            <li><a href="#"><span>Intersport</span><span class="in">Op voorraad</span><span class="ext" aria-hidden="true">↗</span></a></li>
+            <li><div class="row"><span>Sport 2000</span><span class="out">Niet op voorraad</span><span></span></div></li>
+          </ul>
+        </div>
+        <div class="c-be">
+          <div class="notice" style="border-left-color:var(--warn)"><b>Nu niet op voorraad in BE.</b> Geen van de winkels die we controleren heeft hem nu.</div>
+          <ul class="shops" style="margin-top:12px">
+            <li><a href="#"><span>Bekijk bij Nike <span class="c2">(merkwebsite)</span></span><span class="out">Niet op voorraad</span><span class="ext" aria-hidden="true">↗</span></a></li>
+            <li><div class="row"><span>Zalando</span><span class="out">Niet op voorraad</span><span></span></div></li>
+          </ul>
+          <p class="small"><label for="c-nl" style="color:var(--accent);text-decoration:underline;cursor:pointer;display:inline-flex;min-height:44px;align-items:center">Wel op voorraad in NL</label></p>
+        </div>
+        <div class="c-de">
+          <div class="notice" style="border-left-color:var(--warn)"><b>Beschikbaarheid nu onbekend</b> (laatste controle: 3 dagen geleden).</div>
+          <ul class="shops" style="margin-top:12px">
+            <li><a href="#"><span>Nike <span class="c2">(merkwebsite)</span></span><span></span><span class="ext" aria-hidden="true">↗</span></a></li>
+            <li><a href="#"><span>Zalando</span><span></span><span class="ext" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <p class="cap" style="margin-top:8px">Gecontroleerd vandaag 06:12 · <span class="g-h">Heren</span><span class="g-d">Dames</span></p>
+      </section>
+    </aside>
+  </div>
+
+  <section aria-label="Over deze gegevens">
+    <p class="cap">Specs: Nike (bijgewerkt 1 dec. 2026). Reviews: 3 geschreven reviews. Beschikbaarheid: dagelijks gecontroleerd.</p>
+  </section>
+</main>
+
+<footer>English · Land: NL · Hoe we werken</footer>
+
+<!-- jargon-popovers (tekst uit docs/design/jargon.md) -->
+<div popover id="x-cush" role="dialog" aria-labelledby="xh1"><button class="iconbtn close" popovertarget="x-cush" popovertargetaction="hide" aria-label="Sluiten">✕</button><h4 id="xh1">Demping</h4><p><b>Hoeveel bescherming de zool geeft tegen de klap van elke stap.</b></p><p class="small">Meer demping houdt je benen frisser op lange afstanden. Het is niet hetzelfde als zachtheid: een stevige schoen kan toch veel demping hebben.</p><p class="small c2">2 minimaal · 5 gemiddeld · 8 veel</p></div>
+<div popover id="x-resp" role="dialog" aria-labelledby="xh2"><button class="iconbtn close" popovertarget="x-resp" popovertargetaction="hide" aria-label="Sluiten">✕</button><h4 id="xh2">Responsiviteit (energieteruggave)</h4><p><b>Hoeveel terugveer de schoen geeft, en of hij uitnodigt om te versnellen.</b></p><p class="small">Gebaseerd op hoe reviewers het lopen beschrijven, niet op labmetingen. Claims van het merk tellen niet mee.</p></div>
+<div popover id="x-drop" role="dialog" aria-labelledby="xh3"><button class="iconbtn close" popovertarget="x-drop" popovertargetaction="hide" aria-label="Sluiten">✕</button><h4 id="xh3">Drop</h4><p><b>Hoogteverschil tussen hiel en voorvoet.</b></p><p class="small">Een hogere drop (8–12 mm) is gangbaar en ontlast de kuiten; een lagere drop (0–6 mm) vraagt meer van kuiten en achillespees. Wissel geleidelijk.</p></div>
+<div popover id="x-weight" role="dialog" aria-labelledby="xh4"><button class="iconbtn close" popovertarget="x-weight" popovertargetaction="hide" aria-label="Sluiten">✕</button><h4 id="xh4">Gewicht per maat</h4><p><b>Gewicht van één schoen, geschat voor jouw maat.</b></p><p class="small">Merken geven het gewicht voor één maat. Andere maten schatten we op basis van de voetlengte (ongeveer 4% per EU-maat).</p></div>
+<div popover id="x-size" role="dialog" aria-labelledby="xh5"><button class="iconbtn close" popovertarget="x-size" popovertargetaction="hide" aria-label="Sluiten">✕</button><h4 id="xh5">Jouw maat</h4><p class="small c2">In de site: EU/US/UK kiezen en een raster van maten (44 × 44 px). Wordt onthouden in de browser.</p></div>
+</body>
+</html>
