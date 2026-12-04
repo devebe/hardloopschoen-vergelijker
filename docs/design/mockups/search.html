@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoeken · Mock Comparun (illustratieve data)</title>
+<meta name="color-scheme" content="light dark">
+<!--
+  Statische mock voor de product owner (issue #30; bijgewerkt na D29-D32).
+  - Open lokaal in een browser; versmal het venster tot ~375 px voor mobiel.
+  - De gestippelde balk bovenaan is GEEN onderdeel van de site: Thema (Systeem/Licht/Donker, zonder JS via
+    radio + :has()) en de states uit docs/design/screens/search.md (start, typen, resultaten, tikfout,
+    geen resultaat, beperkt, fout, laden, zonder JS). Werkt met radio's + CSS :has().
+  - Header met menu (D31), footer (D32), Base Web-iconen (D29). Het enige script simuleert de header die
+    verbergt bij omlaag scrollen.
+  - De suggestielijst is statisch "open" getekend. Op de site is het een ARIA-combobox met JavaScript
+    (aria-expanded, aria-activedescendant, live-regio); de attributen staan er al op zoals ze dan zouden zijn.
+  - Font: Schibsted Grotesk. ALLEEN IN DEZE MOCK geladen van jsDelivr (GitHub-repo van Schibsted, daarna Fontsource).
+    Op de site wordt het font zelf gehost, zonder CDN (ADR-0007).
+  - ALLE DATA IS ILLUSTRATIEF: schoenen, aantallen, scores en voorraad zijn verzonnen.
+-->
+<style>
+@font-face{
+  font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;
+  src:url("https://cdn.jsdelivr.net/gh/schibsted/schibsted-grotesk@main/fonts/variable/SchibstedGrotesk%5Bwght%5D.woff2") format("woff2"),
+      url("https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5.3.0/files/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+}
+:root{
+  --bg:#FFFFFF;--bg2:#F6F6F6;--inv:#000000;
+  --c1:#000000;--c2:#545454;--c3:#6B6B6B;--cinv:#FFFFFF;
+  --line:#E2E2E2;--ctl:#8F8F8F;
+  --accent:#255DCF;--accent-subtle:#E8EFFC;
+  --pos:#0E7A3A;--warn:#8A5300;
+  --photo:#F3F3F3;
+  --r-s:4px;--r-m:8px;--r-l:12px;
+  --font:"Schibsted Grotesk","Schibsted Grotesk Fallback",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.8,.4,1);
+  --overlay:0 4px 16px rgba(0,0,0,.16);
+  --layer:#FFFFFF;
+  --nav-h:56px;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not(:has(#th-light:checked)){
+    color-scheme:dark;
+    --bg:#121212;--bg2:#1E1E1E;--inv:#FFFFFF;
+    --c1:#FFFFFF;--c2:#B3B3B3;--c3:#8F8F8F;--cinv:#000000;
+    --line:#2E2E2E;--ctl:#757575;
+    --accent:#84A7E9;--accent-subtle:#16243F;
+    --pos:#4CC27A;--warn:#F0B429;
+    --photo:#E6E6E6;
+    --overlay:0 0 0 1px #2E2E2E;--layer:#1E1E1E;
+  }
+}
+/* alleen mock: thema forceren */
+:root:has(#th-dark:checked){
+  color-scheme:dark;
+  --bg:#121212;--bg2:#1E1E1E;--inv:#FFFFFF;
+  --c1:#FFFFFF;--c2:#B3B3B3;--c3:#8F8F8F;--cinv:#000000;
+  --line:#2E2E2E;--ctl:#757575;
+  --accent:#84A7E9;--accent-subtle:#16243F;
+  --pos:#4CC27A;--warn:#F0B429;
+  --photo:#E6E6E6;
+  --overlay:0 0 0 1px #2E2E2E;--layer:#1E1E1E;
+}
+:root:has(#th-light:checked){color-scheme:light}
+@media (prefers-contrast:more){:root{--line:var(--ctl)}}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--nav-h) + 8px)}
+html[data-nav=hidden]{--nav-h:0px}
+body{margin:0;background:var(--bg);color:var(--c1);font:400 16px/24px var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--bg);padding:8px;z-index:9}
+.ico{width:16px;height:16px;flex:none;vertical-align:middle;fill:currentColor}
+.ico20{width:20px;height:20px;flex:none;fill:currentColor}
+.ico24{width:24px;height:24px;flex:none;fill:currentColor}
+
+/* ---------- mockschakelaar (geen onderdeel van de site) ---------- */
+.mockbar{background:var(--bg2);color:var(--c2);font-size:12px;line-height:16px;padding:4px 8px;border-bottom:1px dashed var(--ctl)}
+.mockbar p{margin:0 8px 4px}
+.mockbar fieldset{border:0;margin:0;padding:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.mockbar legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mockbar input{position:absolute;opacity:0}
+.mockbar label{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 10px;border:1px dashed var(--ctl);border-radius:var(--r-s);cursor:pointer;font:500 12px/16px var(--font);color:var(--c1)}
+.mockbar input:checked+label{background:var(--inv);color:var(--cinv);border-style:solid}
+.mockbar input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+
+.st{display:none}
+body:has(#st-start:checked) .s-start,
+body:has(#st-typing:checked) .s-typing,
+body:has(#st-results:checked) .s-results,
+body:has(#st-typo:checked) .s-typo,
+body:has(#st-empty:checked) .s-empty,
+body:has(#st-limited:checked) .s-limited,
+body:has(#st-error:checked) .s-error,
+body:has(#st-loading:checked) .s-loading,
+body:has(#st-nojs:checked) .s-nojs{display:block}
+/* op de startpagina geen zoekknop en geen zoekveld in de header */
+body:has(#st-start:checked,#st-typing:checked) .hsearch{display:none!important}
+
+/* ---------- header (Base Web App Nav Bar) ---------- */
+.nav{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);transition:transform .2s var(--ease)}
+html[data-nav=hidden] .nav{transform:translateY(-100%)}
+.navbar{height:56px;display:flex;align-items:center;gap:4px;padding:0 4px 0 16px;max-width:1136px;margin:0 auto}
+.wordmark{font:600 18px/24px var(--font);letter-spacing:-.01em;color:var(--c1);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;margin-right:auto}
+.iconbtn{min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--c1);text-decoration:none;font:500 14px/20px var(--font);background:none;border:0;border-radius:var(--r-m);cursor:pointer;padding:0}
+.navlinks,.nav .hfield,.langseg{display:none}
+.navlinks a{display:flex;align-items:center;height:56px;padding:0 12px;color:var(--c2);text-decoration:none;font:500 14px/20px var(--font)}
+.seg{display:inline-flex;border:1px solid var(--ctl);border-radius:var(--r-m);overflow:hidden;background:var(--bg)}
+.seg a,.seg span{min-width:48px;height:42px;display:flex;align-items:center;justify-content:center;padding:0 12px;font:500 14px/20px var(--font);color:var(--c1);text-decoration:none}
+.seg>*+*{border-left:1px solid var(--ctl)}
+.seg [aria-current]{background:var(--inv);color:var(--cinv)}
+/* menu (Base Web Drawer) */
+[popover]{border:0;padding:0;margin:0;color:var(--c1);background:var(--layer);box-shadow:var(--overlay)}
+[popover]::backdrop{background:rgba(0,0,0,.32)}
+.side{position:fixed;inset:0 0 0 auto;width:min(320px,85vw);height:100dvh;max-height:none;overflow:auto;padding:4px 16px 24px}
+.side:popover-open{display:flex;flex-direction:column}
+.lhead{display:flex;align-items:center;justify-content:space-between;min-height:56px}
+.lhead h2{margin:0}
+.lhead .iconbtn{margin-right:-12px}
+.mlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.mlist li{border-bottom:1px solid var(--line)}
+.mlist a{display:flex;justify-content:space-between;align-items:center;min-height:56px;color:var(--c1);text-decoration:none;font:500 16px/24px var(--font)}
+.menuprefs{margin-top:auto;padding-top:32px}
+.menuprefs .lbl{font:500 14px/20px var(--font);color:var(--c2);margin:16px 0 8px}
+/* footer */
+.foot{border-top:1px solid var(--line);margin-top:48px}
+.fwrap{max-width:1136px;margin:0 auto;padding:24px 16px 32px;font-size:14px;line-height:20px;color:var(--c2)}
+.fwrap .wm{font:600 16px/24px var(--font);color:var(--c1);margin:0 0 8px}
+.flinks{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;column-gap:16px}
+.flinks a{color:var(--c1);min-height:44px;display:inline-flex;align-items:center}
+.fprefs{display:flex;flex-wrap:wrap;gap:12px 24px;margin:16px 0}
+.fprefs .lbl{display:block;font:500 12px/16px var(--font);margin-bottom:4px}
+.fwrap p{margin:0 0 8px}
+.fwrap .cap a{color:var(--c3)}
+.ph{background:var(--bg2);border:1px dashed var(--ctl);border-radius:var(--r-s);padding:0 6px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+
+main{max-width:1136px;margin:0 auto;padding:0 16px 48px}
+h1{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.01em;margin:0}
+h1.l{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.005em}
+h2{font-size:20px;line-height:28px;font-weight:600;margin:0}
+p{margin:0 0 12px;max-width:68ch}
+.lead{color:var(--c2);margin-top:8px}
+.small{font-size:14px;line-height:20px}
+.cap{font-size:12px;line-height:16px;color:var(--c3)}
+.c2{color:var(--c2)}
+
+/* ---------- zoekveld (SearchField) ---------- */
+.flabel{display:block;font:500 14px/20px var(--font);margin:24px 0 8px}
+.frow{display:flex;gap:8px}
+.field{position:relative;flex:1;display:flex;align-items:center;height:48px;border:1px solid var(--ctl);border-radius:var(--r-m);background:var(--bg)}
+.field:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.field .mag{position:absolute;left:12px;color:var(--c2);pointer-events:none}
+.field input{flex:1;min-width:0;height:46px;border:0;background:transparent;color:var(--c1);font:400 16px/24px var(--font);padding:0 4px 0 40px;border-radius:var(--r-m)}
+.field input:focus{outline:none}
+.field input::placeholder{color:var(--c3);opacity:1}
+.field input::-webkit-search-cancel-button{display:none}
+.clear{width:44px;height:44px;border:0;background:none;color:var(--c2);display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-m);cursor:pointer}
+.btn1{height:48px;padding:0 20px;border:0;border-radius:var(--r-m);background:var(--inv);color:var(--cinv);font:500 16px/24px var(--font);cursor:pointer}
+.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:var(--r-m);background:var(--bg2);color:var(--c1);font:500 16px/24px var(--font);text-decoration:none;cursor:pointer}
+
+/* voorbeelden */
+.ex{margin-top:20px}
+.ex .lbl{font:500 14px/20px var(--font);color:var(--c2);margin:0 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--ctl);border-radius:var(--r-m);color:var(--c1);text-decoration:none;font:500 14px/20px var(--font)}
+.coverage{margin-top:24px}
+
+/* ---------- suggesties (SearchSuggestions) ---------- */
+.sugg{list-style:none;margin:8px 0 0;padding:4px 0;border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg)}
+.sugg [role=option]{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;min-height:56px;padding:8px 12px;cursor:pointer;border-left:2px solid transparent}
+.sugg [role=option][aria-selected=true]{background:var(--accent-subtle);border-left-color:var(--accent)}
+.sugg [aria-disabled=true]{cursor:default}
+.sugg .nm{font-weight:500}
+.sugg .all{grid-template-columns:1fr auto;border-top:1px solid var(--line);margin-top:4px;font-weight:500}
+.sugg .grp{padding:8px 12px 4px;font-size:12px;line-height:16px;color:var(--c2)}
+.t40{width:40px;height:40px;border-radius:var(--r-m);background:var(--photo)}
+
+/* ---------- resultaten (ShoeRow) ---------- */
+.count{margin:4px 0 0;color:var(--c2);font-size:14px;line-height:20px}
+.rows{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+.rows li{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;min-height:72px;color:var(--c1);text-decoration:none}
+.row:hover .nm{text-decoration:underline;text-underline-offset:3px}
+.t56{width:56px;height:56px;border-radius:var(--r-m);background:var(--photo)}
+.row .br{font-size:14px;line-height:20px;color:var(--c2)}
+.row .nm{font-weight:500}
+.row .meta{display:block}
+.row .ks{display:block;font-size:14px;line-height:20px;font-variant-numeric:tabular-nums}
+.row .av{font-size:14px;line-height:20px;display:flex;align-items:center;gap:8px}
+.row .av.arch{color:var(--c2)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.dot.pos{background:var(--pos)}.dot.warn{background:var(--warn)}
+.archive{margin-top:40px}
+.archive .rows{margin-top:8px}
+
+/* melding (InlineNotice) */
+.notice{margin-top:16px;background:var(--bg2);border-left:4px solid var(--accent);border-radius:var(--r-m);padding:12px 16px;font-size:14px;line-height:20px}
+.notice p{margin:0}
+.notice.neutral{border-left-color:var(--c1)}
+
+/* lege staat / fout */
+.empty{margin-top:24px}
+.empty ul{margin:4px 0 16px;padding-left:20px;font-size:14px;line-height:20px}
+
+/* skelet (geen animatie) */
+.sk{display:block;background:var(--bg2);border-radius:var(--r-s)}
+.skrow{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.skrow .t56{background:var(--bg2)}
+.skrow .lines{display:grid;gap:8px;align-content:start;padding-top:2px}
+
+/* zonder JS */
+.nojs h2{font-size:16px;line-height:24px;margin:24px 0 4px}
+.nojs ul{list-style:none;margin:0;padding:0}
+.nojs li a{display:flex;align-items:center;min-height:44px;border-bottom:1px solid var(--line);color:var(--c1);text-decoration:none}
+.nojs li a span{color:var(--c2);margin-left:6px;font-size:14px}
+
+/* ---------- tablet ---------- */
+@media (min-width:600px){
+  main{padding:0 24px 64px}
+  .page{max-width:752px}
+  .fwrap{padding:32px 24px}
+}
+/* ---------- desktop ---------- */
+@media (min-width:1136px){
+  h1{font-size:36px;line-height:44px}
+  h1.l{font-size:24px;line-height:32px}
+  h2{font-size:24px;line-height:32px}
+  .start{max-width:560px;margin:12vh auto 0}
+  /* header op desktop: menu-items, zoekveld (niet op de startpagina), taal */
+  html[data-nav=hidden]{--nav-h:56px}
+  .navbar{padding:0 24px;gap:8px}
+  .wordmark{margin-right:16px}
+  .navlinks{display:flex;margin-right:auto}
+  .langseg{display:inline-flex}
+  .m-only{display:none}
+  .nav .hfield{display:flex;width:320px;height:44px}
+  .hfield input{height:42px}
+  .fwrap{display:grid;grid-template-columns:4fr 5fr 3fr;column-gap:24px}
+  .fwrap>.wm{grid-column:1/-1}
+  /* resultaatpagina's: veld in de header, niet nog eens in de pagina */
+  .pfield{display:none}
+  .page{padding-top:24px}
+  .row{grid-template-columns:72px 1fr;align-items:center}
+  .row .t56{width:72px;height:72px}
+  .row .meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:4;box-shadow:var(--overlay)}
+  .startfield{position:relative}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Base Web-iconen (MIT, Copyright (c) Uber Technologies, Inc.): search, menu, delete, arrow-right, chevron-right -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M11 6C8.79086 6 7 7.79086 7 10C7 12.2091 8.79086 14 11 14C13.2091 14 15 12.2091 15 10C15 7.79086 13.2091 6 11 6ZM5 10C5 6.68629 7.68629 4 11 4C14.3137 4 17 6.68629 17 10C17 11.2958 16.5892 12.4957 15.8907 13.4765L19.7071 17.2929C20.0976 17.6834 20.0976 18.3166 19.7071 18.7071C19.3166 19.0976 18.6834 19.0976 18.2929 18.7071L14.4765 14.8907C13.4957 15.5892 12.2958 16 11 16C7.68629 16 5 13.3137 5 10Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="2" rx="1"/><rect x="4" y="5" width="16" height="2" rx="1"/><rect x="4" y="17" width="16" height="2" rx="1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.29289 7.29289C7.68342 6.90237 8.31658 6.90237 8.70711 7.29289L12 10.5858L15.2929 7.29289C15.6834 6.90237 16.3166 6.90237 16.7071 7.29289C17.0976 7.68342 17.0976 8.31658 16.7071 8.70711L13.4142 12L16.7071 15.2929C17.0976 15.6834 17.0976 16.3166 16.7071 16.7071C16.3166 17.0976 15.6834 17.0976 15.2929 16.7071L12 13.4142L8.70711 16.7071C8.31658 17.0976 7.68342 17.0976 7.29289 16.7071C6.90237 16.3166 6.90237 15.6834 7.29289 15.2929L10.5858 12L7.29289 8.70711C6.90237 8.31658 6.90237 7.68342 7.29289 7.29289Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 12C6 12.5523 6.44772 13 7 13H14.5858L12.2929 15.2929C11.9024 15.6834 11.9024 16.3166 12.2929 16.7071C12.6834 17.0976 13.3166 17.0976 13.7071 16.7071L17.7071 12.7071C17.8946 12.5196 18 12.2652 18 12C18 11.7348 17.8946 11.4804 17.7071 11.2929L13.7071 7.29289C13.3166 6.90237 12.6834 6.90237 12.2929 7.29289C11.9024 7.68342 11.9024 8.31658 12.2929 8.70711L14.5858 11H7C6.44772 11 6 11.4477 6 12Z"/></symbol>
+  <symbol id="i-chevr" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.29289 7.29289C8.90237 7.68342 8.90237 8.31658 9.29289 8.70711L12.5858 12L9.29289 15.2929C8.90237 15.6834 8.90237 16.3166 9.29289 16.7071C9.68342 17.0976 10.3166 17.0976 10.7071 16.7071L14.7071 12.7071C14.8946 12.5196 15 12.2652 15 12C15 11.7348 14.8946 11.4804 14.7071 11.2929L10.7071 7.29289C10.3166 6.90237 9.68342 6.90237 9.29289 7.29289Z"/></symbol>
+</svg>
+
+<div class="mockbar">
+  <p>Mock · illustratieve data · deze balk hoort niet bij de site</p>
+  <fieldset style="margin-bottom:4px">
+    <legend>Thema</legend>
+    <input type="radio" name="th" id="th-sys" checked><label for="th-sys">Systeem</label>
+    <input type="radio" name="th" id="th-light"><label for="th-light">Licht</label>
+    <input type="radio" name="th" id="th-dark"><label for="th-dark">Donker</label>
+  </fieldset>
+  <fieldset>
+    <legend>Mock-state</legend>
+    <input type="radio" name="st" id="st-start" checked><label for="st-start">Start</label>
+    <input type="radio" name="st" id="st-typing"><label for="st-typing">Typen</label>
+    <input type="radio" name="st" id="st-results"><label for="st-results">Resultaten</label>
+    <input type="radio" name="st" id="st-typo"><label for="st-typo">Tikfout</label>
+    <input type="radio" name="st" id="st-empty"><label for="st-empty">Geen resultaat</label>
+    <input type="radio" name="st" id="st-limited"><label for="st-limited">Database onbereikbaar</label>
+    <input type="radio" name="st" id="st-error"><label for="st-error">Fout</label>
+    <input type="radio" name="st" id="st-loading"><label for="st-loading">Laden</label>
+    <input type="radio" name="st" id="st-nojs"><label for="st-nojs">Zonder JS</label>
+  </fieldset>
+</div>
+
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header class="nav">
+  <div class="navbar">
+    <a class="wordmark" href="#">Comparun</a>
+    <nav class="navlinks" aria-label="Hoofdmenu"><a href="#">Alle schoenen</a><a href="#">Hoe we werken</a></nav>
+    <form class="field hfield hsearch" role="search" action="#"><svg class="ico20 mag" aria-hidden="true"><use href="#i-search"/></svg><input type="search" aria-label="Zoek een schoen" placeholder="Zoek een schoen" value="pegasus"></form>
+    <div class="seg langseg" role="group" aria-label="Taal"><a href="#" aria-current="true" lang="nl">NL</a><a href="#" lang="en">EN</a></div>
+    <a class="iconbtn m-only hsearch" href="#" aria-label="Zoeken"><svg class="ico24" aria-hidden="true"><use href="#i-search"/></svg></a>
+    <button class="iconbtn m-only" popovertarget="menu" aria-label="Menu"><svg class="ico24" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main id="inhoud">
+
+  <!-- ================= START ================= -->
+  <div class="st s-start">
+    <div class="start">
+      <h1 style="margin-top:32px">Hardloopschoenen, eerlijk vergeleken.</h1>
+      <p class="lead">Specs van het merk, oordelen van reviewers als bereik, en de drie schoenen die het meest op elkaar lijken.</p>
+      <form role="search" action="#" class="startfield">
+        <label class="flabel" for="q1">Zoek een schoen</label>
+        <div class="frow">
+          <div class="field"><svg class="ico20 mag" aria-hidden="true"><use href="#i-search"/></svg><input id="q1" type="search" name="q" placeholder="Merk, model of versie" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg1"></div>
+          <button class="btn1" type="submit">Zoek</button>
+        </div>
+      </form>
+      <div class="ex">
+        <p class="lbl">Bijvoorbeeld</p>
+        <div class="chips"><a class="chip" href="#">Pegasus 42</a><a class="chip" href="#">Velocity Nitro 4</a><a class="chip" href="#">Endorphin Speed 5</a></div>
+      </div>
+      <p class="cap coverage">Nu in Comparun: 42 wegschoenen van Nike, Puma en Saucony. Specs en beschikbaarheid worden elke dag bijgewerkt. <a href="#">Bekijk alle schoenen</a> · <a href="#">Hoe we werken</a></p>
+    </div>
+  </div>
+
+  <!-- ================= START, TIJDENS TYPEN ================= -->
+  <div class="st s-typing">
+    <div class="start">
+      <h1 style="margin-top:32px">Hardloopschoenen, eerlijk vergeleken.</h1>
+      <p class="lead">Specs van het merk, oordelen van reviewers als bereik, en de drie schoenen die het meest op elkaar lijken.</p>
+      <form role="search" action="#" class="startfield">
+        <label class="flabel" for="q2">Zoek een schoen</label>
+        <div class="frow">
+          <div class="field"><svg class="ico20 mag" aria-hidden="true"><use href="#i-search"/></svg><input id="q2" type="search" name="q" value="vomero" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="sugg2" aria-activedescendant="o2-1"><button class="clear" type="button" aria-label="Wis zoekopdracht"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+          <button class="btn1" type="submit">Zoek</button>
+        </div>
+        <ul class="sugg" role="listbox" id="sugg2" aria-label="Suggesties">
+          <li role="option" id="o2-1" aria-selected="true"><span class="t40" aria-hidden="true"></span><span><span class="nm">Vomero 18</span><br><span class="cap c2">Nike</span></span></li>
+          <li role="option" id="o2-2" aria-selected="false"><span class="t40" aria-hidden="true"></span><span><span class="nm">Vomero 18 GORE-TEX</span><br><span class="cap c2">Nike</span></span></li>
+          <li role="option" id="o2-3" aria-selected="false"><span class="t40" aria-hidden="true"></span><span><span class="nm">Vomero Plus</span><br><span class="cap c2">Nike</span></span></li>
+          <li role="option" id="o2-4" aria-selected="false"><span class="t40" aria-hidden="true"></span><span><span class="nm">Vomero Premium</span><br><span class="cap c2">Nike</span></span></li>
+          <li role="option" id="o2-5" aria-selected="false"><span class="t40" aria-hidden="true"></span><span><span class="nm">Vomero 17</span><br><span class="cap c2">Nike · Niet meer verkrijgbaar</span></span></li>
+          <li role="option" id="o2-6" aria-selected="false" class="all"><span>Alle resultaten voor ‘vomero’</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></li>
+        </ul>
+        <div class="sr" aria-live="polite">5 suggesties. Gebruik de pijltjestoetsen om te kiezen.</div>
+      </form>
+      <div class="ex">
+        <p class="lbl">Bijvoorbeeld</p>
+        <div class="chips"><a class="chip" href="#">Pegasus 42</a><a class="chip" href="#">Velocity Nitro 4</a><a class="chip" href="#">Endorphin Speed 5</a></div>
+      </div>
+      <p class="cap" style="margin-top:16px">Mock: de actieve optie (accent.subtle + balk links) is wat de pijltjestoets kiest. Een tik op een rij gaat direct naar de detailpagina.</p>
+    </div>
+  </div>
+
+  <!-- ================= RESULTATEN ================= -->
+  <div class="st s-results">
+    <div class="page">
+      <form role="search" action="#" class="pfield" style="margin-top:16px"><div class="field"><svg class="ico20 mag" aria-hidden="true"><use href="#i-search"/></svg><input type="search" aria-label="Zoek een schoen" value="pegasus" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false"><button class="clear" type="button" aria-label="Wis zoekopdracht"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div></form>
+      <h1 class="l" style="margin-top:20px">Resultaten voor ‘pegasus’</h1>
+      <p class="count">4 schoenen · beschikbaarheid bij het merk in NL</p>
+      <ol class="rows">
+        <li><a class="row" href="#"><span class="t56" aria-hidden="true"></span><span><span class="br">Nike</span><br><span class="nm">Pegasus 42</span><span class="meta"><span class="ks">Demping 6–8&nbsp;/10 · Drop 10&nbsp;mm</span><span class="av"><span class="dot pos" aria-hidden="true"></span>Op voorraad bij Nike in NL</span></span></span></a></li>
+        <li><a class="row" href="#"><span class="t56" aria-hidden="true"></span><span><span class="br">Nike</span><br><span class="nm">Pegasus Plus</span><span class="meta"><span class="ks">Demping 6–7&nbsp;/10 · Drop 10&nbsp;mm</span><span class="av"><span class="dot warn" aria-hidden="true"></span>Nu niet op voorraad bij Nike in NL</span></span></span></a></li>
+        <li><a class="row" href="#"><span class="t56" aria-hidden="true"></span><span><span class="br">Nike</span><br><span class="nm">Pegasus 42 GORE-TEX</span><span class="meta"><span class="ks">Demping nog onbekend · Drop 10&nbsp;mm</span><span class="av"><span class="dot pos" aria-hidden="true"></span>Op voorraad bij Nike in NL</span></span></span></a></li>
+      </ol>
+      <section class="archive" aria-labelledby="h-arch">
+        <h2 id="h-arch">Niet meer verkrijgbaar</h2>
+        <p class="cap" style="margin-top:4px">Nog te bekijken en te vergelijken, maar niet meer te koop bij het merk.</p>
+        <ol class="rows">
+          <li><a class="row" href="#"><span class="t56" aria-hidden="true"></span><span><span class="br">Nike</span><br><span class="nm">Pegasus 41</span><span class="meta"><span class="ks">Demping 6–8&nbsp;/10 · Drop 10&nbsp;mm</span><span class="av arch">Niet meer verkrijgbaar</span></span></span></a></li>
+        </ol>
+      </section>
+    </div>
+  </div>
+
+  <!-- ================= TIKFOUT ================= -->
+  <div class="st s-typo">
+    <div class="page">
+      <form role="search" action="#" class="pfield" style="margin-top:16px"><div class="field"><svg class="ico20 mag" aria-hidden="true"><use href="#i-search"/></svg><input type="search" aria-label="Zoek een schoen" value="vomoro"><button class="clear" type="button" aria-label="Wis zoekopdracht"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div></form>
+      <h1 class="l" style="margin-top:20px">Resultaten voor ‘vomoro’</h1>
+      <p class="count">3 schoenen · beschikbaarheid bij het merk in NL</p>
+      <div class="notice neutral"><p>Geen exacte treffer voor ‘vomoro’. Bedoelde je <a href="#">vomero</a>?</p></div>
+      <ol class="rows">
+        <li><a class="row" href="#"><span class="t56" aria-hidden="true"></span><span><span class="br">Nike</span><br><span class="nm">Vomero 18</span><span class="meta"><span class="ks">Demping 8–10&nbsp;/10 · Drop 10&nbsp;mm</span><span class="av"><span class="dot pos" aria-hidden="true"></span>Op voorraad bij Nike in NL</span></span></span></a></li>
+        <li><a class="row" href="#"><span class="t56" aria-hidden="true"></span><span><span class="br">Nike</span><br><span class="nm">Vomero 18 GORE-TEX</span><span class="meta"><span class="ks">Demping 8–10&nbsp;/10 · Drop 10&nbsp;mm</span><span class="av"><span class="dot pos" aria-hidden="true"></span>Op voorraad bij Nike in NL</span></span></span></a></li>
+        <li><a class="row" href="#"><span class="t56" aria-hidden="true"></span><span><span class="br">Nike</span><br><span class="nm">Vomero Plus</span><span class="meta"><span class="ks">Demping 9–10&nbsp;/10 · Drop 10&nbsp;mm</span><span class="av"><span class="dot warn" aria-hidden="true"></span>Beschikbaarheid onbekend</span></span></span></a></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ================= GEEN RESULTAAT ================= -->
+  <div class="st s-empty">
+    <div class="page">
+      <form role="search" action="#" class="pfield" style="margin-top:16px"><div class="field"><svg class="ico20 mag" aria-hidden="true"><use href="#i-search"/></svg><input type="search" aria-label="Zoek een schoen" value="hoka clifton"><button class="clear" type="button" aria-label="Wis zoekopdracht"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div></form>
+      <div class="empty">
+        <h1 class="l">Geen schoen gevonden voor ‘hoka clifton’</h1>
+        <p style="margin-top:8px">HOKA staat nog niet in Comparun. We beginnen met Nike, Puma en Saucony; HOKA volgt later.</p>
+        <p class="small c2">Adidas, Asics, New Balance en On volgen ook later. Trailschoenen komen na de eerste versie.</p>
+        <p class="small" style="margin:16px 0 0;font-weight:500">Probeer</p>
+        <ul>
+          <li>een model zonder versienummer, bijv. “Pegasus”;</li>
+          <li>de productcode van het merk, bijv. “HM6803”.</li>
+        </ul>
+        <div class="ex">
+          <p class="lbl">Bijvoorbeeld</p>
+          <div class="chips"><a class="chip" href="#">Pegasus 42</a><a class="chip" href="#">Velocity Nitro 4</a><a class="chip" href="#">Endorphin Speed 5</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DATABASE ONBEREIKBAAR (fallback-index) ================= -->
+  <div class="st s-limited">
+    <div class="page">
+      <form role="search" action="#" class="pfield" style="margin-top:16px"><div class="field"><svg class="ico20 mag" aria-hidden="true"><use href="#i-search"/></svg><input type="search" aria-label="Zoek een schoen" value="endorphin"><button class="clear" type="button" aria-label="Wis zoekopdracht"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div></form>
+      <h1 class="l" style="margin-top:20px">Resultaten voor ‘endorphin’</h1>
+      <p class="count">3 schoenen</p>
+      <div class="notice neutral"><p>Zoeken werkt nu beperkt. Je ziet resultaten uit een eenvoudige lijst met namen; tikfouten vangen we nu niet op.</p></div>
+      <ol class="rows">
+        <li><a class="row" href="#"><span class="t56" aria-hidden="true"></span><span><span class="br">Saucony</span><br><span class="nm">Endorphin Speed 5</span></span></a></li>
+        <li><a class="row" href="#"><span class="t56" aria-hidden="true"></span><span><span class="br">Saucony</span><br><span class="nm">Endorphin Pro 4</span></span></a></li>
+      </ol>
+      <section class="archive" aria-labelledby="h-arch2">
+        <h2 id="h-arch2">Niet meer verkrijgbaar</h2>
+        <ol class="rows">
+          <li><a class="row" href="#"><span class="t56" aria-hidden="true"></span><span><span class="br">Saucony</span><br><span class="nm">Endorphin Speed 4</span><span class="meta"><span class="av arch">Niet meer verkrijgbaar</span></span></span></a></li>
+        </ol>
+      </section>
+      <p class="cap" style="margin-top:16px">Mock: rijen uit de fallback-index hebben geen kerncijfers en geen beschikbaarheid; die zitten niet in de index.</p>
+    </div>
+  </div>
+
+  <!-- ================= FOUT ================= -->
+  <div class="st s-error">
+    <div class="page">
+      <form role="search" action="#" class="pfield" style="margin-top:16px"><div class="field"><svg class="ico20 mag" aria-hidden="true"><use href="#i-search"/></svg><input type="search" aria-label="Zoek een schoen" value="pegasus"><button class="clear" type="button" aria-label="Wis zoekopdracht"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div></form>
+      <div class="empty">
+        <h1 class="l" tabindex="-1">Zoeken lukt nu niet</h1>
+        <p style="margin-top:8px">Probeer het over een minuut opnieuw.</p>
+        <button class="btn2" type="button">Opnieuw</button>
+        <div class="ex" style="margin-top:32px">
+          <p class="lbl">Of kijk bijvoorbeeld bij</p>
+          <div class="chips"><a class="chip" href="#">Pegasus 42</a><a class="chip" href="#">Velocity Nitro 4</a><a class="chip" href="#">Endorphin Speed 5</a></div>
+        </div>
+        <p class="small" style="margin-top:16px"><a href="#">Bekijk alle schoenen</a></p>
+        <p class="cap" style="margin-top:16px">Offline: “Je lijkt offline te zijn. Zoeken werkt weer zodra je verbinding hebt.”</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LADEN ================= -->
+  <div class="st s-loading">
+    <div class="page">
+      <form role="search" action="#" class="pfield" style="margin-top:16px"><div class="field"><svg class="ico20 mag" aria-hidden="true"><use href="#i-search"/></svg><input type="search" aria-label="Zoek een schoen" value="pegasus"></div></form>
+      <h1 class="l" style="margin-top:20px">Resultaten voor ‘pegasus’</h1>
+      <p class="count" aria-live="polite">Zoeken…</p>
+      <div class="rows" aria-busy="true" aria-hidden="true" style="border-top:1px solid var(--line)">
+        <div class="skrow"><span class="t56"></span><span class="lines"><span class="sk" style="width:40%;height:14px"></span><span class="sk" style="width:60%;height:18px"></span><span class="sk" style="width:80%;height:14px"></span></span></div>
+        <div class="skrow"><span class="t56"></span><span class="lines"><span class="sk" style="width:40%;height:14px"></span><span class="sk" style="width:50%;height:18px"></span><span class="sk" style="width:75%;height:14px"></span></span></div>
+        <div class="skrow"><span class="t56"></span><span class="lines"><span class="sk" style="width:40%;height:14px"></span><span class="sk" style="width:65%;height:18px"></span><span class="sk" style="width:70%;height:14px"></span></span></div>
+      </div>
+      <p class="cap" style="margin-top:16px">Mock: het skelet verschijnt pas na 300 ms. Na 3 s valt het zoeken terug op de fallback-index.</p>
+    </div>
+  </div>
+
+  <!-- ================= ZONDER JAVASCRIPT ================= -->
+  <div class="st s-nojs">
+    <div class="page nojs">
+      <form role="search" action="#" class="pfield" style="margin-top:16px"><div class="field"><svg class="ico20 mag" aria-hidden="true"><use href="#i-search"/></svg><input type="search" aria-label="Zoek een schoen" name="q"></div></form>
+      <h1 class="l" style="margin-top:20px">Zoek een schoen</h1>
+      <div class="notice neutral"><p>Zoeken werkt met JavaScript. Je kunt ook <a href="#">alle schoenen</a> bekijken, per merk.</p></div>
+      <div class="ex">
+        <p class="lbl">Bijvoorbeeld</p>
+        <div class="chips"><a class="chip" href="#">Pegasus 42</a><a class="chip" href="#">Velocity Nitro 4</a><a class="chip" href="#">Endorphin Speed 5</a></div>
+      </div>
+      <p class="cap" style="margin-top:16px">Mock: op de site staat deze melding in een &lt;noscript&gt;-blok. De lijst zelf staat op de pagina “Alle schoenen” (/nl/schoenen, D30); daar is geen JavaScript voor nodig.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="fwrap">
+    <p class="wm">Comparun</p>
+    <div>
+      <ul class="flinks">
+        <li><a href="#">Alle schoenen</a></li>
+        <li><a href="#">Hoe we werken</a></li>
+        <li><a href="#">Zo gebruiken we AI</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+      <p>Comparun is een hobbyproject. Geen advertenties, geen affiliatelinks.</p>
+      <p>Contact: <span class="ph">[contactadres]</span></p>
+    </div>
+    <div>
+      <p>Specs en beschikbaarheid komen van de websites van Nike, Puma en Saucony; scores uit geschreven reviews van 6 reviewsites. Laatste data-update: 1 dec. 2026.</p>
+      <div class="fprefs">
+        <div><span class="lbl">Taal</span><div class="seg" role="group" aria-label="Taal"><a href="#" aria-current="true" lang="nl">NL</a><a href="#" lang="en">EN</a></div></div>
+        <div><span class="lbl">Land</span><div class="seg" role="group" aria-label="Land"><span aria-current="true">NL</span><span>BE</span><span>DE</span></div></div>
+      </div>
+    </div>
+    <p class="cap">Lettertype: <a href="#">Schibsted Grotesk</a> (SIL Open Font License 1.1). Iconen: <a href="#">Base Web</a> (MIT-licentie).</p>
+  </div>
+</footer>
+
+<div popover id="menu" class="side" role="dialog" aria-labelledby="h-menu">
+  <div class="lhead"><h2 id="h-menu">Menu</h2><button class="iconbtn" popovertarget="menu" popovertargetaction="hide" aria-label="Sluiten"><svg class="ico24" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <nav aria-label="Hoofdmenu">
+    <ul class="mlist">
+      <li><a href="#">Alle schoenen <svg class="ico20" aria-hidden="true"><use href="#i-chevr"/></svg></a></li>
+      <li><a href="#">Hoe we werken <svg class="ico20" aria-hidden="true"><use href="#i-chevr"/></svg></a></li>
+    </ul>
+  </nav>
+  <div class="menuprefs">
+    <p class="lbl">Taal</p>
+    <div class="seg" role="group" aria-label="Taal"><a href="#" aria-current="true" lang="nl">Nederlands</a><a href="#" lang="en">English</a></div>
+    <p class="lbl">Land</p>
+    <div class="seg" role="group" aria-label="Land"><span aria-current="true">NL</span><span>BE</span><span>DE</span></div>
+    <p class="cap" style="margin-top:8px">Het land bepaalt de beschikbaarheid en de adviesprijs.</p>
+  </div>
+</div>
+
+<script>
+/* ALLEEN MOCK: header verbergt bij omlaag scrollen (< 1136 px), komt terug bij omhoog scrollen (design-system §8.27). */
+(function(){
+  var h=document.documentElement,nav=document.querySelector('.nav'),last=scrollY,wide=matchMedia('(min-width:1136px)');
+  addEventListener('scroll',function(){
+    var y=scrollY,d=y-last;
+    if(Math.abs(d)<8)return;
+    if(wide.matches||y<56||d<0||nav.contains(document.activeElement))h.removeAttribute('data-nav');
+    else h.setAttribute('data-nav','hidden');
+    last=y;
+  },{passive:true});
+  nav.addEventListener('focusin',function(){h.removeAttribute('data-nav')});
+})();
+</script>
+</body>
+</html>
