@@ -119,16 +119,26 @@ Heren · Adviesprijs € 160 · gecontroleerd op 1 dec. 2026         ← bodyS, 
   Vind de beste prijs met je AI-assistent          ✕
   Je vraagt naar: Vomero 18 · Heren · EU 42 ⌄ · Nederland
   ────────────────────────────────────────────────
-  ChatGPT                          Openen met vraag ↗     ← List Item, 56 px, hele rij link
-  Claude                           Openen met vraag ↗
-  Perplexity                       Openen met vraag ↗
+  (◎) ChatGPT                      Openen met vraag ↗     ← List Item, 56 px, hele rij link; (◎) OpenAI-logo 24 px
+      Claude                       Openen met vraag ↗     ← logovak leeg (D35: geen toestemming)
+      Perplexity                   Openen met vraag ↗     ← logovak leeg (D35: geen toestemming)
   ────────────────────────────────────────────────
   [⧉ Vraag kopiëren]  voor een andere assistent           ← secundaire knop (JS)
   Vraag bekijken                                    ⌄     ← Accordion: textarea readonly
   Je verlaat deze site. De vraag gaat alleen naar de assistent die je kiest;
   wij sturen niets door en verdienen er niets aan. Controleer prijs en voorraad
-  altijd zelf bij de winkel: een AI-assistent kan zich vergissen.   ← caption
+  altijd zelf bij de winkel: een AI-assistent kan zich vergissen.
+  Het OpenAI-logo is een merk van OpenAI. Geen van deze bedrijven sponsort
+  of steunt Comparun.                                              ← caption
   ```
+- **Logo's (D35)**: alleen waar de merkrichtlijnen het toestaan ([`../ai-logos.md`](../ai-logos.md), geraadpleegd 4 december 2026). **ChatGPT**: het OpenAI-symbool (Blossom), toegestaan onder voorwaarden. **Claude** (Anthropic) en **Perplexity**: geen toestemming voor derden, dus alleen de naam.
+  - **Volgorde**: alfabetisch, ongewijzigd. Het logo geeft geen voorrang.
+  - **Maat en ruimte**: logovak 24 × 24 px vooraan in elke rij, 12 px tot de naam, rij 56 px (16 px boven en onder). Rijen zonder logo houden het vak leeg: de namen beginnen op één lijn, ook op 320 px.
+  - **Licht/donker**: zwarte Blossom in het lichte thema, witte in het donkere; de geleverde varianten, geen eigen kleur. Geen cirkel of vlak om het logo.
+  - **Toegankelijkheid**: logo `aria-hidden="true"`; de toegankelijke naam van de rij blijft "ChatGPT, Openen met vraag (opent externe site met ingevulde vraag)". Focusring om de hele rij. Tikdoel = hele rij.
+  - **Desktop (Modal, 480 px)**: zelfde maat (24 px); het logo groeit niet mee.
+  - **Uitlegregel**: zolang er een logo staat, komt de eigendomszin erbij (tabel hieronder). Zonder logo's vervalt die zin.
+  - Bestand, sprite en voorwaarden: design system §8.20 en §8.32.
 - "EU 42 ⌄" opent de maatkiezer (een tweede laag boven deze). Het land in de kopregel volgt de keuze uit §3.2; de laag heeft zelf geen landkeuze.
 - Gedrag, URL-patronen, privacy en "zonder JavaScript": design system §8.20. Prompttekst: §3.2.2.
 - Sluiten: ✕, Esc, tikken op de achtergrond (Drawer ook omlaag vegen is **niet** nodig; geen gebaar zonder knop-alternatief). Focus terug naar de knop.
@@ -189,11 +199,12 @@ Regels:
 |---|---|---|
 | Knop en titel | Vind de beste prijs met je AI-assistent | Find the best price with your AI assistant |
 | Velden | Je vraagt naar: Vomero 18 · Heren · EU 42 · Nederland | You're asking about: Vomero 18 · Men's · EU 42 · the Netherlands |
-| Rij per assistent | {Naam} · Openen met vraag ↗ | {Name} · Open with question ↗ |
+| Rij per assistent | [logo, alleen ChatGPT] {Naam} · Openen met vraag ↗ | [logo, ChatGPT only] {Name} · Open with question ↗ |
 | Kopiëren | Vraag kopiëren · voor een andere assistent | Copy question · for another assistant |
 | Na kopiëren | Gekopieerd | Copied |
 | Accordion | Vraag bekijken | View question |
 | Uitleg | Je verlaat deze site. De vraag gaat alleen naar de assistent die je kiest; wij sturen niets door en verdienen er niets aan. Controleer prijs en voorraad altijd zelf bij de winkel: een AI-assistent kan zich vergissen. | You're leaving this site. The question only goes to the assistant you choose; we don't send anything and don't earn anything from it. Always check price and stock at the shop yourself: an AI assistant can make mistakes. |
+| Eigendom en geen steun (D35; alleen zolang er een logo staat) | Het OpenAI-logo is een merk van OpenAI. Geen van deze bedrijven sponsort of steunt Comparun. | The OpenAI logo is a trademark of OpenAI. None of these companies sponsors or endorses Comparun. |
 
 **Te verifiëren door frontend** (vóór de bouw, in een schone browser): `https://chatgpt.com/?q=`, `https://claude.ai/new?q=` (meldingen dat dit sinds eind 2025 niet meer werkt; dan "Vraag kopiëren en openen ↗"), `https://www.perplexity.ai/search?q=`. Werkt een patroon niet betrouwbaar, dan valt die assistent terug op "kopiëren en openen"; geen nieuw ontwerp nodig.
 
@@ -417,6 +428,7 @@ Begin van de pagina      Omlaag gescrold, voorbij de foto   Daarna weer iets omh
 2. ~~Plek van de AI-regel~~: besloten in D34, direct onder de tabbalk (§3.1a). Gevolg ter info: de regel noemt niet meer welke onderdelen (dat past niet in één regel); dat doen de labels per onderdeel en "Hoe we werken".
 3. **"Wat is nieuw" volgt de switch** (§3.8), naar analogie van D30. Ter info.
 4. **Formulering AI-labels**: "gecontroleerd door een mens" (EN "checked by a person"). Het is nu één persoon (de PO). "Gecontroleerd door de redactie" klinkt groter dan het is. Ter info.
+5. **Logo's in de AI-prijszoeker (D35), PO-vraag**: alleen OpenAI staat logogebruik toe; Anthropic en Perplexity niet zonder schriftelijke toestemming. Eén logo tussen twee namen maakt de lijst minder neutraal. Advies UX: geen logo's tot alle drie mogen, en eventueel toestemming vragen bij Anthropic en Perplexity. De spec volgt nu D35 letterlijk (logo alleen bij ChatGPT). Zie [`../ai-logos.md` §5](../ai-logos.md#5-open-vraag-voor-de-po).
 
 Afgehandeld: accentkleur, naam, "Hoe we werken", "Ondergrond" verborgen (D23–D26); land automatisch (D27); AI-transparantie (D28); iconen (D29); gewicht in de vergelijking volgt gender (D30); hamburgermenu (D31); header, privacy, contact (D32); AI-regel onder de tabbalk met EU-icoon (D34).
 

@@ -6,6 +6,8 @@ Gerelateerd: [informatiearchitectuur](information-architecture.md), schermspecs 
 
 **Bijgewerkt na D34**: §8.31 `AiLabel` krijgt het **EU-basisicoon voor AI-inhoud** (definitief sinds 10 juni 2026, vrij te gebruiken), met bron, status en voorwaarden in §8.31.1; token `color.*.aiIcon`. De paginaregel op de detailpagina staat direct onder de tabbalk.
 
+**Bijgewerkt na D35** (4 december 2026): §8.20 `AiPriceSearch` krijgt logo's waar de merkrichtlijnen dat toestaan: alleen ChatGPT (OpenAI-symbool); Claude en Perplexity blijven tekst. Onderzoek en bronnen in [`ai-logos.md`](ai-logos.md). §8.32 noemt het logo als aparte bron.
+
 **Bijgewerkt na de PO-review (D27–D32)**
 - **Meer Base Web-patronen**, per component benoemd in de tabel in §8.0.
 - **Iconen van Base Web** als inline SVG (D29), §8.32. Licentiebestand mee in de repo.
@@ -430,20 +432,40 @@ Doel: "Waar koop ik hem het voordeligst?" zonder dat wij winkels scrapen (D19). 
 │ Je vraagt naar: Vomero 18 · Heren · EU 42 ⌄ · │         ← bodyS; maat is een knop (maatkiezer)
 │ Nederland                                     │
 │ ───────────────────────────────────────────── │
-│ ChatGPT                    Openen met vraag ↗ │         ← List Item 56 px, hele rij is link
-│ Claude                     Openen met vraag ↗ │
-│ Perplexity                 Openen met vraag ↗ │
+│ (◎) ChatGPT                Openen met vraag ↗ │         ← List Item 56 px, hele rij is link; (◎) = OpenAI-logo 24 px
+│     Claude                 Openen met vraag ↗ │         ← logovak leeg: geen toestemming (D35)
+│     Perplexity             Openen met vraag ↗ │         ← logovak leeg: geen toestemming (D35)
 │ ───────────────────────────────────────────── │
 │ [⧉ Vraag kopiëren]  voor een andere assistent │         ← secundaire knop, compact (JS)
 │ Vraag bekijken                              ⌄ │         ← Accordion: textarea readonly
 │ Je verlaat deze site. De vraag gaat alleen    │
 │ naar de assistent die je kiest; wij sturen    │
-│ niets door en verdienen er niets aan. …       │         ← caption, content.secondary
+│ niets door en verdienen er niets aan. …       │
+│ Het OpenAI-logo is een merk van OpenAI. Geen  │
+│ van deze bedrijven sponsort of steunt         │
+│ Comparun.                                     │         ← caption, content.secondary
 └───────────────────────────────────────────────┘
 ```
 - **Knoptekst** = titel van de laag: NL "Vind de beste prijs met je AI-assistent", EN "Find the best price with your AI assistant". Geen chevron (het is een laag, geen uitklapper).
 - **Velden in de vraag** (zichtbaar bovenaan de laag, zodat de bezoeker weet wat hij deelt): schoen + versie, heren/dames, maat (EU), land. De maat komt uit de maatkiezer (§8.12; die opent als tweede laag erboven); zonder keuze de standaardmaat (heren EU 42, dames EU 39, D22). Het land volgt §8.10, heren/dames de switch.
-- **Assistenten**: alfabetisch, alleen de naam als tekst (geen logo's: neutraal, geen merkgebruik, geen extra bestanden). Per assistent een link met de vraag vooraf ingevuld:
+- **Assistenten**: alfabetisch (ChatGPT, Claude, Perplexity), naam als tekst. **Logo's (D35)**: alleen waar de merkrichtlijnen van het bedrijf dat toestaan; onderzoek, citaten en bronnen in [`ai-logos.md`](ai-logos.md) (geraadpleegd 4 december 2026). Uitkomst:
+  | Assistent | Logo | Waarom |
+  |---|---|---|
+  | ChatGPT | **Ja**: OpenAI-symbool (Blossom), monochroom | De richtlijnen van OpenAI geven derden toestemming binnen de regels (https://openai.com/brand/) |
+  | Claude | Nee, naam als tekst | Anthropic staat logogebruik alleen toe met toestemming vooraf (https://www.anthropic.com/legal/trademark-guidelines) |
+  | Perplexity | Nee, naam als tekst | Geen regels voor derden; de voorwaarden vragen schriftelijke toestemming (https://www.perplexity.ai/hub/legal/terms-of-service) |
+- **Rij met logo** (Base Web List Item met `artwork`):
+  - **Logovak** vooraan in elke rij: 24 × 24 px (`size.iconL`), daarna 12 px (`space.3`) tot de naam. Rijen zonder logo houden het vak leeg, zodat de drie namen op één lijn beginnen. Geen cirkel, kader of achtergrond om het logo (OpenAI: niet wijzigen, geen elementen toevoegen).
+  - **Thema's**: licht thema de **zwarte** Blossom op `background.layer` (`#FFFFFF`, 21:1); donker thema de **witte** Blossom op `#1E1E1E` (ca. 16,7:1). Altijd de geleverde zwarte en witte variant, nooit een eigen `fill` of `currentColor`. Wisselen met `prefers-color-scheme` (twee symbolen in de sprite, één zichtbaar). `prefers-contrast: more`: geen wijziging nodig.
+  - **Toegankelijke naam**: het logo is decoratief (`aria-hidden="true"`, geen `alt`/`title`); de naam in tekst draagt de betekenis. De link heet dus nog steeds "ChatGPT, Openen met vraag (opent externe site met ingevulde vraag)". Het logo staat nooit zonder de naam.
+  - **Focus**: ongewijzigd: de focusring (2 px accent, offset 2) staat om de hele rij, niet om het logo. Tikdoel = de hele rij (56 px hoog).
+  - **Hover/actief**: het logo verandert niet (geen kleur, geen schaal); alleen de rij reageert zoals een List Item.
+  - **Bestand**: lokaal, inline in de SVG-sprite (§8.32), symbolen `logo-openai-black` en `logo-openai-white`, paden en viewBox ongewijzigd uit het officiële pakket ("Download logos" op https://openai.com/brand/). Nooit laden van de servers van OpenAI (privacy). Bron en downloaddatum in een README naast de bestanden.
+  - **Alleen hier**: het logo staat alleen in deze laag. Niet op de primaire knop, in de header, footer, op "Hoe we werken" of in `og:image` (OpenAI: niet prominenter dan ons eigen merk).
+  - **Eigendom en geen steun**: zolang er een logo staat, sluit de uitlegregel af met NL "Het OpenAI-logo is een merk van OpenAI. Geen van deze bedrijven sponsort of steunt Comparun." / EN "The OpenAI logo is a trademark of OpenAI. None of these companies sponsors or endorses Comparun."
+  - **Uitzetbaar**: per assistent één veld (`logo: null | symbool-id`). OpenAI kan de toestemming intrekken; Anthropic of Perplexity kunnen er later een geven. Zonder logo's vervalt het logovak in alle rijen en de eigendomszin.
+  - **Open bij de PO**: één logo tussen twee namen maakt de lijst minder neutraal. Advies UX: geen logo's tot alle drie mogen (zie [`ai-logos.md` §5](ai-logos.md#5-open-vraag-voor-de-po)).
+- Per assistent een link met de vraag vooraf ingevuld:
   | Assistent | URL-patroon | Status |
   |---|---|---|
   | ChatGPT | `https://chatgpt.com/?q={vraag}` | Wordt breed gebruikt; **te verifiëren door frontend** (vult in, verstuurt mogelijk direct) |
@@ -661,6 +683,7 @@ Doel: zichtbaar maken wat met AI is gemaakt en door een mens is gecontroleerd (D
 | `copy` (twee rechthoeken) | **Eigen**, in Base Web-stijl | "Vraag kopiëren" |
 | ↗ en ↓ | Tekens in het font (§4.1) | Externe links; geen SVG nodig |
 | `ai` (EU-basisicoon) | **Europese Commissie**, Annex 1 van de Code of Practice on Transparency of AI-generated Content; vrij te gebruiken, geen naamsvermelding (§8.31.1) | Alleen in het AI-label (§8.31). Eigen kleur (officiële 50%-variant), niet `currentColor` |
+| `logo-openai-black` / `logo-openai-white` (Blossom) | **OpenAI**, "Download logos" op https://openai.com/brand/; gebruik volgens de merkrichtlijnen van OpenAI, geen open licentie ([`ai-logos.md`](ai-logos.md)) | Alleen in de rij ChatGPT van de AI-prijszoeker (§8.20). Geleverde zwarte/witte variant, niet `currentColor`; 24 px |
 
 - **Stijl van de eigen iconen**: viewBox 24 × 24, lijnen van 2 px met ronde uiteinden en hoeken, uitgelijnd op het pixelraster, zoals de chevron en het kruis van Base Web. Paden staan in de mock-ups (`mockups/detail.html`, symbolen `i-help` en `i-copy`).
 - Maten: 16, 20 of 24 px (`size.iconS/M/L`). Kleur `currentColor`. Altijd `aria-hidden="true"`; de knop of link draagt de naam.

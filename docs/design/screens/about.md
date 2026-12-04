@@ -133,7 +133,7 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 >
 > **Waar we AI gebruiken**
 >
-> We gebruiken AI op een paar vaste plekken, en altijd controleert een mens het resultaat voordat het online komt. Op de site staat er dan een label bij, zoals "Samengevat met AI, gecontroleerd door een mens".
+> We gebruiken AI op een paar vaste plekken, en altijd controleert een mens het resultaat voordat het online komt. Op de site staat er dan een label bij, zoals "Samengevat met AI, gecontroleerd door een mens". Het icoon met "AI" bij zo'n label is het AI-icoon dat de Europese Commissie aanbeveelt.
 >
 > **Met AI, gecontroleerd door een mens:**
 > - de scores uit reviews (zie hierboven);
@@ -279,7 +279,7 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 >
 > **Where we use AI**
 >
-> We use AI in a few fixed places, and a person always checks the result before it goes online. On the site, it then has a label, such as "Summarised with AI, checked by a person".
+> We use AI in a few fixed places, and a person always checks the result before it goes online. On the site, it then has a label, such as "Summarised with AI, checked by a person". The "AI" icon next to such a label is the AI icon recommended by the European Commission.
 >
 > **With AI, checked by a person:**
 > - the scores from reviews (see above);
