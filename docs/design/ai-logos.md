@@ -1,5 +1,7 @@
 # Logo's op de knoppen van de AI-prijszoeker (D35)
 
+**Besluit D36 (PO, 18 december 2026): geen logo's.** Alleen de namen (ChatGPT, Claude, Perplexity), tot alle drie de bedrijven logogebruik toestaan. Er wordt geen toestemming gevraagd. Dit document blijft staan als onderzoek; §4 beschrijft de vervallen uitvoering van D35.
+
 Eigenaar: UX. Geraadpleegd op **4 december 2026**. Gebruikt in: design system §8.20 (`AiPriceSearch`), [`screens/detail.md` §3.2.1](screens/detail.md#321-ai-prijszoeker-aipricesearch-design-system-820), [`mockups/detail.html`](mockups/detail.html).
 
 **Besluit PO (D35)**: de knoppen in de AI-prijszoeker krijgen logo's van de AI-bedrijven, **alleen als de merkrichtlijnen van het bedrijf dat toestaan**. Staat een richtlijn het niet toe of is ze onduidelijk, dan alleen de naam als tekst. Logo's als lokaal gehoste SVG, niet van hun servers (privacy).
@@ -104,7 +106,7 @@ Citaten hieronder zijn letterlijke fragmenten zoals ze op de pagina stonden op 4
 
 ---
 
-## 4. Wat dit betekent voor het ontwerp
+## 4. Wat dit betekent voor het ontwerp (vervallen door D36)
 
 - **Volgorde**: blijft alfabetisch: ChatGPT, Claude, Perplexity. Het logo verandert de volgorde niet.
 - **Uitlijning**: elke rij heeft vooraan een vak van 24 px (plus 12 px ruimte). Bij ChatGPT staat daar het logo; bij Claude en Perplexity blijft het leeg. Zo beginnen de drie namen op dezelfde lijn en springt geen rij in.
@@ -114,14 +116,16 @@ Citaten hieronder zijn letterlijke fragmenten zoals ze op de pagina stonden op 4
   - Waarom niet "we werken niet met hen samen": we gebruiken Claude van Anthropic voor de scores (D30). "Sponsort of steunt" is waar en precies.
 - Details: design system §8.20 en `screens/detail.md` §3.2.1.
 
-## 5. Open vraag voor de PO
+## 5. ~~Open vraag voor de PO~~ Besloten (D36)
+
+**Besloten in D36 (18 december 2026)**: optie 3, geen logo's tot alle drie mogen; optie 2 (toestemming vragen) wordt niet gedaan. Specs en mock zijn hierop aangepast: geen logovak, geen eigendomszin.
 
 **Neutraliteit.** Met één logo tussen twee namen springt ChatGPT eruit, terwijl de lijst neutraal moet zijn (alfabetisch, geen voorkeur). Opties:
 1. **Zoals nu (D35 letterlijk)**: logo bij ChatGPT, naam bij Claude en Perplexity.
 2. **Toestemming vragen** bij Anthropic (`marketing@anthropic.com`) en Perplexity (via het adres in hun voorwaarden of de brandpagina). Kost niets; tot er antwoord is geldt optie 1 of 3.
 3. **Geen logo's tot alle drie mogen** (alle rijen gelijk). Advies UX: **optie 3**, eventueel met optie 2 erbij. Een lijst waarin één merk een beeld krijgt, ziet eruit als een aanbeveling; dat botst met "wij verdienen er niets aan" en met de rust van de pagina.
 
-De specs en de mock volgen nu optie 1 (het besluit van de PO). Kiest de PO optie 3, dan vervalt de logo-kolom en de eigendomszin; verder verandert er niets.
+~~De specs en de mock volgen nu optie 1.~~ Vervallen door D36.
 
 ## 6. Wanneer opnieuw kijken
 - Vlak voor livegang (alle drie de bronnen).
