@@ -145,7 +145,7 @@ Eén JSON-object per review. Alle onderdelen hebben status `voorgesteld`; de PO 
   "extracted_at": "2026-12-02T10:00:00Z",
   "review": {
     "url": "https://example.org/review/nike-vomero-18",
-    "source_slug": "believe-in-the-run",
+    "source_slug": "voorbeeld-reviewer",
     "shoe_slug": "nike-vomero-18",
     "lang": "en",
     "published_at": "2024-12-05",
@@ -158,12 +158,12 @@ Eén JSON-object per review. Alle onderdelen hebben status `voorgesteld`; de PO 
   "quotes": [
     {
       "id": "q1",
-      "text": "The cushion is ridiculous, and though it's soft, it offers just the right amount of rebound.",
+      "text": "Example sentence: the foam feels deep and soft, yet still pushes back a little at toe-off.",
       "lang": "en",
       "translation_en": null,
-      "translation_nl": "De demping is belachelijk veel, en hoewel hij zacht is, geeft hij precies genoeg terugveer.",
-      "evidence_url": "https://example.org/review/nike-vomero-18#:~:text=The%20cushion%20is%20ridiculous",
-      "tester": "Robbe",
+      "translation_nl": "Voorbeeldzin: het schuim voelt diep en zacht, maar veert bij het afzetten nog wat terug.",
+      "evidence_url": "https://example.org/review/nike-vomero-18#:~:text=Example%20sentence",
+      "tester": "Voorbeeldtester",
       "purpose": "bewijs"
     }
   ],

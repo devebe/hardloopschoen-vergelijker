@@ -1,10 +1,19 @@
 # Schermspec: Hoe we werken
 
-_UX, 1 december 2026 (bijgewerkt na D28, D30, D32). Status: **voorgesteld**. Issue #30. URL: `/nl/over`, `/en/about` (D25, [IA §3](../information-architecture.md)). Mock: [`mockups/about.html`](../mockups/about.html) (NL en EN en licht/donker, te wisselen in de mockbalk)._
+_UX, 1 december 2026 (bijgewerkt na D28, D30, D32; en op 21 december 2026 na de juridische toets en D41). Status: **voorgesteld**. Issue #30. URL: `/nl/over`, `/en/about` (D25, [IA §3](../information-architecture.md)). Mock: [`mockups/about.html`](../mockups/about.html) (NL en EN en licht/donker, te wisselen in de mockbalk)._
 
 Bronnen voor de inhoud: brief (MVP 8, databeleid), ADR-0001 (AI stelt voor, mens keurt goed), ADR-0004 (alleen geschreven reviews), data-model §5, §8, §9, besluiten A4.6, A4.8, A4.9, A6, A7.2, A8.1, A9.1–A9.3, D3, D19, D22, D25, D28, D30, D32, en [jargon.md](../jargon.md).
 
-**Wat is er veranderd**
+**Wat is er veranderd (21 december 2026, na de [juridische toets](../../legal/2026-12-juridische-toets-reviewaggregatie.md))**
+- **Redactionele verantwoordelijkheid** (AI Act art. 50 lid 4): in `#ai` een alinea "Wie controleert" met de naam van de verantwoordelijke redacteur, dezelfde naam en dezelfde build-variabele `{verantwoordelijke}` als de privacyverklaring (D34).
+- **Geen citaten zonder toestemming**: de alinea "Citaten" is herschreven; het bewijscitaat bij een score heet nu "passage", is alleen voor de controle en wordt zonder toestemming niet gepubliceerd. "De vertalingen van citaten" is uit de lijst "Met AI" gehaald.
+- **Per review alleen onze scores en een link**: in `#data` staat wat je per review ziet (medium, reviewer, datum, onze scores, link), en dat er geen logo's zijn. In `#reviews` twee nieuwe alinea's: "Onze interpretatie" en "Per versie". Afzonderlijke reviews vatten we niet samen.
+- **Opt-outs**: ook voorwaarden die kopiëren, verzamelen of scrapen verbieden tellen als opt-out (opdracht databeleid, punt 1).
+- **Contact**: ook voor reviewers die onze interpretatie onjuist vinden.
+- "In het kort": geen tekst uit reviews; "vertalingen" vervangen door "plus- en minpunten".
+- Ontwerp van de reviewers-sectie zonder citaten: [`../reviews-zonder-citaten.md`](../reviews-zonder-citaten.md).
+
+**Eerder veranderd (1 december 2026)**
 - Nieuwe sectie **"Waar we AI gebruiken"** (`#ai`, D28): waar AI meedoet, waar niet, en welk model (Claude, D30). Alle AI-labels op de site linken hierheen.
 - "Geld en privacy": de **bezoekersstatistieken** (Cloudflare Web Analytics, zonder cookies) worden benoemd, met een link naar de **privacyverklaring** (D32).
 - Contact: **`[contactadres]`**, het projectadres dat de PO aanmaakt (D32).
@@ -16,11 +25,12 @@ Bronnen voor de inhoud: brief (MVP 8, databeleid), ADR-0001 (AI stelt voor, mens
 
 Eén statische pagina die de vraag **"Kan ik deze cijfers vertrouwen?"** beantwoordt. De bezoeker moet na het lezen weten:
 1. waar de specs en de scores vandaan komen, en wat níét meetelt;
-2. dat AI de scores voorstelt en een mens ze goedkeurt;
-3. wat een bereik, een schatting (≈) en "gemeten door" betekenen;
-4. hoe de drie vergelijkbare schoenen gekozen worden;
-5. dat beschikbaarheid alleen van de merkwebsite komt, en dat wij aan niets verdienen (geen affiliatelinks);
-6. waar je terecht kunt als iets niet klopt.
+2. dat AI de scores voorstelt en een mens ze goedkeurt, en wie die mens is;
+3. dat we per review alleen onze eigen scores en een link tonen, en zonder toestemming geen tekst uit reviews;
+4. wat een bereik, een schatting (≈) en "gemeten door" betekenen;
+5. hoe de drie vergelijkbare schoenen gekozen worden;
+6. dat beschikbaarheid alleen van de merkwebsite komt, en dat wij aan niets verdienen (geen affiliatelinks);
+7. waar je terecht kunt als iets niet klopt.
 
 **Toon**: kort, rustig, eerlijk. Geen beloftes die we niet hebben besloten. Geen marketing. Elke sectie begint met de kern in één of twee zinnen; details staan eronder of in een uitklapper.
 
@@ -86,8 +96,8 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 >
 > **In het kort**
 > - Specs zoals stack, drop en gewicht komen van het merk.
-> - Scores komen alleen uit geschreven reviews van reviewers die de schoen zelf liepen.
-> - Een AI-model (Claude) stelt de scores, samenvattingen en vertalingen voor; een mens keurt alles goed.
+> - Scores komen alleen uit geschreven reviews van reviewers die de schoen zelf liepen. Tekst uit die reviews nemen we niet over.
+> - Een AI-model (Claude) stelt de scores, samenvattingen en plus- en minpunten voor; een mens keurt alles goed.
 > - Een schatting heet bij ons een schatting (≈).
 > - We verdienen niets aan de schoen die je kiest.
 >
@@ -107,9 +117,9 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 > - in de afgelopen 12 maanden actief was;
 > - de schoen zelf heeft gelopen.
 >
-> Onze bronnen schrijven onder meer in het Engels, Nederlands, Spaans en Pools. Bij elke schoen zie je welke reviewers meetellen, met een link naar hun review.
+> Onze bronnen schrijven onder meer in het Engels, Nederlands, Spaans en Pools. Bij elke schoen zie je per review het medium, de reviewer, de datum, onze scores en een link naar de review. Logo's van reviewers tonen we niet: meedoen is geen keurmerk en geen samenwerking.
 >
-> **Toestemming en opt-outs.** Sluit een website AI of tekst- en datamining uit, bijvoorbeeld in robots.txt of in de voorwaarden, dan gebruiken we die website niet. Sommige van die websites vragen we om toestemming; zeggen ze ja, dan doen ze mee. We nemen nooit hele teksten over: alleen een score per kenmerk en een citaat van hooguit één zin, met een link naar de review.
+> **Toestemming en opt-outs.** Sluit een website AI of tekst- en datamining uit, of verbieden de voorwaarden om de inhoud te kopiëren, te verzamelen of automatisch op te halen, dan gebruiken we die website niet. Sommige van die websites vragen we om toestemming; zeggen ze ja, dan doen ze mee. We nemen geen tekst over: we leiden per kenmerk een score af en linken naar de review.
 >
 > **Elke dag bijgewerkt.** We bezoeken de websites van de merken één keer per dag, voor de specs en de beschikbaarheid. Nieuwe reviews komen erbij zodra ze zijn verwerkt en goedgekeurd.
 >
@@ -120,14 +130,18 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 > Reviewers geven geen cijfers voor onze kenmerken; ze beschrijven hoe een schoen loopt. Om schoenen te kunnen vergelijken, zetten we die beschrijving om in een score van 1 tot 10 per kenmerk, zoals demping of responsiviteit.
 >
 > 1. Een AI-model (Claude) leest de geschreven review en stelt per kenmerk een score voor. Het gebruikt daarvoor een vaste beschrijving per kenmerk: wat is een 2, een 5 en een 8.
-> 2. Bij elke score hoort een citaat uit de review als bewijs. Zonder citaat geen score.
-> 3. Een mens controleert elke score en elk citaat, en keurt ze goed of af. Pas daarna staan ze op de site.
+> 2. Bij elke score wijst het model de passage in de review aan waarop de score steunt. Zonder passage geen score. Die passage is alleen voor de controle.
+> 3. Een mens legt elke score naast de review en keurt hem goed of af. Pas daarna staat hij op de site.
+>
+> **Onze interpretatie.** Een score is hoe wij een review lezen, geen cijfer dat de reviewer zelf gaf. Het oordeel van de reviewer lees je in de review zelf; daarom staat er bij elke review een link.
+>
+> **Per versie.** Een review telt alleen voor de versie van de schoen waar hij over gaat. Scores voor de Pegasus 41 gelden dus niet voor de Pegasus 42.
 >
 > **Bereiken.** Reviewers ervaren een schoen niet allemaal hetzelfde. Daarom tonen we een bereik, bijvoorbeeld 6–8 /10: van de laagste tot de hoogste score van de bronnen. Ook het merk telt als bron (bijvoorbeeld "maximale demping"); het merk en de reviewers wegen even zwaar. Is er maar één bron, dan staat dat erbij. Zijn bronnen het duidelijk oneens, dan staat er "Reviewers verschillen" en zie je wie welke score gaf.
 >
-> **Citaten.** Bij elke reviewer staat een kort citaat, in de taal van de review. Is dat een andere taal dan deze pagina, dan staat er een vertaling onder, met het woord "Vertaling" ervoor. De vertaling is door het AI-model voorgesteld en samen met de score door een mens nagekeken.
+> **Citaten.** Zonder toestemming van de reviewer publiceren we geen zinnen uit een review, ook niet vertaald.
 >
-> **Samenvatting en pluspunten.** De korte samenvatting en de plus- en minpunten bij elke schoen schrijven we zelf, op basis van de goedgekeurde reviews en de specs. Ook die stelt het AI-model voor en keurt een mens goed. We nemen geen tekst van het merk over.
+> **Samenvatting en pluspunten.** De korte samenvatting en de plus- en minpunten bij elke schoen schrijven we zelf, op basis van alle goedgekeurde reviews samen en de specs. Afzonderlijke reviews vatten we niet samen. Ook deze teksten stelt het AI-model voor en keurt een mens goed. We nemen geen tekst van het merk of van reviewers over.
 >
 > ---
 >
@@ -135,11 +149,12 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 >
 > We gebruiken AI op een paar vaste plekken, en altijd controleert een mens het resultaat voordat het online komt. Op de site staat er dan een label bij, zoals "Samengevat met AI, gecontroleerd door een mens". Het icoon met "AI" bij zo'n label is het AI-icoon dat de Europese Commissie aanbeveelt.
 >
+> **Wie controleert.** De scores, de samenvattingen en de plus- en minpunten zijn met AI opgesteld en door een mens gecontroleerd voordat ze online kwamen. De redactionele verantwoordelijkheid ligt bij {verantwoordelijke}, die Comparun maakt.
+>
 > **Met AI, gecontroleerd door een mens:**
 > - de scores uit reviews (zie hierboven);
 > - de korte samenvatting bij elke schoen;
-> - de plus- en minpunten;
-> - de vertalingen van citaten.
+> - de plus- en minpunten.
 >
 > **Zonder AI:**
 > - de specs: van het merk, of gemeten door een reviewer;
@@ -220,9 +235,9 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 >
 > **Iets klopt niet?**
 >
-> Zie je een fout, mis je een schoen, of ben je reviewer en wil je niet (meer) meedoen? Mail naar [contactadres]. Fouten passen we zo snel mogelijk aan. Wil een reviewer niet meedoen, dan gebruiken we de reviews van die reviewer niet meer.
+> Zie je een fout, mis je een schoen, of ben je reviewer en klopt onze interpretatie van je review niet, of wil je niet (meer) meedoen? Mail naar [contactadres]. Fouten passen we zo snel mogelijk aan. Wil een reviewer niet meedoen, dan gebruiken we de reviews van die reviewer niet meer.
 >
-> _Deze pagina is bijgewerkt op 1 december 2026. De data is voor het laatst bijgewerkt op {datum}._
+> _Deze pagina is bijgewerkt op 21 december 2026. De data is voor het laatst bijgewerkt op {datum}._
 
 ## 5. Tekst EN
 
@@ -232,8 +247,8 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 >
 > **In short**
 > - Specs such as stack, drop and weight come from the brand.
-> - Scores come only from written reviews by reviewers who ran in the shoe themselves.
-> - An AI model (Claude) suggests the scores, summaries and translations; a person approves everything.
+> - Scores come only from written reviews by reviewers who ran in the shoe themselves. We don't copy text from those reviews.
+> - An AI model (Claude) suggests the scores, summaries and pros and cons; a person approves everything.
 > - When something is an estimate, we call it an estimate (≈).
 > - We don't earn anything from the shoe you choose.
 >
@@ -253,9 +268,9 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 > - has been active in the last 12 months;
 > - has run in the shoe itself.
 >
-> Our sources write in English, Dutch, Spanish and Polish, among others. Each shoe shows which reviewers count, with a link to their review.
+> Our sources write in English, Dutch, Spanish and Polish, among others. For each review of a shoe you see the publication, the reviewer, the date, our scores and a link to the review. We don't show reviewers' logos: being included is not an endorsement or a partnership.
 >
-> **Permission and opt-outs.** If a website excludes AI or text and data mining, for example in robots.txt or in its terms, we don't use that website. We ask some of those websites for permission; if they say yes, they're included. We never copy whole texts: only a score per feature and a quote of at most one sentence, with a link to the review.
+> **Permission and opt-outs.** If a website excludes AI or text and data mining, or its terms forbid copying, compiling or automatically collecting its content, we don't use that website. We ask some of those websites for permission; if they say yes, they're included. We don't copy text: we derive a score per feature and link to the review.
 >
 > **Updated daily.** We visit the brands' websites once a day, for specs and availability. New reviews are added once they have been processed and approved.
 >
@@ -266,14 +281,18 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 > Reviewers don't give numbers for our features; they describe how a shoe runs. To compare shoes, we turn that description into a score from 1 to 10 per feature, such as cushioning or responsiveness.
 >
 > 1. An AI model (Claude) reads the written review and suggests a score per feature. It uses a fixed description per feature: what a 2, a 5 and an 8 mean.
-> 2. Every score comes with a quote from the review as evidence. No quote, no score.
-> 3. A person checks every score and every quote, and approves or rejects them. Only then do they appear on the site.
+> 2. For every score, the model points to the passage in the review that supports it. No passage, no score. That passage is only used for checking.
+> 3. A person compares every score with the review and approves or rejects it. Only then does it appear on the site.
+>
+> **Our interpretation.** A score is how we read a review, not a number the reviewer gave. You'll find the reviewer's own verdict in the review itself; that's why every review has a link.
+>
+> **Per version.** A review only counts for the version of the shoe it is about. Scores for the Pegasus 41 don't apply to the Pegasus 42.
 >
 > **Ranges.** Reviewers don't all experience a shoe the same way. That's why we show a range, for example 6–8 /10: from the lowest to the highest score of the sources. The brand also counts as a source (for example "maximum cushioning"); the brand and the reviewers weigh equally. If there is only one source, we say so. If sources clearly disagree, it says "Reviewers disagree" and you can see who gave which score.
 >
-> **Quotes.** Each reviewer has a short quote, in the language of the review. If that's a different language from this page, a translation follows, starting with the word "Translation". The translation was suggested by the AI model and checked by a person together with the score.
+> **Quotes.** Without the reviewer's permission, we don't publish sentences from a review, not even translated.
 >
-> **Summary and pros and cons.** We write the short summary and the pros and cons of each shoe ourselves, based on the approved reviews and the specs. These are also suggested by the AI model and approved by a person. We don't copy the brand's text.
+> **Summary and pros and cons.** We write the short summary and the pros and cons of each shoe ourselves, based on all approved reviews together and the specs. We don't summarise individual reviews. These texts are also suggested by the AI model and approved by a person. We don't copy text from the brand or from reviewers.
 >
 > ---
 >
@@ -281,11 +300,12 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 >
 > We use AI in a few fixed places, and a person always checks the result before it goes online. On the site, it then has a label, such as "Summarised with AI, checked by a person". The "AI" icon next to such a label is the AI icon recommended by the European Commission.
 >
+> **Who checks.** The scores, summaries and pros and cons are drafted with AI and checked by a person before they go online. Editorial responsibility lies with {verantwoordelijke}, who makes Comparun.
+>
 > **With AI, checked by a person:**
 > - the scores from reviews (see above);
 > - the short summary of each shoe;
-> - the pros and cons;
-> - the translations of quotes.
+> - the pros and cons.
 >
 > **Without AI:**
 > - the specs: from the brand, or measured by a reviewer;
@@ -366,9 +386,9 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 >
 > **Something wrong?**
 >
-> Spotted a mistake, missing a shoe, or are you a reviewer who doesn't want to be included (any more)? Email [contactadres]. We fix mistakes as soon as we can. If a reviewer doesn't want to be included, we stop using that reviewer's reviews.
+> Spotted a mistake, missing a shoe, or are you a reviewer who thinks we misread your review, or doesn't want to be included (any more)? Email [contactadres]. We fix mistakes as soon as we can. If a reviewer doesn't want to be included, we stop using that reviewer's reviews.
 >
-> _This page was updated on 1 December 2026. The data was last updated on {date}._
+> _This page was updated on 21 December 2026. The data was last updated on {date}._
 
 ## 6. Regels voor de tekst
 - **Feitelijk juist houden.** Verandert een besluit (bijv. de reviewercriteria, de likeness-gewichten, het aantal landen), dan wordt deze pagina in dezelfde PR bijgewerkt. Frontend haalt de gewichtentabel en de landen bij voorkeur uit de config (`likeness_config`, `country`), zodat ze niet uit de pas lopen.
@@ -377,6 +397,10 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 - Over cookies en statistieken alleen de ene regel in "Geld en privacy"; de details staan in de [privacyverklaring](privacy.md). Zo is er één plek die we bijhouden.
 - De lijst "Met AI / Zonder AI" moet kloppen met de AI-labels op de site (design system §8.31). Komt er een nieuw AI-onderdeel, dan in dezelfde PR: label, deze lijst en de paginaregel op de detailpagina.
 - `[contactadres]` wordt een `mailto:`-link zodra de PO het projectadres heeft aangemaakt (D32).
+- **`{verantwoordelijke}`** in "Wie controleert" is dezelfde build-variabele als in de privacyverklaring (D34, [privacy.md](privacy.md)): nu "Deepak Birdja-van der Zwaard". Eén plek, zodat beide pagina's altijd dezelfde naam tonen. Geen link en geen functietitel; het is een naam, geen claim.
+- **Geen juridische claims.** De pagina beschrijft wat we doen ("we publiceren geen …"), niet aan welke wet we voldoen. Geen "AI Act", "auteursrecht" of "in overeenstemming met" in de tekst.
+- **Als citaten met toestemming live gaan** (optie C, [reviews-zonder-citaten.md §3](../reviews-zonder-citaten.md)): in dezelfde PR de alinea "Citaten" aanvullen met "Gaf een reviewer toestemming, dan staat er hooguit één zin uit zijn review, direct bij de score die hij onderbouwt, in de oorspronkelijke taal. Staat er een vertaling onder, dan is die van ons: met AI gemaakt en door een mens gecontroleerd." / "If a reviewer has given permission, there is at most one sentence from their review, right next to the score it supports, in the original language. If a translation follows, it is ours: made with AI and checked by a person." En "de vertaling van citaten" terug in de lijst "Met AI", en "Tekst uit die reviews nemen we niet over" in "In het kort" aanpassen naar "alleen met toestemming".
+- "Opt-outs" volgt de uitgebreide opt-outcheck van backend (rubric, `source`). Verandert die check, dan deze alinea in dezelfde PR.
 
 ## 7. Toegankelijkheid
 - Eén H1, H2 per sectie, H3 niet nodig (vetgedrukte alinea-aanhef is geen kop; het blijven korte alinea's met een `<strong>`-aanhef).
@@ -387,5 +411,7 @@ Componenten: `Toc` (DS §8.26), `Disclosure` (§8.17) voor "De weging precies", 
 ## 8. Open punten
 1. **Contactadres**: `[contactadres]` tot de PO het projectadres heeft aangemaakt (D32).
 2. **Verwijderen op verzoek van een reviewer**: het proces is een backend-taak (D30). De tekst ("dan gebruiken we de reviews van die reviewer niet meer") blijft staan.
+3. **Bewaartermijn van reviewtekst** (opdracht databeleid, punt 4): de pagina zegt er nog niets over, omdat de termijn nog niet vastligt. Zodra hij vastligt, kan er één zin bij "Elke dag bijgewerkt" ("De tekst van een review bewaren we alleen zolang we hem verwerken; daarna alleen de link en de datum.").
+4. **Talen van de bronnen**: na de hertoetsing van de startlijst kan de lijst "Engels, Nederlands, Spaans en Pools" korter worden. Het is een build-variabele (§6), dus geen tekstwijziging nodig.
 
 Afgehandeld: contactkanaal (D32: projectadres), cookies en statistieken (D32: Cloudflare Web Analytics, zonder cookies), het AI-model bij naam (D30: Claude).
