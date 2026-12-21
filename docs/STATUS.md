@@ -29,7 +29,7 @@ Fundament gelegd: datamodel (ADR-0005), stack (ADR-0006) en design system (ADR-0
 
 ## In review
 - **PR #31, schermen en ADR-0008** (klaar om te mergen): schermspecs en mock-ups voor zoeken, vergelijking, "Hoe we werken" en privacy; ADR-0008 (productfoto's, geaccepteerd); besluiten D27–D37 (o.a. hamburgermenu, Cloudflare Web Analytics zonder cookies, geen logo's in de AI-prijszoeker, domein `comparun.devebe.nl`).
-- **PR ADR-0009, geen database** (deze PR, wacht op akkoord PO): ADR-0009, spikes van backend en DevOps, besluiten D38–D40.
+- **PR #34, ADR-0009 geen database** ( wacht op akkoord PO): ADR-0009, spikes van backend en DevOps, besluiten D38–D40.
 - **PR #13, pilot Vomero 18**: voorgestelde scores (2 reviewers) en de inventaris van datapunten. Wacht op goedkeuring van de scores door de PO.
 
 ## Lopend
