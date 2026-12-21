@@ -315,9 +315,9 @@ Doel: 3–5 schoenen naast elkaar (brief, MVP 3; A10 eigen schoen). Volledige sp
 ### 8.9 Citaat met vertaling (`Quote`)
 Doel: het uitgelichte citaat per reviewer (brief, A9.3, D14).
 ```
-WearTesters                                  ← bronnaam, label
-"The cushion is ridiculous, and though it's soft,
- it offers just the right amount of rebound."  ← body, lang="en"
+Voorbeeldmedium                              ← bronnaam, label
+"Example sentence: the foam feels deep and soft,
+ yet still pushes back a little at toe-off."   ← body, lang="en" (verzonnen voorbeeld)
 Lees review ↗   Bekijk video ↗                ← links, 44 px
 ```
 Met vertaling (taal ≠ paginataal):

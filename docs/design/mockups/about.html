@@ -6,7 +6,9 @@
 <title>Hoe we werken · Mock Comparun</title>
 <meta name="color-scheme" content="light dark">
 <!--
-  Statische mock voor de product owner (issue #30; bijgewerkt na D28-D32).
+  Statische mock voor de product owner (issue #30; bijgewerkt na D28-D32, en op 21-12-2026 na de juridische toets en D41:
+  "Wie controleert" met de naam van de verantwoordelijke redacteur, geen citaten zonder toestemming, per review alleen onze scores en een link).
+  - De naam van de verantwoordelijke is op de site de build-variabele {verantwoordelijke}, dezelfde als in de privacyverklaring (D34).
   - Open lokaal; versmal het venster tot ~375 px voor mobiel.
   - De gestippelde balk bovenaan is GEEN onderdeel van de site: Thema (Systeem/Licht/Donker, zonder JS via
     radio + :has()) en Mocktaal (op de site twee pagina's: /nl/over en /en/about). Tekstbron: about.md §4 en §5.
@@ -233,8 +235,8 @@ tfoot th,tfoot td{font-weight:600;border-bottom:0}
       <h2>In het kort</h2>
       <ul>
         <li>Specs zoals stack, drop en gewicht komen van het merk.</li>
-        <li>Scores komen alleen uit geschreven reviews van reviewers die de schoen zelf liepen.</li>
-        <li>Een AI-model (Claude) stelt de scores, samenvattingen en vertalingen voor; een mens keurt alles goed.</li>
+        <li>Scores komen alleen uit geschreven reviews van reviewers die de schoen zelf liepen. Tekst uit die reviews nemen we niet over.</li>
+        <li>Een AI-model (Claude) stelt de scores, samenvattingen en plus- en minpunten voor; een mens keurt alles goed.</li>
         <li>Een schatting heet bij ons een schatting (≈).</li>
         <li>We verdienen niets aan de schoen die je kiest.</li>
       </ul>
@@ -268,8 +270,8 @@ tfoot th,tfoot td{font-weight:600;border-bottom:0}
           <li>in de afgelopen 12 maanden actief was;</li>
           <li>de schoen zelf heeft gelopen.</li>
         </ul>
-        <p>Onze bronnen schrijven onder meer in het Engels, Nederlands, Spaans en Pools. Bij elke schoen zie je welke reviewers meetellen, met een link naar hun review.</p>
-        <p><strong>Toestemming en opt-outs.</strong> Sluit een website AI of tekst- en datamining uit, bijvoorbeeld in robots.txt of in de voorwaarden, dan gebruiken we die website niet. Sommige van die websites vragen we om toestemming; zeggen ze ja, dan doen ze mee. We nemen nooit hele teksten over: alleen een score per kenmerk en een citaat van hooguit één zin, met een link naar de review.</p>
+        <p>Onze bronnen schrijven onder meer in het Engels, Nederlands, Spaans en Pools. Bij elke schoen zie je per review het medium, de reviewer, de datum, onze scores en een link naar de review. Logo’s van reviewers tonen we niet: meedoen is geen keurmerk en geen samenwerking.</p>
+        <p><strong>Toestemming en opt-outs.</strong> Sluit een website AI of tekst- en datamining uit, of verbieden de voorwaarden om de inhoud te kopiëren, te verzamelen of automatisch op te halen, dan gebruiken we die website niet. Sommige van die websites vragen we om toestemming; zeggen ze ja, dan doen ze mee. We nemen geen tekst over: we leiden per kenmerk een score af en linken naar de review.</p>
         <p><strong>Elke dag bijgewerkt.</strong> We bezoeken de websites van de merken één keer per dag, voor de specs en de beschikbaarheid. Nieuwe reviews komen erbij zodra ze zijn verwerkt en goedgekeurd.</p>
       </section>
 
@@ -278,23 +280,25 @@ tfoot th,tfoot td{font-weight:600;border-bottom:0}
         <p>Reviewers geven geen cijfers voor onze kenmerken; ze beschrijven hoe een schoen loopt. Om schoenen te kunnen vergelijken, zetten we die beschrijving om in een score van 1 tot 10 per kenmerk, zoals demping of responsiviteit.</p>
         <ol>
           <li>Een AI-model (Claude) leest de geschreven review en stelt per kenmerk een score voor. Het gebruikt daarvoor een vaste beschrijving per kenmerk: wat is een 2, een 5 en een 8.</li>
-          <li>Bij elke score hoort een citaat uit de review als bewijs. Zonder citaat geen score.</li>
-          <li>Een mens controleert elke score en elk citaat, en keurt ze goed of af. Pas daarna staan ze op de site.</li>
+          <li>Bij elke score wijst het model de passage in de review aan waarop de score steunt. Zonder passage geen score. Die passage is alleen voor de controle.</li>
+          <li>Een mens legt elke score naast de review en keurt hem goed of af. Pas daarna staat hij op de site.</li>
         </ol>
+        <p><strong>Onze interpretatie.</strong> Een score is hoe wij een review lezen, geen cijfer dat de reviewer zelf gaf. Het oordeel van de reviewer lees je in de review zelf; daarom staat er bij elke review een link.</p>
+        <p><strong>Per versie.</strong> Een review telt alleen voor de versie van de schoen waar hij over gaat. Scores voor de Pegasus 41 gelden dus niet voor de Pegasus 42.</p>
         <p><strong>Bereiken.</strong> Reviewers ervaren een schoen niet allemaal hetzelfde. Daarom tonen we een bereik, bijvoorbeeld 6–8&nbsp;/10: van de laagste tot de hoogste score van de bronnen. Ook het merk telt als bron (bijvoorbeeld “maximale demping”); het merk en de reviewers wegen even zwaar. Is er maar één bron, dan staat dat erbij. Zijn bronnen het duidelijk oneens, dan staat er “Reviewers verschillen” en zie je wie welke score gaf.</p>
-        <p><strong>Citaten.</strong> Bij elke reviewer staat een kort citaat, in de taal van de review. Is dat een andere taal dan deze pagina, dan staat er een vertaling onder, met het woord “Vertaling” ervoor. De vertaling is door het AI-model voorgesteld en samen met de score door een mens nagekeken.</p>
-        <p><strong>Samenvatting en pluspunten.</strong> De korte samenvatting en de plus- en minpunten bij elke schoen schrijven we zelf, op basis van de goedgekeurde reviews en de specs. Ook die stelt het AI-model voor en keurt een mens goed. We nemen geen tekst van het merk over.</p>
+        <p><strong>Citaten.</strong> Zonder toestemming van de reviewer publiceren we geen zinnen uit een review, ook niet vertaald.</p>
+        <p><strong>Samenvatting en pluspunten.</strong> De korte samenvatting en de plus- en minpunten bij elke schoen schrijven we zelf, op basis van alle goedgekeurde reviews samen en de specs. Afzonderlijke reviews vatten we niet samen. Ook deze teksten stelt het AI-model voor en keurt een mens goed. We nemen geen tekst van het merk of van reviewers over.</p>
       </section>
 
       <section id="ai" aria-labelledby="h-ai">
         <h2 id="h-ai">Waar we AI gebruiken</h2>
         <p>We gebruiken AI op een paar vaste plekken, en altijd controleert een mens het resultaat voordat het online komt. Op de site staat er dan een label bij, zoals “Samengevat met AI, gecontroleerd door een mens”. Het icoon met “AI” bij zo’n label is het AI-icoon dat de Europese Commissie aanbeveelt.</p>
+        <p><strong>Wie controleert.</strong> De scores, de samenvattingen en de plus- en minpunten zijn met AI opgesteld en door een mens gecontroleerd voordat ze online kwamen. De redactionele verantwoordelijkheid ligt bij Deepak Birdja-van der Zwaard, die Comparun maakt.</p>
         <p><strong>Met AI, gecontroleerd door een mens:</strong></p>
         <ul>
           <li>de scores uit reviews (zie hierboven);</li>
           <li>de korte samenvatting bij elke schoen;</li>
-          <li>de plus- en minpunten;</li>
-          <li>de vertalingen van citaten.</li>
+          <li>de plus- en minpunten.</li>
         </ul>
         <p><strong>Zonder AI:</strong></p>
         <ul>
@@ -368,10 +372,10 @@ tfoot th,tfoot td{font-weight:600;border-bottom:0}
 
       <section id="contact" aria-labelledby="h-contact">
         <h2 id="h-contact">Iets klopt niet?</h2>
-        <p>Zie je een fout, mis je een schoen, of ben je reviewer en wil je niet (meer) meedoen? Mail naar <span class="placeholder">[contactadres]</span>. Fouten passen we zo snel mogelijk aan. Wil een reviewer niet meedoen, dan gebruiken we de reviews van die reviewer niet meer.</p>
+        <p>Zie je een fout, mis je een schoen, of ben je reviewer en klopt onze interpretatie van je review niet, of wil je niet (meer) meedoen? Mail naar <span class="placeholder">[contactadres]</span>. Fouten passen we zo snel mogelijk aan. Wil een reviewer niet meedoen, dan gebruiken we de reviews van die reviewer niet meer.</p>
       </section>
 
-      <p class="cap updated">Deze pagina is bijgewerkt op 1 december 2026. De data is voor het laatst bijgewerkt op 1 december 2026 <span class="sr">(illustratief)</span>.</p>
+      <p class="cap updated">Deze pagina is bijgewerkt op 21 december 2026. De data is voor het laatst bijgewerkt op 1 december 2026 <span class="sr">(illustratief)</span>.</p>
     </div>
   </div>
 </div>
@@ -385,8 +389,8 @@ tfoot th,tfoot td{font-weight:600;border-bottom:0}
       <h2>In short</h2>
       <ul>
         <li>Specs such as stack, drop and weight come from the brand.</li>
-        <li>Scores come only from written reviews by reviewers who ran in the shoe themselves.</li>
-        <li>An AI model (Claude) suggests the scores, summaries and translations; a person approves everything.</li>
+        <li>Scores come only from written reviews by reviewers who ran in the shoe themselves. We don’t copy text from those reviews.</li>
+        <li>An AI model (Claude) suggests the scores, summaries and pros and cons; a person approves everything.</li>
         <li>When something is an estimate, we call it an estimate (≈).</li>
         <li>We don’t earn anything from the shoe you choose.</li>
       </ul>
@@ -421,8 +425,8 @@ tfoot th,tfoot td{font-weight:600;border-bottom:0}
           <li>has been active in the last 12 months;</li>
           <li>has run in the shoe itself.</li>
         </ul>
-        <p>Our sources write in English, Dutch, Spanish and Polish, among others. Each shoe shows which reviewers count, with a link to their review.</p>
-        <p><strong>Permission and opt-outs.</strong> If a website excludes AI or text and data mining, for example in robots.txt or in its terms, we don’t use that website. We ask some of those websites for permission; if they say yes, they’re included. We never copy whole texts: only a score per feature and a quote of at most one sentence, with a link to the review.</p>
+        <p>Our sources write in English, Dutch, Spanish and Polish, among others. For each review of a shoe you see the publication, the reviewer, the date, our scores and a link to the review. We don’t show reviewers’ logos: being included is not an endorsement or a partnership.</p>
+        <p><strong>Permission and opt-outs.</strong> If a website excludes AI or text and data mining, or its terms forbid copying, compiling or automatically collecting its content, we don’t use that website. We ask some of those websites for permission; if they say yes, they’re included. We don’t copy text: we derive a score per feature and link to the review.</p>
         <p><strong>Updated daily.</strong> We visit the brands’ websites once a day, for specs and availability. New reviews are added once they have been processed and approved.</p>
       </section>
 
@@ -431,23 +435,25 @@ tfoot th,tfoot td{font-weight:600;border-bottom:0}
         <p>Reviewers don’t give numbers for our features; they describe how a shoe runs. To compare shoes, we turn that description into a score from 1 to 10 per feature, such as cushioning or responsiveness.</p>
         <ol>
           <li>An AI model (Claude) reads the written review and suggests a score per feature. It uses a fixed description per feature: what a 2, a 5 and an 8 mean.</li>
-          <li>Every score comes with a quote from the review as evidence. No quote, no score.</li>
-          <li>A person checks every score and every quote, and approves or rejects them. Only then do they appear on the site.</li>
+          <li>For every score, the model points to the passage in the review that supports it. No passage, no score. That passage is only used for checking.</li>
+          <li>A person compares every score with the review and approves or rejects it. Only then does it appear on the site.</li>
         </ol>
+        <p><strong>Our interpretation.</strong> A score is how we read a review, not a number the reviewer gave. You’ll find the reviewer’s own verdict in the review itself; that’s why every review has a link.</p>
+        <p><strong>Per version.</strong> A review only counts for the version of the shoe it is about. Scores for the Pegasus 41 don’t apply to the Pegasus 42.</p>
         <p><strong>Ranges.</strong> Reviewers don’t all experience a shoe the same way. That’s why we show a range, for example 6–8&nbsp;/10: from the lowest to the highest score of the sources. The brand also counts as a source (for example “maximum cushioning”); the brand and the reviewers weigh equally. If there is only one source, we say so. If sources clearly disagree, it says “Reviewers disagree” and you can see who gave which score.</p>
-        <p><strong>Quotes.</strong> Each reviewer has a short quote, in the language of the review. If that’s a different language from this page, a translation follows, starting with the word “Translation”. The translation was suggested by the AI model and checked by a person together with the score.</p>
-        <p><strong>Summary and pros and cons.</strong> We write the short summary and the pros and cons of each shoe ourselves, based on the approved reviews and the specs. These are also suggested by the AI model and approved by a person. We don’t copy the brand’s text.</p>
+        <p><strong>Quotes.</strong> Without the reviewer’s permission, we don’t publish sentences from a review, not even translated.</p>
+        <p><strong>Summary and pros and cons.</strong> We write the short summary and the pros and cons of each shoe ourselves, based on all approved reviews together and the specs. We don’t summarise individual reviews. These texts are also suggested by the AI model and approved by a person. We don’t copy text from the brand or from reviewers.</p>
       </section>
 
       <section id="ai-en" aria-labelledby="h-ai-en">
         <h2 id="h-ai-en">Where we use AI</h2>
         <p>We use AI in a few fixed places, and a person always checks the result before it goes online. On the site, it then has a label, such as “Summarised with AI, checked by a person”. The “AI” icon next to such a label is the AI icon recommended by the European Commission.</p>
+        <p><strong>Who checks.</strong> The scores, summaries and pros and cons are drafted with AI and checked by a person before they go online. Editorial responsibility lies with Deepak Birdja-van der Zwaard, who makes Comparun.</p>
         <p><strong>With AI, checked by a person:</strong></p>
         <ul>
           <li>the scores from reviews (see above);</li>
           <li>the short summary of each shoe;</li>
-          <li>the pros and cons;</li>
-          <li>the translations of quotes.</li>
+          <li>the pros and cons.</li>
         </ul>
         <p><strong>Without AI:</strong></p>
         <ul>
@@ -521,10 +527,10 @@ tfoot th,tfoot td{font-weight:600;border-bottom:0}
 
       <section id="contact-en" aria-labelledby="h-contact-en">
         <h2 id="h-contact-en">Something wrong?</h2>
-        <p>Spotted a mistake, missing a shoe, or are you a reviewer who doesn’t want to be included (any more)? Email <span class="placeholder">[contactadres]</span>. We fix mistakes as soon as we can. If a reviewer doesn’t want to be included, we stop using that reviewer’s reviews.</p>
+        <p>Spotted a mistake, missing a shoe, or are you a reviewer who thinks we misread your review, or doesn’t want to be included (any more)? Email <span class="placeholder">[contactadres]</span>. We fix mistakes as soon as we can. If a reviewer doesn’t want to be included, we stop using that reviewer’s reviews.</p>
       </section>
 
-      <p class="cap updated">This page was updated on 1 December 2026. The data was last updated on 1 December 2026 <span class="sr">(illustrative)</span>.</p>
+      <p class="cap updated">This page was updated on 21 December 2026. The data was last updated on 1 December 2026 <span class="sr">(illustrative)</span>.</p>
     </div>
   </div>
 </div>
