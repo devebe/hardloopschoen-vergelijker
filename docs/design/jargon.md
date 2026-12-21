@@ -1,6 +1,6 @@
 # Jargonteksten (EN + NL)
 
-_UX, 1 december 2026. Status: **voorgesteld**. Bron: [rubric v1](../rubric-v1.md) (definities en ankers 2/5/8), data-model §3.2, besluiten A3.1, A3.2, A5.1, A6.4. Eigenaar: UX (A9.1)._
+_UX, 1 december 2026 (bijgewerkt na D27 en D28: AI-label, locatie, vertaling en samenvatting). Status: **voorgesteld**. Bron: [rubric v1](../rubric-v1.md) (definities en ankers 2/5/8), data-model §3.2, besluiten A3.1, A3.2, A5.1, A6.4. Eigenaar: UX (A9.1)._
 
 Gebruik:
 - **Label**: de naam op de site (tegels, tabellen).
@@ -155,10 +155,13 @@ Toon: tweede persoon, kort, geen marketing. Een kenmerk legt uit **wat** het is 
 | **Vind de beste prijs met je AI-assistent** | We don't compare shop prices ourselves. This opens an AI assistant of your choice with a ready-made question about this shoe, your size and your country. You leave our site; we don't send anything and don't earn anything from it. | We vergelijken zelf geen winkelprijzen. Dit opent een AI-assistent naar keuze met een kant-en-klare vraag over deze schoen, jouw maat en jouw land. Je verlaat onze site; wij sturen niets door en verdienen er niets aan. |
 | **Niet meer verkrijgbaar** | The brand no longer sells this shoe. We keep it so you can compare it with newer shoes. | Het merk verkoopt deze schoen niet meer. We bewaren hem, zodat je hem met nieuwere schoenen kunt vergelijken. |
 | **Adviesprijs** | The brand's recommended retail price in this country, from the brand's website. Shops may be cheaper. | De adviesprijs van het merk in dit land, van de website van het merk. Winkels kunnen goedkoper zijn. |
-| **Vertaling** | Translated by us from {language}. The original quote is above. | Door ons vertaald uit het {taal}. Het originele citaat staat erboven. |
-| **Samenvatting** | Written by us, based on the reviews and the brand's specs. Not the brand's text. | Door ons geschreven, op basis van de reviews en de specs van het merk. Geen tekst van het merk. |
+| **Vertaling** | Translated from {language} with AI and checked by a person. The original quote is above. | Met AI vertaald uit het {taal} en gecontroleerd door een mens. Het originele citaat staat erboven. |
+| **Samenvatting** | Suggested by AI from the approved reviews and the brand's specs, and checked by a person. Not the brand's text. | Met AI voorgesteld op basis van de goedgekeurde reviews en de specs van het merk, en gecontroleerd door een mens. Geen tekst van het merk. |
+| **Met AI, gecontroleerd door een mens** (AI-label) | An AI model (Claude) suggested this; a person checked it before it went online. Specs, availability and the similar shoes don't come from AI. | Een AI-model (Claude) heeft dit voorgesteld; een mens heeft het gecontroleerd voordat het online kwam. Specs, beschikbaarheid en de vergelijkbare schoenen komen niet van AI. |
+| **Op basis van je locatie** | We work out your country from your device's time zone and language, in your browser. Not from your IP address. Wrong country? Tap "change". | We leiden je land af uit de tijdzone en de taal van je toestel, in je browser. Niet uit je IP-adres. Klopt het land niet? Tik op "wijzig". |
 
 ## 4. Open punten
 - **Nauwkeurigheid gewicht per maat**: de zin "nauwkeurig tot op ongeveer 10 gram" is geschrapt (D22). Na de kalibratie van `c` (data-model §9) kan backend een onderbouwde marge leveren; dan stelt UX een nieuwe zin voor.
 - De **schaalbeschrijvingen (2/5/8)** zijn ingekort uit de rubric; bij een `rubric-v2` worden ze bijgewerkt.
-- De **prompttekst van de AI-prijszoeker** staat in [`screens/detail.md` §3.1.1](screens/detail.md#311-prompttekst-ai-prijszoeker), niet hier.
+- De **prompttekst van de AI-prijszoeker** staat in [`screens/detail.md` §3.2.2](screens/detail.md#322-prompttekst-ai-prijszoeker), niet hier.
+- De **teksten van de AI-labels** (per onderdeel) staan in [design system §8.31](design-system.md); de uitleg erachter in "Hoe we werken" (`#ai`).
